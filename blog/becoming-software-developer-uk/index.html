@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en" data-color-scheme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <title>Becoming a Junior Software Developer in the UK</title>
+
+    <meta name="HandheldFriendly" content="True">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta name="theme-color" content="#2a82cd">
+
+
+    <link rel="preload" href="../../assets/dist/app.min.js%3Fv=fa0ea3ca48" as="script">
+    <link rel="preload" href="../../assets/dist/app.min.css%3Fv=fa0ea3ca48.css" as="style">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+
+    <link rel="preload stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" 
+          as="style" onload="this.onload=null;this.rel='stylesheet'" crossorigin>
+    <style>body { --font-body: 'Figtree', sans-serif; --font-headings: 'Figtree', sans-serif; }</style>
+
+
+
+
+
+
+
+    <script async defer src="../../assets/dist/app.min.js%3Fv=fa0ea3ca48"></script>
+
+    <link rel="stylesheet" type="text/css" href="../../assets/dist/app.min.css%3Fv=fa0ea3ca48.css">
+
+    <style>
+  :root {
+    --global-max-width: 1320px; /* site max width */
+    --global-content-width: 680px; /* post-content-width */
+    --global-wide-width: 960px; /* site max width */
+    --global-post-hero-content-max-width: 768px;
+    --global-radius: 5px; /* default radius */
+    --global-gallery-gap: 1em; /* Image gallery distance between images */
+    --global-hyphens: none; /* none/auto */
+    --global-header-height: 72px;
+    --global-theme-notifications: visible; /* visible/hidden */
+    --global-progress-bar: visible; /* visible/hidden */
+    --global-content-preview-fading: 0%; /* 50%-100% for fading effect */
+    --global-hero-img-filter: ;
+    --global-scroll-behavior: auto;
+  }
+</style>
+
+<script>
+  let preferredTheme = localStorage.getItem('PREFERRED_COLOR_SCHEME') || `light`;
+  document.documentElement.setAttribute('data-color-scheme', preferredTheme);
+  
+  // Global values needed
+  const themeGlobal = {
+    currentPage: parseInt(''),
+    nextPage: parseInt(''),
+    nextPageLink: '',
+    maxPages: parseInt(''), 
+    lastPage: `` === `` ? true : false,
+    postsPerPage: parseInt('24'),
+    totalPosts: parseInt(''), 
+    scrollPos: 0,
+    imageLightbox: `true` === `true` ? true : false,
+    autoloadResources: false
+  }
+
+  // Calculate contrast & HSL value;
+  function getBrandColorInfo(hexcolor) {
+    // get contrast
+    if (hexcolor.slice(0, 1) === '#') { hexcolor = hexcolor.slice(1); }
+    if (hexcolor.length === 3) { hexcolor = hexcolor.split('').map(function (hex) { return hex + hex;}).join(''); }
+    let r = parseInt(hexcolor.substr(0,2),16), g = parseInt(hexcolor.substr(2,2),16), b = parseInt(hexcolor.substr(4,2),16);
+    let yiq = ((r * 299) + (g * 587) + (b * 114)) / 1000;
+    const colorContrast = (yiq >= 128) ? '#000' : '#fff';
+
+    //get HSL
+    r /= 255, g /= 255, b /= 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    let h, s, l = (max + min)  /  2;  
+    if ( max == min ) { h = s = 0; } else {
+      let d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      switch(max){
+        case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+        case g: h = (b - r) / d + 2; break;
+        case b: h = (r - g) / d + 4; break;
+      }
+      h /= 6;
+    }
+    const colorHSL = [Math.round(h * 360), Math.round(s * 100), Math.round(l * 100)];
+
+    // return
+    return { colorContrast, colorHSL }
+  };
+
+  const brandColor = getBrandColorInfo("#2a82cd");
+  let style = document.createElement('style');
+  style.innerHTML = `:root { 
+    --color-brand-contrast: ${brandColor.colorContrast}; 
+    --color-brand-h: ${brandColor.colorHSL[0]};
+    --color-brand-s: ${brandColor.colorHSL[1]}%;
+    --color-brand-l: ${brandColor.colorHSL[2]}%;
+    --color-brand-hsl: ${brandColor.colorHSL[0]} ${brandColor.colorHSL[1]}% ${brandColor.colorHSL[2]}%;
+  }`
+  document.getElementsByTagName('head')[0].appendChild(style);
+</script>
+
+    
+    
+     
+
+    <meta name="description" content="Software development is a career field which has lots of benefits: remote work, high pay, intellectual challenge and a casual work environment">
+    <link rel="icon" href="../../content/images/size/w256h256/2021/10/symbol-only.png" type="image/png">
+    <link rel="canonical" href="index.html">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="Get into tech without a CS degree">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Becoming a Junior Software Developer in the UK">
+    <meta property="og:description" content="Software development is a career field which has lots of benefits: remote work, high pay, intellectual challenge and a casual work environment">
+    <meta property="og:url" content="https://www.nocsdegree.com/blog/becoming-software-developer-uk/">
+    <meta property="og:image" content="https://www.nocsdegree.com/content/images/size/w1200/2022/06/Becoming-a-Software-Engineer-in-the-UK.png">
+    <meta property="article:published_time" content="2022-06-07T09:53:30.000Z">
+    <meta property="article:modified_time" content="2022-07-31T19:06:49.000Z">
+    <meta property="article:tag" content="blog">
+    
+    <meta property="article:publisher" content="https://www.facebook.com/nocsdegreedotcom">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Becoming a Junior Software Developer in the UK">
+    <meta name="twitter:description" content="Software development is a career field which has lots of benefits: remote work, high pay, intellectual challenge and a casual work environment">
+    <meta name="twitter:url" content="https://www.nocsdegree.com/blog/becoming-software-developer-uk/">
+    <meta name="twitter:image" content="https://www.nocsdegree.com/content/images/size/w1200/2022/06/Becoming-a-Software-Engineer-in-the-UK-1.png">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="Pete Codes">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="blog">
+    <meta name="twitter:site" content="@nocsdegree">
+    <meta name="twitter:creator" content="@petecodes">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="675">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Get into tech without a CS degree",
+        "url": "https://www.nocsdegree.com/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.nocsdegree.com/content/images/2021/10/180x41.png",
+            "width": 180,
+            "height": 41
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Pete Codes",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://www.nocsdegree.com/content/images/2025/04/6OWozP8j_400x400-5.jpg",
+            "width": 400,
+            "height": 400
+        },
+        "url": "https://www.nocsdegree.com/author/pete/",
+        "sameAs": [
+            "https://www.petecodes.io",
+            "https://x.com/petecodes"
+        ]
+    },
+    "headline": "Becoming a Junior Software Developer in the UK",
+    "url": "https://www.nocsdegree.com/blog/becoming-software-developer-uk/",
+    "datePublished": "2022-06-07T09:53:30.000Z",
+    "dateModified": "2022-07-31T19:06:49.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://www.nocsdegree.com/content/images/size/w1200/2022/06/Becoming-a-Software-Engineer-in-the-UK.png",
+        "width": 1200,
+        "height": 675
+    },
+    "keywords": "blog",
+    "description": "Software development is a career field which has lots of benefits: remote work,\nhigh pay, intellectual challenge and a casual work environment, in most cases.\nMany companies also allow you to work whenever suits you - this is known as\nworking asyncronously or &quot;async&quot; for short. \n\nAnd the best part? You do not need a university degree\n[https://www.nocsdegree.com/] to become a developer!\n\nIn this article I&#x27;m going to go over lots of questions I see people asking about\nbecoming a Software Developer",
+    "mainEntityOfPage": "https://www.nocsdegree.com/blog/becoming-software-developer-uk/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.21">
+    <link rel="alternate" type="application/rss+xml" title="Get into tech without a CS degree" href="../../rss/index.html">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.65/umd/portal.min.js" data-i18n="true" data-ghost="https://www.nocsdegree.com/" data-key="4f81a7941ac6e177c8ed17a9aa" data-api="https://nocsdegree.ghost.io/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style><script async src="https://js.stripe.com/v3/"></script>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/sodo-search.min.js" data-key="4f81a7941ac6e177c8ed17a9aa" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/main.css" data-sodo-search="https://nocsdegree.ghost.io/" data-locale="en" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/ghost/announcement-bar@~1.1/umd/announcement-bar.min.js" data-announcement-bar="https://www.nocsdegree.com/" data-api-url="https://www.nocsdegree.com/members/api/announcement/" crossorigin="anonymous"></script>
+    <link href="https://www.nocsdegree.com/webmentions/receive/" rel="webmention">
+    <script defer src="../../public/cards.min.js%3Fv=fa0ea3ca48"></script>
+    <link rel="stylesheet" type="text/css" href="../../public/cards.min.css%3Fv=fa0ea3ca48.css">
+    <script defer src="../../public/member-attribution.min.js%3Fv=fa0ea3ca48"></script>
+    <script defer src="../../public/ghost-stats.min.js%3Fv=fa0ea3ca48" data-stringify-payload="false" data-datasource="analytics_events" data-storage="localStorage" data-host="https://www.nocsdegree.com/.ghost/analytics/api/v1/page_hit"  tb_site_uuid="06cd2a4d-f611-4996-a33a-2853a20634c0" tb_post_uuid="1b0b8c02-1136-4047-8a14-bc040edc88fa" tb_post_type="post" tb_member_uuid="undefined" tb_member_status="undefined"></script><style>:root {--ghost-accent-color: #2a82cd;}</style>
+    <meta name="ahrefs-site-verification" content="ecb142908b90377595a7bf25d2979bee53c8eda371700789cef15a6da70ea790">
+
+<!-- loads more interviews with theme --> 
+<script>themeGlobal.autoloadResources = true</script>
+
+<meta name="ahrefs-site-verification" content="4603482ebb63ae7febaf4943646b4c1e3051e0b5ff7b97e156355f88f6719def">
+<meta name="msvalidate.01" content="174686B2F7876A77A3E8C206D09945F1" />
+<!-- <script async data-uid="b3e0f2df93" src="https://deft-author-9787.ck.page/b3e0f2df93/index.js"></script>   --> 
+<style type="text/css">
+    
+    .btn--brand, .header .signup-link {
+    --text-accent: var(--color-brand-contrast);
+    --bg-accent: #2a82cd;
+}
+    .author-avatar, .post-info__author  {
+        display:none;
+    }
+   
+    .h1 {
+    text-align: center;
+padding-top: 20px;
+    }
+    
+    .feed-image {
+    border: 2px solid #f7f7f7;
+    }
+    
+   .input.formkit-input {
+       border:1px solid black !important;
+    }
+    
+    #joinNewsletterPara {
+        margin: 10px 0px;
+    }
+  
+ .single-meta-item {
+     color:#736d6d;
+    }
+ 
+    h1 {
+         text-transform: capitalize;
+    }
+
+    
+    .site-header .menu-item {
+
+font-size: 16px;
+}
+    [data-form="503b0b99-35c5-11ec-96e5-06b4694bee2a"] .emailoctopus-form input[type=submit] {
+    
+    font-size: 16px;
+    font-weight: 700;
+}
+	
+    #mc-embedded-subscribe {
+        background-color:darkgreen;
+        color:white;
+    }
+    .gh-btn gh-btn-accent {
+        background-color:darkgreen;
+    }
+    
+    .kg-button-card a.kg-btn-accent {
+    background-color: green;
+    color: #fff;
+        width: 205px;
+    height: 70px;
+       justify-content: center;
+        font-weight:600;
+}
+    
+    .inline-container {
+        
+    	background-color:#f7f7f7;
+    	padding: 15px;
+    	border-radius: 15px;
+    }  
+  
+
+   .logo-image {
+height: 40px;
+} 
+    
+    
+.site-header-content {
+    background-color:white;
+    color:black;
+    }
+    
+    .home-template .gh-head.has-cover {
+        background-color:black;
+    }
+   
+.post-template .m-hero {
+display:none;
+}
+
+
+    
+    .single-media {
+        display:none;
+    }
+    
+    .feed-header {
+        display:none;
+    } 
+    
+.form-button {
+  background-color:darkgreen;
+    
+    }
+    
+    .feed-image {
+    width: 320px;
+}
+    
+   #single-cta-link {
+        align-items: center;
+    background-color: darkgreen;
+    
+    color: white;
+    text-decoration: none;
+    font-weight: 800;
+    padding: 10px 20px 8px 20px;
+    border-radius: 0 8px 8px 8px;
+    display: inline-block;
+   
+    font-family:sans-serif;
+       position: fixed;
+       box-shadow: rgb(35 31 32 / 20%) 10px 18px 30px;
+    
+    
+   }
+
+  .hero , .is-home {
+    background-color: white;
+  }
+
+  .btn {
+    background-color:#2a82cd;
+  }
+
+
+
+</style>
+  </head>
+  <body class="post-template tag-blog " data-hero-image="">
+    <div class="progress-bar"></div>
+    
+      <header class="header js-header" data-header="normal">
+  <div class="container wrapper flex is-rel header__inner">
+<a class="header__brand" href="../../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">        <picture class="">
+  <source 
+    srcset="../../content/images/size/w300/format/webp/2021/10/180x41.png 300w,"
+    data-sizes="auto"
+    type="image/webp"
+  >
+  <img class="header__logo"
+    data-srcset="/content/images/size/w300/2021/10/180x41.png 300w,"
+    srcset="../../content/images/size/w30/2021/10/180x41.png"
+    data-sizes="auto"
+    data-src="/content/images/size/w100/2021/10/180x41.png"
+    src="../../content/images/size/w30/2021/10/180x41.png"
+    alt="Get into tech without a CS degree"
+    loading="eager"
+  >
+</picture></a>
+    <nav class="header__menu items-center">
+      <ul class="nav">
+    <li class="nav-home" 
+      data-label="Home" data-length="4">
+      <a href="../../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">
+        <span>Home</span>
+      </a>
+    </li>
+    <li class="nav-jobs" 
+      data-label="Jobs" data-length="4">
+      <a href="https://www.nocsdegree.com/jobs-newsletter/">
+        <span>Jobs</span>
+      </a>
+    </li>
+    <li class="nav-sponsor" 
+      data-label="Sponsor" data-length="7">
+      <a href="../../sponsor-no-cs-degree/index.html">
+        <span>Sponsor</span>
+      </a>
+    </li>
+    <li class="nav-about" 
+      data-label="About" data-length="5">
+      <a href="../../about/index.html">
+        <span>About</span>
+      </a>
+    </li>
+</ul>
+
+        <div class="header__menu--sub items-center">
+          <button class="header__menu--more is-mainitem" aria-label="Menu"><i class="icon icon-dots">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-dots" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <circle cx="5" cy="12" r="1"></circle>
+  <circle cx="12" cy="12" r="1"></circle>
+  <circle cx="19" cy="12" r="1"></circle>
+</svg>
+</i></button>
+          <ul class="nav secondary submenu">
+    <li class="nav-about" 
+      data-label="About" data-length="5">
+      <a href="../../about/index.html">
+        <span>About</span>
+      </a>
+    </li>
+    <li class="nav-blog nav-current-parent" 
+      data-label="Blog" data-length="4">
+      <a href="../index.html">
+        <span>Blog</span>
+      </a>
+    </li>
+    <li class="nav-contact" 
+      data-label="Contact" data-length="7">
+      <a href="../../contact/index.html">
+        <span>Contact</span>
+      </a>
+    </li>
+    <li class="nav-privacy-policy" 
+      data-label="Privacy policy" data-length="14">
+      <a href="../../privacypolicy/index.html">
+        <span>Privacy policy</span>
+      </a>
+    </li>
+    <li class="nav-terms-and-conditions" 
+      data-label="Terms and Conditions" data-length="20">
+      <a href="../../terms-and-conditions/index.html">
+        <span>Terms and Conditions</span>
+      </a>
+    </li>
+    <li class="nav-advertiser-terms-and-conditions" 
+      data-label="Advertiser terms and conditions" data-length="31">
+      <a href="../../advertiser-terms-and-conditions/index.html">
+        <span>Advertiser terms and conditions</span>
+      </a>
+    </li>
+    <li class="nav-pete-codes-limited-registered-in-scotland-company-number-sc786142-cowan-partners-60-constitution-street-edinburgh-lothian-scotland-eh6-6rr" 
+      data-label="Pete Codes Limited. Registered in Scotland. Company number: SC786142, Cowan &amp; Partners, 60 Constitution Street, Edinburgh, Lothian, Scotland, EH6 6RR" data-length="149">
+      <a href="../../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">
+        <span>Pete Codes Limited. Registered in Scotland. Company number: SC786142, Cowan &amp; Partners, 60 Constitution Street, Edinburgh, Lothian, Scotland, EH6 6RR</span>
+      </a>
+    </li>
+</ul>
+        </div>
+    </nav>
+
+    <span class="header--spacer"></span>
+
+    <button class="btn-toggle header-search__toggle" data-ghost-search title="Search" aria-label="Search">
+      <i class="icon icon-search">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+</i>    </button>
+
+        <a href="../../signup/index.html" class="btn signup-link btn--brand radius" data-portal="signup">Subscribe</a>
+      
+
+    <div class="member-menu js-member-menu">
+      <a href="../../signup/index.html" data-portal="signup" class="signup-link">
+        <i class="icon icon-arrow-up-right icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-arrow-up-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <line x1="17" y1="7" x2="7" y2="17" />
+  <polyline points="8 7 17 7 17 16" />
+</svg>
+
+
+
+</i>Sign up
+      </a>
+
+      <a href="../../signin/index.html" data-portal="signin" class="signin-link">
+        <i class="icon icon-login icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-log-in">
+  <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+  <polyline points="10 17 15 12 10 7"></polyline>
+  <line x1="15" y1="12" x2="3" y2="12"></line>
+</svg>
+</i>Sign in
+      </a>
+</div>
+    <button class="btn-toggle menu__toggle js-menu-open"
+      type="button" title="Menu" aria-label="Menu">
+        <span></span>
+        <span></span>
+    </button>
+  </div>
+</header>
+
+
+      <div class="menu js-menu">
+  <div class="menu__header flex content-end">
+    <button class="btn-toggle menu__toggle is-active js-menu-close"
+      type="button" title="Menu" aria-label="Menu">
+        <span></span>
+        <span></span>
+    </button>
+  </div>
+
+  <nav class="menu__navigation">
+    <ul class="nav">
+    <li class="nav-home" 
+      data-label="Home" data-length="4">
+      <a href="../../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">
+        <span>Home</span>
+      </a>
+    </li>
+    <li class="nav-jobs" 
+      data-label="Jobs" data-length="4">
+      <a href="https://www.nocsdegree.com/jobs-newsletter/">
+        <span>Jobs</span>
+      </a>
+    </li>
+    <li class="nav-sponsor" 
+      data-label="Sponsor" data-length="7">
+      <a href="../../sponsor-no-cs-degree/index.html">
+        <span>Sponsor</span>
+      </a>
+    </li>
+    <li class="nav-about" 
+      data-label="About" data-length="5">
+      <a href="../../about/index.html">
+        <span>About</span>
+      </a>
+    </li>
+</ul>
+
+      <ul class="nav secondary submenu">
+    <li class="nav-about" 
+      data-label="About" data-length="5">
+      <a href="../../about/index.html">
+        <span>About</span>
+      </a>
+    </li>
+    <li class="nav-blog nav-current-parent" 
+      data-label="Blog" data-length="4">
+      <a href="../index.html">
+        <span>Blog</span>
+      </a>
+    </li>
+    <li class="nav-contact" 
+      data-label="Contact" data-length="7">
+      <a href="../../contact/index.html">
+        <span>Contact</span>
+      </a>
+    </li>
+    <li class="nav-privacy-policy" 
+      data-label="Privacy policy" data-length="14">
+      <a href="../../privacypolicy/index.html">
+        <span>Privacy policy</span>
+      </a>
+    </li>
+    <li class="nav-terms-and-conditions" 
+      data-label="Terms and Conditions" data-length="20">
+      <a href="../../terms-and-conditions/index.html">
+        <span>Terms and Conditions</span>
+      </a>
+    </li>
+    <li class="nav-advertiser-terms-and-conditions" 
+      data-label="Advertiser terms and conditions" data-length="31">
+      <a href="../../advertiser-terms-and-conditions/index.html">
+        <span>Advertiser terms and conditions</span>
+      </a>
+    </li>
+    <li class="nav-pete-codes-limited-registered-in-scotland-company-number-sc786142-cowan-partners-60-constitution-street-edinburgh-lothian-scotland-eh6-6rr" 
+      data-label="Pete Codes Limited. Registered in Scotland. Company number: SC786142, Cowan &amp; Partners, 60 Constitution Street, Edinburgh, Lothian, Scotland, EH6 6RR" data-length="149">
+      <a href="../../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">
+        <span>Pete Codes Limited. Registered in Scotland. Company number: SC786142, Cowan &amp; Partners, 60 Constitution Street, Edinburgh, Lothian, Scotland, EH6 6RR</span>
+      </a>
+    </li>
+</ul>
+  </nav>
+
+  <div class="menu__actions flex w-100">
+        <a href="../../signin/index.html" data-portal="signin" class="btn signin-link btn--bordered radius m-r">
+          Log in
+        </a>
+        <a href="../../signup/index.html" data-portal="signup" class="btn signup-link btn--brand radius">
+          Subscribe
+        </a>
+  </div>
+
+  <template data-toggle-template>
+    <button class="submenu-toggle" onclick="this.parentNode.classList.toggle('is-active')" title="Menu toggle" aria-label="Menu toggle">
+      <i class="icon icon-chevron-down">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-chevron-down" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+   <polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+</i>    </button>
+  </template>
+
+</div>
+    <main class="main">
+      
+
+  <div class="container wrapper">
+  
+      <div class="post-hero is-post" 
+    data-feature-image="true" data-image-style="resource">
+    
+    <div class="post-hero__content flex flex-col">
+      <h1 class="post-hero__title">Becoming a Software Engineer in the UK - a career guide</h1>
+    
+
+        <div class="post-info text-acc m-t"> 
+  <ul class="post-info__avatars">
+      <li class="author-avatar has-image">
+        <a href="../../author/pete/index.html" title="Pete Codes" aria-label="Pete Codes">
+            <picture class="">
+  <source 
+    data-srcset="/content/images/size/w30/format/webp/2025/04/6OWozP8j_400x400-5.jpg 30w,/content/images/size/w100/format/webp/2025/04/6OWozP8j_400x400-5.jpg 100w,"
+    data-sizes="auto"
+    type="image/webp"
+  >
+  <img class="lazyload"
+    data-srcset="/content/images/size/w30/2025/04/6OWozP8j_400x400-5.jpg 30w,/content/images/size/w100/2025/04/6OWozP8j_400x400-5.jpg 100w,"
+    srcset="../../content/images/size/w30/2025/04/6OWozP8j_400x400-5.jpg"
+    data-sizes="auto"
+    data-src="/content/images/size/w100/2025/04/6OWozP8j_400x400-5.jpg"
+    src="../../content/images/size/w30/2025/04/6OWozP8j_400x400-5.jpg"
+    alt="Pete Codes"
+    
+  >
+</picture>        </a>
+      </li>
+  </ul>
+  <div class="post-info__detail">
+    <span class="post-info__author"><a href="../../author/pete/index.html">Pete Codes</a></span>
+    <div class="post-info__dr">
+      <time datetime="2022-06-07">Jun 7, 2022</time> 
+      <span class="post-info__readtime">7 min read</span>
+    </div>
+  </div>
+</div>    </div>
+
+      <div class="post-hero__media">
+        <figure class="post-hero__figure">
+          <picture class="">
+  <source 
+    data-srcset="/content/images/size/w300/format/webp/2022/06/Becoming-a-Software-Engineer-in-the-UK.png 300w,/content/images/size/w600/format/webp/2022/06/Becoming-a-Software-Engineer-in-the-UK.png 600w,/content/images/size/w1000/format/webp/2022/06/Becoming-a-Software-Engineer-in-the-UK.png 1000w,/content/images/size/w2000/format/webp/2022/06/Becoming-a-Software-Engineer-in-the-UK.png 2000w"
+    data-sizes="auto"
+    type="image/webp"
+  >
+  <img class="lazyload post-hero__img"
+    data-srcset="/content/images/size/w300/2022/06/Becoming-a-Software-Engineer-in-the-UK.png 300w,/content/images/size/w600/2022/06/Becoming-a-Software-Engineer-in-the-UK.png 600w,/content/images/size/w1000/2022/06/Becoming-a-Software-Engineer-in-the-UK.png 1000w,/content/images/size/w2000/2022/06/Becoming-a-Software-Engineer-in-the-UK.png 2000w"
+    srcset="../../content/images/size/w30/2022/06/Becoming-a-Software-Engineer-in-the-UK.png"
+    data-sizes="auto"
+    data-src="/content/images/size/w100/2022/06/Becoming-a-Software-Engineer-in-the-UK.png"
+    src="../../content/images/size/w30/2022/06/Becoming-a-Software-Engineer-in-the-UK.png"
+    alt="Becoming a Software Engineer in the UK - a career guide"
+    
+  >
+</picture>          
+        </figure>
+      </div>
+
+  </div>
+
+
+    <article class="post tag-blog content post-access-public">
+      <p>Software development is a career field which has lots of benefits: remote work, high pay, intellectual challenge and a casual work environment, in most cases. Many companies also allow you to work whenever suits you - this is known as working asyncronously or "async" for short. </p><p>And the best part? <a href="../../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">You do not need a university degree</a> to become a developer!</p><p>In this article I'm going to go over lots of questions I see people asking about becoming a Software Developer in the UK. Buckle up! </p><h2 id="is-there-a-shortage-of-programmers-in-the-uk">Is there a shortage of programmers in the UK?</h2><p>Programmers are in high demand in the UK. There is not enough supply of programmers to fit the needs of the burgeoning tech scene in Britain. More and more industries are becoming digitised - it's hard to think of a purchase that people make nowadays without reaching for their computer or phone. </p><p>This problem has got worse as Brexit has meant many Software Engineers left the UK to work on continental Europe. High salaries in the US also draw UK developers away from homegrown companies, which increases the shortage. In recent years the UK government has spent £100m in training new Computer Science teachers in secondary schools. </p><p>Some 66% of employers in a <a href="https://www.itpro.co.uk/business-strategy/careers-training/361473/uk-digital-skills-shortage-all-time-high?ref=nocsdegree.com">UK survey</a> said that the shortage of developers was hurting their business. Another study by MIT found that UK employers plan to increase their developer headcount by 68% compared to figures in 2020. There has been a huge increase in the number of coding bootcamps and online learning platforms in recent years, which also point to a big market demand for coders in the UK. </p><h2 id="how-much-does-a-junior-software-engineer-make-in-the-uk">How much does a Junior Software Engineer make in the UK?</h2><p>Like most jobs, salaries for Junior Software Engineers have traditionally varied depending on where you live with the highest pay in London and the South East, followed by other tech hubs such as Cambridge, Edinburgh, Manchester and Bristol. </p><p>The good news is that due to Covid, remote work has become even more common than it already was. This means that salary differences have tended to level up to London levels for developers working remotely from smaller cities. </p><p>It's now realistic to earn a London Software Engineer salary while working from a town or city in the UK with a much cost of living. You can even work from rural areas if you can get a good broadband connection. </p><p><a href="https://www.nocsdegree.com/jobs/">Remote Junior Software Engineer job</a> salaries typically range from £30,000 to £40,000. Some employers may offer slightly less or more. Knowledge of in-demand devops skills like AWS or Azure will usually mean a higher salary. In certain cases, salaries can be over £60,000 as this advert for a Junior Java Engineer at Lloyd's bank shows:</p><figure class="kg-card kg-image-card"><img src="../../content/images/2022/06/Screenshot-2022-06-06-at-15.33.33.png" class="kg-image" alt="Lloyds job advert" loading="lazy" width="519" height="395"></figure><h2 id="what-would-be-a-junior-front-end-developers-salary-in-london">What would be a Junior Front-End Developer's salary in London?</h2><p>You can expect a range from £24,000 to £40,000 for a <a href="https://www.nocsdegree.com/jobs/">Junior Front-End Developer position</a> in London. These jobs will usually require knowledge of a modern JavaScript library or framework such as Angular, React or Vue. Junior Software Engineers in the UK who can are full-stack and can write code on the back end as well can command higher salaries. </p><!--kg-card-begin: markdown--><p><a href="https://petecodes.gumroad.com/l/mentors?ref=nocsdegree.com"><img src="../../content/images/2022/07/mentors-1-3-2.png" alt="coding mentors" loading="lazy"></a></p>
+<!--kg-card-end: markdown--><h2 id="how-do-i-become-a-developer-in-the-uk">How do I become a developer in the UK?</h2><p>Without the time and expense of going to university in the UK, you have a few options to become a developer. </p><ul><li>Teach yourself coding online</li></ul><p>This approach has pros and cons. It's definitely a lot cheaper than either university or a coding bootcamp. You can conceivably learn from a relatively cheap course such as <a href="../../courses/zero-to-mastery-complete-web-developer/index.html">Zero to Mastery</a> for<strong> </strong>less than £224 a year. Hannah went from working in retail to becoming a Software Engineer after taking that course. </p><!--kg-card-begin: markdown--><p><a href="https://academy.zerotomastery.io/p/complete-web-developer-zero-to-mastery?affcode=441520_bguarr6q&ref=nocsdegree.com"><img src="../../content/images/2021/02/Screenshot-2021-02-03-at-17.27.02.png" alt="Zero to Mastery coding course" loading="lazy"></a></p>
+<!--kg-card-end: markdown--><p>You also get to learn exactly what you want. Don't want to learn enterprise software like Java at a bootcamp? You don't have to! You can tailor-make your own programme when you teach yourself. </p><p>This freedom to choose your curriculum could also be a disadvantage if you become overwhelmed with the choice of coding languages, frameworks and libraries you can learn. At a coding bootcamp the curriculum is chosen for you whereas you'll need to decide yourself what is good to learn. </p><p>You'll also have to motivate yourself on your own. </p><ul><li>Go to a coding bootcamp </li></ul><p><a href="https://www.bootcampindex.com/category-uk?ref=nocsdegree.com">Coding bootcamps in the UK</a> have their own advantages and disadvantages. A clear advantage is your teachers will decide what you need to learn and you don't have to use time and energy deciding what is valuable to learn. </p><p><a href="https://www.bootcampindex.com/category-uk?ref=nocsdegree.com">Coding bootcamps</a> also usually provide career support. This could take the form of reviewing your CV or even introducing you to local employers at meetups. Many coding bootcamps earn money when companies hire their graduates so they are incentivised to find you a job fast. </p><p>Coding bootcamps also provide you with company as you'll experience the ups and downs of learning to code with other people. This can also improve your career network in the long run. </p><p><a href="../../musician-developer-makers-bootcamp/index.html">Danielle switched career with Makers bootcamp in London.</a> She was able to get a job at Vodafone as a Junior Software Engineer. </p><figure class="kg-card kg-image-card"><img src="../../content/images/2022/06/dani_booysen.jpg" class="kg-image" alt="Dani" loading="lazy" width="568" height="548"></figure><h2 id="do-you-need-a-degree-to-be-a-software-engineer-in-the-uk">Do you need a degree to be a Software Engineer in the UK?</h2><p>No! You definitely do not need a university degree to be a Software Engineer in the UK. The country has many reputable coding bootcamps who supply the UK's blue chip companies with Junior Software Engineers every year. The UK is also generally more open to self-taught developers who haven't been to university or a coding bootcamp. </p><p>There is a huge demand for Software Engineers in the UK and so companies tend to be slightly more willing than the US to hire developers who do not have Computer Science degrees. </p><!--kg-card-begin: markdown--><p><a href="https://www.nocsdegree.com/jobs/"><img src="../../content/images/2021/08/No-CS-OK-screenshot-August-2021.png" alt="No-CS-OK-screenshot-August-2021" loading="lazy"></a></p>
+<!--kg-card-end: markdown--><h2 id="is-london-good-for-tech-jobs">Is London good for tech jobs?</h2><p>London is an excellent place for finding tech jobs as it's the main centre for the UK tech industry. Not only does London have the most startups in the UK, it also has the City, one of the most most important financial cities in the whole world. </p><p>Added to that, you have the fact that most UK government jobs are based in London. These jobs offer less pay but greater security and pensions than working in the private sector. </p><h2 id="is-london-a-good-place-for-a-software-engineer">Is London a good place for a Software Engineer?</h2><p>Yes! Aside from London being an excellent place for finding a Junior Software Engineer job, it's also a good place for people in tech in general. London boasts lots of meetups for developers and startup founders where you can meet other Software Engineers. </p><p>London has a world-class transport system with the newly opened Elizabeth Line (or Crossrail, as others call it) providing high speed travel from west to east, including one of the world's busiest airports, Heathrow. London also has a high speed railway to Paris, Brussels and Amsterdam and it's easy to travel to other UK tech hubs like Bristol, Cambridge and Edinburgh. </p><p>London is also home to lots of co-working spaces and cafes are generally very laptop-friendly. </p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="../../content/images/2022/06/widen-1680-noupsize-26792-the-hanging-garden-room-2.jpg" class="kg-image" alt="Missionworks co-working" loading="lazy" width="1680" height="1120" srcset="../../content/images/size/w600/2022/06/widen-1680-noupsize-26792-the-hanging-garden-room-2.jpg 600w, ../../content/images/size/w1000/2022/06/widen-1680-noupsize-26792-the-hanging-garden-room-2.jpg 1000w, ../../content/images/size/w1600/2022/06/widen-1680-noupsize-26792-the-hanging-garden-room-2.jpg 1600w, ../../content/images/2022/06/widen-1680-noupsize-26792-the-hanging-garden-room-2.jpg 1680w" sizes="(min-width: 720px) 720px"><figcaption>Missionworks co-working</figcaption></figure><h2 id="why-is-the-average-software-engineer-salary-lower-in-the-uk-than-in-the-us">Why is the average Software Engineer salary lower in the UK than in the US?</h2><p>Although Software Engineer salaries are high compared to other UK jobs, it is fair to point out they are a lot lower than US developer salaries. So why is this?</p><ul><li>Venture capital is bigger in the US</li></ul><p>Venture capital funds, mostly based in and around San Francisco, channel phenomenal amounts of money into startups in the US. As investors are eager to own a piece of the next billion dollar company, they are happy to fund hundreds of startups if just one of their startups is successful. This means each time a startup raises capital from investors, there is a lot of money to spend on Software Engineer salaries. This inevitably has pushed up salaries in the UK. </p><p>In comparison with the US, the venture capital scene in the UK is relatively small. Investors in the UK generally have less money and so when they fund startups, they have less money to pay for salaries so pay in the UK is lower as a result. </p><ul><li>The US has a far bigger consumer market</li></ul><p>A further reason that pay in the US is higher is simply the fact that there are more consumers there. As of June 2022 the US has population of around 500 million whereas the UK has only 66 million. </p><p>Let's imagine a scenario: Company A is a budgeting app based in the US. It charges $10 a month and has a potential market of 500 million people. If every man, woman and child bought their app, they would make $5bn a month. </p><p>Company B is a budgeting app but it's based in the UK. It also charges $10 (or £10!) a month to it's market of 66 million people. If every Brit buys their app, they would earn $660m a month. </p><p>So you can see that companies in the US with their far bigger market have a huge advantage!</p><p>One caveat is that there are many remote companies with offices in London, such as Veed, which offers salaries competitive with San Francisco and New York. </p><h2 id="conclusion">Conclusion</h2><p>So there we have it! You can realistically earn up to £40,000 as a Junior Software Engineer in the UK. We've gone over the fact that you can <a href="../../courses/index.html">teach yourself to code</a> or go to a <a href="https://www.bootcampindex.com/category-uk?ref=nocsdegree.com">coding bootcamp</a> and you don't need a degree. </p><p>Salaries tend to be higher in London but as remote work has soared in recent years, you can often be paid a London salary while working in a cheaper city in the UK. While British pay for developers won't be able to compete with US companies, it's higher than average UK salaries. Added to that is the fact that there is a major shortage of Software Developers in the UK. </p><p>All these factors combine to make Software Engineering an extremely lucrative path in the UK. </p><!--kg-card-begin: html--><script async data-uid="7bbdf2f176" src="https://deft-author-9787.ck.page/7bbdf2f176/index.js"></script><!--kg-card-end: html--><p></p>
+    </article>
+
+          <div class="post-tags content-width">
+        <a href="../../tag/blog/index.html" >blog</a>
+    </div>
+
+        <div class="social-share content-width m-b-xl">
+  <a class="social-share__item twitter js-share" target="_blank"
+      href="https://twitter.com/share?text=Becoming%20a%20Software%20Engineer%20in%20the%20UK%20-%20a%20career%20guide&amp;url=https://www.nocsdegree.com/blog/becoming-software-developer-uk/"
+      title="Share on Twitter" aria-label="Share on Twitter">
+    <i class="icon icon-twitter icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-twitter" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M22 4.01c-1 .49 -1.98 .689 -3 .99c-1.121 -1.265 -2.783 -1.335 -4.38 -.737s-2.643 2.06 -2.62 3.737v1c-3.245 .083 -6.135 -1.395 -8 -4c0 0 -4.182 7.433 4 11c-1.872 1.247 -3.739 2.088 -6 2c3.308 1.803 6.913 2.423 10.034 1.517c3.58 -1.04 6.522 -3.723 7.651 -7.742a13.84 13.84 0 0 0 .497 -3.753c-.002 -.249 1.51 -2.772 1.818 -4.013z" />
+</svg>
+
+
+
+</i>    <span>Tweet</span>
+  </a>
+  <a class="social-share__item facebook js-share" target="_blank"
+      href="https://www.facebook.com/sharer.php?u=https://www.nocsdegree.com/blog/becoming-software-developer-uk/"
+      title="Share on Facebook" aria-label="Share on Facebook">
+    <i class="icon icon-facebook icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-facebook" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3" />
+</svg>
+
+
+
+</i>    <span>Share</span>
+  </a>
+  <a class="social-share__item linkedin js-share" target="_blank"
+      href="https://www.linkedin.com/shareArticle?mini=true&url=https://www.nocsdegree.com/blog/becoming-software-developer-uk/&title=Becoming%20a%20Software%20Engineer%20in%20the%20UK%20-%20a%20career%20guide&summary=Becoming%20a%20Software%20Engineer%20in%20the%20UK%20-%20a%20career%20guide"
+      title="Share on Linkedin" aria-label="Share on Linkedin">
+    <i class="icon icon-linkedin icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-linkedin">
+  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+  <rect x="2" y="9" width="4" height="12"></rect>
+  <circle cx="4" cy="4" r="2"></circle>
+</svg>
+</i>    <span>Share</span>
+  </a>
+  <a class="social-share__item mail"
+      href="mailto:?subject=Becoming%20a%20Software%20Engineer%20in%20the%20UK%20-%20a%20career%20guide&body=https://www.nocsdegree.com/blog/becoming-software-developer-uk/&nbsp;Becoming%20a%20Software%20Engineer%20in%20the%20UK%20-%20a%20career%20guide"
+      title="Share by email" aria-label="Share by email">
+    <i class="icon icon-mail icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-mail" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <rect x="3" y="5" width="18" height="14" rx="2" />
+  <polyline points="3 7 12 13 21 7" />
+</svg>
+</i>    <span>Email</span>
+  </a>
+  <button class="copy-link copy js-copy-link" data-url="https://www.nocsdegree.com/blog/becoming-software-developer-uk/"
+      title="Copy to clipboard" data-label="Copied!" aria-label="Copy to clipboard">
+    <i class="icon icon-copy icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <rect x="8" y="8" width="12" height="12" rx="2" />
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2" />
+</svg>
+</i>    <span>Copy</span>
+  </button>
+</div>
+
+
+        <div class="content-width author-info">
+          <span class="section-title text-10 m-b uppercase">About the author</span>
+
+            <div class="author-card in-post m-b-xl author-pete">
+  
+    <a href="../../author/pete/index.html">
+      <figure class="author-card__profile">
+        <picture class="">
+  <source 
+    data-srcset="/content/images/size/w100/format/webp/2025/04/6OWozP8j_400x400-5.jpg 100w,/content/images/size/w300/format/webp/2025/04/6OWozP8j_400x400-5.jpg 300w,/content/images/size/w600/format/webp/2025/04/6OWozP8j_400x400-5.jpg 600w,"
+    data-sizes="auto"
+    type="image/webp"
+  >
+  <img class="lazyload author-card__img"
+    data-srcset="/content/images/size/w100/2025/04/6OWozP8j_400x400-5.jpg 100w,/content/images/size/w300/2025/04/6OWozP8j_400x400-5.jpg 300w,/content/images/size/w600/2025/04/6OWozP8j_400x400-5.jpg 600w,"
+    srcset="../../content/images/size/w30/2025/04/6OWozP8j_400x400-5.jpg"
+    data-sizes="auto"
+    data-src="/content/images/size/w100/2025/04/6OWozP8j_400x400-5.jpg"
+    src="../../content/images/size/w30/2025/04/6OWozP8j_400x400-5.jpg"
+    alt="Pete Codes"
+    
+  >
+</picture>      </figure>
+    </a>
+
+  <div class="author-card__content flex-1 has-image">
+    <h2 class="author-card__name"><a href="../../author/pete/index.html">Pete Codes</a></h2>
+    
+    <p class="author-card__bio">Hey, I&#x27;m Pete and the creator of this site. 
+
+I am a self-taught web developer and I&#x27;m based in Edinburgh, Scotland. </p>
+    
+    <div class="author-card__info flex flex-cc">
+
+      <ul class="author-card__social  has-twitter has-website">
+          <li>
+            <a href="https://x.com/petecodes" class=""
+              title="Twitter" aria-label="Twitter"
+              target="_blank" rel="noopener noreferrer">
+              <i class="icon icon-twitter icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-twitter" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M22 4.01c-1 .49 -1.98 .689 -3 .99c-1.121 -1.265 -2.783 -1.335 -4.38 -.737s-2.643 2.06 -2.62 3.737v1c-3.245 .083 -6.135 -1.395 -8 -4c0 0 -4.182 7.433 4 11c-1.872 1.247 -3.739 2.088 -6 2c3.308 1.803 6.913 2.423 10.034 1.517c3.58 -1.04 6.522 -3.723 7.651 -7.742a13.84 13.84 0 0 0 .497 -3.753c-.002 -.249 1.51 -2.772 1.818 -4.013z" />
+</svg>
+
+
+
+</i>            </a>
+          </li>
+          <li>
+            <a href="https://www.petecodes.io" class=""
+              title="Website" aria-label="Website"
+              target="_blank" rel="noopener noreferrer">
+              <i class="icon icon-link icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5" />
+  <path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5" />
+</svg>
+
+
+
+</i>            </a>
+          </li>
+      </ul>
+    </div>
+  </div>
+</div>        </div>
+  </div>
+
+
+
+
+<div class="container wrapper flex flex-wrap gap-lg m-b-lg">
+  
+          <div class="related-posts radius-double p-lg flex-1 self-align-start">
+        <span class="section-title sm m-b uppercase">Read next</span>
+        <div class="post-list m-b-sm">
+            <a class="post-list-item" href="../is-ruby-on-rails-dead/index.html">
+              <h3 class="post-list-item__title">Is Ruby on Rails dead? No!</h3>
+              <i class="icon icon-chevron-right">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-chevron-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+   <polyline points="9 6 15 12 9 18"></polyline>
+</svg>
+</i>            </a>
+            <a class="post-list-item" href="../can-you-learn-to-code-without-college/index.html">
+              <h3 class="post-list-item__title">Can you learn to code without college? Yes!</h3>
+              <i class="icon icon-chevron-right">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-chevron-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+   <polyline points="9 6 15 12 9 18"></polyline>
+</svg>
+</i>            </a>
+            <a class="post-list-item" href="../becoming-a-developer-at-35/index.html">
+              <h3 class="post-list-item__title">Becoming a Software Developer at 35</h3>
+              <i class="icon icon-chevron-right">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-chevron-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+   <polyline points="9 6 15 12 9 18"></polyline>
+</svg>
+</i>            </a>
+            <a class="post-list-item" href="../countries-where-stripe-available/index.html">
+              <h3 class="post-list-item__title">Countries where Stripe is available in 2022</h3>
+              <i class="icon icon-chevron-right">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-chevron-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+   <polyline points="9 6 15 12 9 18"></polyline>
+</svg>
+</i>            </a>
+            <a class="post-list-item" href="../what-is-javascript-used-for-wordle/index.html">
+              <h3 class="post-list-item__title">What is JavaScript used for? Explaining with Wordle</h3>
+              <i class="icon icon-chevron-right">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-chevron-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+   <polyline points="9 6 15 12 9 18"></polyline>
+</svg>
+</i>            </a>
+        </div>
+      </div>
+</div>
+
+
+    </main>
+
+          <section class="container wrapper section cta m-b-0 is-post" >
+      <div class="cta__inner radius-double is-rel w-100 p-t-lg p-b-lg">
+        <div class="cta__content flex flex-col is-rel z-index-1">
+          <h2 class="cta__title">Get into tech without a CS degree</h2>
+          <p id="cta-input-label" class="cta__description opacity-075">Read 200+ interviews with self-taught and bootcamp-trained developers</p>
+          
+              <form class="subscribe-form" 
+  data-members-form="signup" data-style="inline-joined">
+  <input data-members-email class="" 
+    type="email" autocomplete="email" placeholder="Your email address" 
+    aria-labelledby="cta-input-label" required> 
+  <button class="btn btn--brand btn--gradient uppercase" type="submit">
+    <span>Subscribe</span>
+  </button>
+  <div class="msg-success">Great! Check your inbox and click the link.</div>
+  <div class="msg-error">Sorry, something went wrong. Please try again.</div>
+</form>        </div>
+        
+      </div>
+    </section>
+      
+      <footer class="footer">
+  <div class="container wrapper">
+    <div class="row m-b">
+      <div class="col-xs-12 col-md-4">
+        <div class="footer__brand flex items-center">
+            <picture class="">
+  <source 
+    data-srcset="/content/images/size/w300/format/webp/2021/10/180x41.png 300w,"
+    data-sizes="auto"
+    type="image/webp"
+  >
+  <img class="footer__logo m-r lazyload"
+    data-srcset="/content/images/size/w300/2021/10/180x41.png 300w,"
+    srcset="../../content/images/size/w30/2021/10/180x41.png"
+    data-sizes="auto"
+    data-src="/content/images/size/w100/2021/10/180x41.png"
+    src="../../content/images/size/w30/2021/10/180x41.png"
+    alt="Get into tech without a CS degree"
+    
+  >
+</picture>        </div>
+
+        <div class="footer__description" id="footer-input-label">
+          Read 200+ interviews with self-taught and bootcamp-trained developers
+        </div>
+
+              <form class="subscribe-form radius-rounded m-b" 
+  data-members-form="subscribe" data-style="inline-joined">
+  <input data-members-email class="w-100 radius-rounded" 
+    type="email" autocomplete="email" placeholder="Your email address" 
+    aria-labelledby="footer-input-label" required> 
+  <button class="btn btn--primary radius-rounded" type="submit">
+    <span>Subscribe</span>
+  </button>
+  <div class="msg-success">Great! Check your inbox and click the link.</div>
+  <div class="msg-error">Sorry, something went wrong. Please try again.</div>
+</form>      </div>
+
+      <div class="col-xs-12 col-md-4 m-b footer-nav">
+        <span class="fw-700 m-b-sm display-block text-acc">Navigation</span>
+        <div class="grid col-2">
+          <ul class="nav">
+    <li class="nav-home" 
+      data-label="Home" data-length="4">
+      <a href="../../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">
+        <span>Home</span>
+      </a>
+    </li>
+    <li class="nav-jobs" 
+      data-label="Jobs" data-length="4">
+      <a href="https://www.nocsdegree.com/jobs-newsletter/">
+        <span>Jobs</span>
+      </a>
+    </li>
+    <li class="nav-sponsor" 
+      data-label="Sponsor" data-length="7">
+      <a href="../../sponsor-no-cs-degree/index.html">
+        <span>Sponsor</span>
+      </a>
+    </li>
+    <li class="nav-about" 
+      data-label="About" data-length="5">
+      <a href="../../about/index.html">
+        <span>About</span>
+      </a>
+    </li>
+</ul>
+
+            <ul class="nav secondary submenu">
+    <li class="nav-about" 
+      data-label="About" data-length="5">
+      <a href="../../about/index.html">
+        <span>About</span>
+      </a>
+    </li>
+    <li class="nav-blog nav-current-parent" 
+      data-label="Blog" data-length="4">
+      <a href="../index.html">
+        <span>Blog</span>
+      </a>
+    </li>
+    <li class="nav-contact" 
+      data-label="Contact" data-length="7">
+      <a href="../../contact/index.html">
+        <span>Contact</span>
+      </a>
+    </li>
+    <li class="nav-privacy-policy" 
+      data-label="Privacy policy" data-length="14">
+      <a href="../../privacypolicy/index.html">
+        <span>Privacy policy</span>
+      </a>
+    </li>
+    <li class="nav-terms-and-conditions" 
+      data-label="Terms and Conditions" data-length="20">
+      <a href="../../terms-and-conditions/index.html">
+        <span>Terms and Conditions</span>
+      </a>
+    </li>
+    <li class="nav-advertiser-terms-and-conditions" 
+      data-label="Advertiser terms and conditions" data-length="31">
+      <a href="../../advertiser-terms-and-conditions/index.html">
+        <span>Advertiser terms and conditions</span>
+      </a>
+    </li>
+    <li class="nav-pete-codes-limited-registered-in-scotland-company-number-sc786142-cowan-partners-60-constitution-street-edinburgh-lothian-scotland-eh6-6rr" 
+      data-label="Pete Codes Limited. Registered in Scotland. Company number: SC786142, Cowan &amp; Partners, 60 Constitution Street, Edinburgh, Lothian, Scotland, EH6 6RR" data-length="149">
+      <a href="../../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">
+        <span>Pete Codes Limited. Registered in Scotland. Company number: SC786142, Cowan &amp; Partners, 60 Constitution Street, Edinburgh, Lothian, Scotland, EH6 6RR</span>
+      </a>
+    </li>
+</ul>
+        </div>
+      </div>
+
+      <div class="col-xs-12 col-sm-6 col-md-2 m-b">
+              <span class="fw-700 m-b-sm display-block text-acc">Resources</span>
+              <ul class="nav">
+                  <li><a href="../../tag/coding-bootcamp/index.html">Coding bootcamp</a></li>
+                  <li><a href="../../tag/self-taught-web-developer/index.html">Self Taught Web Developer</a></li>
+                  <li><a href="../../tag/entrepreneurs-who-code/index.html">Entrepreneurs who code</a></li>
+                  <li><a href="../../tag/six-figure-salary/index.html">Six figure salary</a></li>
+              </ul>
+      </div>
+
+      <div class="col-xs-12 col-sm-6 col-md-2 m-b">
+        <span class="fw-700 m-b-sm display-block text-acc">Social</span>
+        <div class="social-links flex flex-col">
+            <a href="https://www.facebook.com/nocsdegreedotcom" class="facebook" aria-label="Facebook"><i class="icon icon-facebook icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-facebook" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3" />
+</svg>
+
+
+
+</i><span>Facebook</span></a>
+
+  <a href="https://x.com/nocsdegree" class="twitter" aria-label="Twitter"><i class="icon icon-twitter icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-twitter" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M22 4.01c-1 .49 -1.98 .689 -3 .99c-1.121 -1.265 -2.783 -1.335 -4.38 -.737s-2.643 2.06 -2.62 3.737v1c-3.245 .083 -6.135 -1.395 -8 -4c0 0 -4.182 7.433 4 11c-1.872 1.247 -3.739 2.088 -6 2c3.308 1.803 6.913 2.423 10.034 1.517c3.58 -1.04 6.522 -3.723 7.651 -7.742a13.84 13.84 0 0 0 .497 -3.753c-.002 -.249 1.51 -2.772 1.818 -4.013z" />
+</svg>
+
+
+
+</i><span>Twitter</span></a>
+
+<a href="https://www.nocsdegree.com/rss" class="rss" aria-label="RSS"><i class="icon icon-rss icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-rss" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <circle cx="5" cy="19" r="1" />
+  <path d="M4 4a16 16 0 0 1 16 16" />
+  <path d="M4 11a9 9 0 0 1 9 9" />
+</svg>
+
+
+
+</i><span>RSS</span></a>
+
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="footer__copy">
+        <span>&copy;2026&nbsp;<a href="../../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">Get into tech without a CS degree</a>.</span>
+        <span>Published with&nbsp;<a href="https://ghost.org">Ghost</a>&nbsp;&&nbsp;<a href="https://brightthemes.com/themes/rinne/">Rinne</a>.</span>
+      </div>
+
+      <div class="color-scheme flex flex-cc radius-half">
+  <div class="color-scheme-symbol">
+    <span class="accent-bg"></span>
+  </div>
+  <select class="color-scheme-select radius-half js-color-scheme-select" aria-label="Change color scheme">
+    <option value="system" selected>System</option>
+    <option value="light">Light</option>
+    <option value="dark">Dark</option>
+  </select>
+  <i class="icon icon-select">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-select" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M17 8.517L12 3 7 8.517M7 15.48l5 5.517 5-5.517"></path>
+</svg>
+
+
+
+</i></div>    </div>
+
+  </div>
+</footer>
+
+    <dialog class="notification">
+  <i class="icon icon-success notification-icon">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-circle-check" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M9 12l2 2l4 -4" />
+</svg>
+
+
+
+</i>  <i class="icon icon-error notification-icon">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-alert-octagon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M8.7 3h6.6c.3 0 .5 .1 .7 .3l4.7 4.7c.2 .2 .3 .4 .3 .7v6.6c0 .3 -.1 .5 -.3 .7l-4.7 4.7c-.2 .2 -.4 .3 -.7 .3h-6.6c-.3 0 -.5 -.1 -.7 -.3l-4.7 -4.7c-.2 -.2 -.3 -.4 -.3 -.7v-6.6c0 -.3 .1 -.5 .3 -.7l4.7 -4.7c.2 -.2 .4 -.3 .7 -.3z" />
+  <line x1="12" y1="8" x2="12" y2="12" />
+  <line x1="12" y1="16" x2="12.01" y2="16" />
+</svg>
+
+
+
+</i>  <i class="icon icon-warning notification-icon">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-alert-triangle" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M12 9v2m0 4v.01" />
+  <path d="M5 19h14a2 2 0 0 0 1.84 -2.75l-7.1 -12.25a2 2 0 0 0 -3.5 0l-7.1 12.25a2 2 0 0 0 1.75 2.75" />
+</svg>
+
+
+
+</i>  <p class="notification-msg signup-success">Great! You’ve successfully signed up.</p> 
+  <p class="notification-msg signin-success">Welcome back! You&#x27;ve successfully signed in.</p> 
+  <p class="notification-msg subscribe-success">You&#x27;ve successfully subscribed to Get into tech without a CS degree.</p> 
+  <p class="notification-msg link-expired">Your link has expired.</p> 
+  <p class="notification-msg checkout-success">Success! Check your email for magic link to sign-in.</p> 
+  <p class="notification-msg billing-success">Success! Your billing info has been updated.</p> 
+  <p class="notification-msg billing-cancel">Your billing was not updated.</p> 
+  <button class="notification-close js-notification-close" aria-label="Close" onclick="closeNotification(event.currentTarget.parentNode);">
+    <i class="icon icon-x">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-x" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <line x1="18" y1="6" x2="6" y2="18" />
+  <line x1="6" y1="6" x2="18" y2="18" />
+</svg>
+</i>  </button>
+</dialog>
+
+      
+    
+
+    
+
+      <script>
+    // Copy button
+    const copyBtn = document.querySelector('.js-copy-link');
+    if (copyBtn) {
+      copyBtn.onclick = function(event) {
+        copyToClipboard(event.currentTarget, event.currentTarget.getAttribute('data-url'));
+      }
+    }
+    
+    /** 
+    * Copy to clipboard
+    * @src - source element
+    * @str - string to copy
+    */ 
+    const copyToClipboard = function(src, str) {
+      const el = document.createElement('textarea');
+      el.value = str;
+      el.setAttribute('readonly', '');
+      el.style.position = 'absolute';
+      el.style.left = '-9999px';
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+
+      src.classList.add('has-tooltip');
+      src.setAttribute('data-label', 'Copied!');
+
+      src.onmouseleave = function() { 
+        src.classList.remove('has-tooltip');
+        setTimeout(function(){
+          src.setAttribute('data-label', '');
+        }, 500); 
+      }
+    };
+  </script>
+
+<script>
+  const navItems = document.querySelectorAll('.header .nav:not(.submenu) li, .menu .nav:not(.submenu) li')
+  const allNavItems = document.querySelectorAll('.is-subitem')
+
+  // Remove '-' signs
+  allNavItems.forEach(item => {
+    const itemName = item.querySelector('a span')
+    itemName.innerText = itemName.innerText.slice(1)
+  });
+
+  // Add subitems in place
+  let subMenu, hasItems
+  navItems.forEach((item, index) => {
+    if (item.classList.contains('is-subitem') && !navItems[index - 1].classList.contains('is-subitem')) navItems[index - 1].classList.add('is-mainitem'); 
+    subMenu = item.classList.contains('is-subitem') ? subMenu : document.createElement('ul');
+    if (item.classList.contains('is-subitem')) { 
+      subMenu.appendChild(item)
+      subMenu.classList.add('nav','submenu')
+    } else { 
+      item.appendChild(subMenu)
+    }
+  });
+</script>
+
+  <script>
+    const submenus = document.querySelectorAll('.menu .is-mainitem')
+    const toggle = document.querySelector('[data-toggle-template]');
+
+    submenus.forEach(menu => { 
+      const toggleBtn = toggle.content.cloneNode(true);
+      menu.appendChild(toggleBtn);
+    });
+  </script>
+
+  <script>
+    // Give the parameter a variable name
+    const qsParams = new URLSearchParams(window.location.search);
+    const isAction = qsParams.has('action');
+    const isStripe = qsParams.has('stripe');
+    const success = qsParams.get('success');
+    const action = qsParams.get('action');
+    const stripe = qsParams.get('stripe');
+
+    if (qsParams && isAction) {
+      if (success === "true") {
+        switch (action) {
+          case 'subscribe':
+            openNotification('subscribe-success');
+            break;
+          case 'signup': 
+            openNotification('signup-success');
+            break;
+          case 'signin':
+            openNotification('signin-success');
+            break;
+          default:
+            break;
+        }
+      } else {
+        openNotification('link-expired');
+      }
+    }
+
+    if (qsParams && isStripe) {
+      switch (stripe) {
+        case 'success':
+          openNotification('checkout-success');
+          break;
+        case 'billing-update-success':
+          openNotification('billing-success');
+          break;
+        case 'billing-update-cancel':
+          openNotification('billing-cancel');
+          break;
+        default:
+          break;
+      }
+    }
+
+    /**
+    * Handle Notifications
+    */
+    function openNotification(type) {
+      const notification = document.querySelector('dialog.notification');
+      if (notification) { 
+        notification.setAttribute('data-msg-type', type);
+        notification.show();
+        setTimeout(function(){ closeNotification(notification); }, 3000);
+      }
+    }
+    
+    /**
+    * Clean URI
+    */
+    function clearURI() {
+      window.history.replaceState({}, '', `${window.location.pathname}`);
+    }
+
+    function closeNotification(notification) {
+      notification.close();
+      clearURI();
+      setTimeout(function(){ notification.removeAttribute('data-msg-type') }, 500);
+    }
+  </script>
+
+
+    <script async defer src="https://cdn.simpleanalytics.io/hello.js"></script> 
+<noscript><img src="https://api.simpleanalytics.io/hello.gif" alt="simple analytics"></noscript>
+
+
+<script>
+document.querySelector('.resource-btn-name').textContent = 'All interviews';
+</script>
+  </body>
+</html>

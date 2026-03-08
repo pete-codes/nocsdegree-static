@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en" data-color-scheme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <title>From Formula One Engineer to self-taught Software Engineer</title>
+
+    <meta name="HandheldFriendly" content="True">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta name="theme-color" content="#2a82cd">
+
+
+    <link rel="preload" href="../assets/dist/app.min.js%3Fv=fa0ea3ca48" as="script">
+    <link rel="preload" href="../assets/dist/app.min.css%3Fv=fa0ea3ca48.css" as="style">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+
+    <link rel="preload stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" 
+          as="style" onload="this.onload=null;this.rel='stylesheet'" crossorigin>
+    <style>body { --font-body: 'Figtree', sans-serif; --font-headings: 'Figtree', sans-serif; }</style>
+
+
+
+
+
+
+
+    <script async defer src="../assets/dist/app.min.js%3Fv=fa0ea3ca48"></script>
+
+    <link rel="stylesheet" type="text/css" href="../assets/dist/app.min.css%3Fv=fa0ea3ca48.css">
+
+    <style>
+  :root {
+    --global-max-width: 1320px; /* site max width */
+    --global-content-width: 680px; /* post-content-width */
+    --global-wide-width: 960px; /* site max width */
+    --global-post-hero-content-max-width: 768px;
+    --global-radius: 5px; /* default radius */
+    --global-gallery-gap: 1em; /* Image gallery distance between images */
+    --global-hyphens: none; /* none/auto */
+    --global-header-height: 72px;
+    --global-theme-notifications: visible; /* visible/hidden */
+    --global-progress-bar: visible; /* visible/hidden */
+    --global-content-preview-fading: 0%; /* 50%-100% for fading effect */
+    --global-hero-img-filter: ;
+    --global-scroll-behavior: auto;
+  }
+</style>
+
+<script>
+  let preferredTheme = localStorage.getItem('PREFERRED_COLOR_SCHEME') || `light`;
+  document.documentElement.setAttribute('data-color-scheme', preferredTheme);
+  
+  // Global values needed
+  const themeGlobal = {
+    currentPage: parseInt(''),
+    nextPage: parseInt(''),
+    nextPageLink: '',
+    maxPages: parseInt(''), 
+    lastPage: `` === `` ? true : false,
+    postsPerPage: parseInt('24'),
+    totalPosts: parseInt(''), 
+    scrollPos: 0,
+    imageLightbox: `true` === `true` ? true : false,
+    autoloadResources: false
+  }
+
+  // Calculate contrast & HSL value;
+  function getBrandColorInfo(hexcolor) {
+    // get contrast
+    if (hexcolor.slice(0, 1) === '#') { hexcolor = hexcolor.slice(1); }
+    if (hexcolor.length === 3) { hexcolor = hexcolor.split('').map(function (hex) { return hex + hex;}).join(''); }
+    let r = parseInt(hexcolor.substr(0,2),16), g = parseInt(hexcolor.substr(2,2),16), b = parseInt(hexcolor.substr(4,2),16);
+    let yiq = ((r * 299) + (g * 587) + (b * 114)) / 1000;
+    const colorContrast = (yiq >= 128) ? '#000' : '#fff';
+
+    //get HSL
+    r /= 255, g /= 255, b /= 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    let h, s, l = (max + min)  /  2;  
+    if ( max == min ) { h = s = 0; } else {
+      let d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      switch(max){
+        case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+        case g: h = (b - r) / d + 2; break;
+        case b: h = (r - g) / d + 4; break;
+      }
+      h /= 6;
+    }
+    const colorHSL = [Math.round(h * 360), Math.round(s * 100), Math.round(l * 100)];
+
+    // return
+    return { colorContrast, colorHSL }
+  };
+
+  const brandColor = getBrandColorInfo("#2a82cd");
+  let style = document.createElement('style');
+  style.innerHTML = `:root { 
+    --color-brand-contrast: ${brandColor.colorContrast}; 
+    --color-brand-h: ${brandColor.colorHSL[0]};
+    --color-brand-s: ${brandColor.colorHSL[1]}%;
+    --color-brand-l: ${brandColor.colorHSL[2]}%;
+    --color-brand-hsl: ${brandColor.colorHSL[0]} ${brandColor.colorHSL[1]}% ${brandColor.colorHSL[2]}%;
+  }`
+  document.getElementsByTagName('head')[0].appendChild(style);
+</script>
+
+    
+    
+     
+
+    <meta name="description" content="Georgina is a self-taught Software Engineer, who learned to code after working in Formula One for McLaren Racing.">
+    <link rel="icon" href="../content/images/size/w256h256/2021/10/symbol-only.png" type="image/png">
+    <link rel="canonical" href="index.html">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="Get into tech without a CS degree">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="From Formula One Engineer to self-taught Software Engineer">
+    <meta property="og:description" content="Georgina is a self-taught Software Engineer, who learned to code after working in Formula One for McLaren Racing.">
+    <meta property="og:url" content="https://www.nocsdegree.com/software-engineer-from-f1/">
+    <meta property="og:image" content="https://www.nocsdegree.com/content/images/size/w1200/2022/09/Georgina---From-F1-Engineer-to-Software-Engineer-2-2-1.png">
+    <meta property="article:published_time" content="2022-09-13T10:22:18.000Z">
+    <meta property="article:modified_time" content="2025-06-11T16:31:29.000Z">
+    <meta property="article:tag" content="Women who code without CS degrees">
+    
+    <meta property="article:publisher" content="https://www.facebook.com/nocsdegreedotcom">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="From Formula One Engineer to self-taught Software Engineer">
+    <meta name="twitter:description" content="Georgina is a self-taught Software Engineer, who learned to code after working in Formula One for McLaren Racing.">
+    <meta name="twitter:url" content="https://www.nocsdegree.com/software-engineer-from-f1/">
+    <meta name="twitter:image" content="https://www.nocsdegree.com/content/images/size/w1200/2022/09/Georgina---From-F1-Engineer-to-Software-Engineer-2-2.png">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="Pete Codes">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="Women who code without CS degrees">
+    <meta name="twitter:site" content="@nocsdegree">
+    <meta name="twitter:creator" content="@petecodes">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="675">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Get into tech without a CS degree",
+        "url": "https://www.nocsdegree.com/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.nocsdegree.com/content/images/2021/10/180x41.png",
+            "width": 180,
+            "height": 41
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Pete Codes",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://www.nocsdegree.com/content/images/2025/04/6OWozP8j_400x400-5.jpg",
+            "width": 400,
+            "height": 400
+        },
+        "url": "https://www.nocsdegree.com/author/pete/",
+        "sameAs": [
+            "https://www.petecodes.io",
+            "https://x.com/petecodes"
+        ]
+    },
+    "headline": "From Formula One Engineer to self-taught Software Engineer",
+    "url": "https://www.nocsdegree.com/software-engineer-from-f1/",
+    "datePublished": "2022-09-13T10:22:18.000Z",
+    "dateModified": "2025-06-11T16:31:29.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://www.nocsdegree.com/content/images/size/w1200/2022/09/Georgina---From-F1-Engineer-to-Software-Engineer-2-2-2.png",
+        "width": 1200,
+        "height": 675
+    },
+    "keywords": "Women who code without CS degrees",
+    "description": "Georgina is a self-taught Software Engineer, who learned to code after working\nin Formula One for McLaren Racing. In this interview Georgina shares her journey\ninto coding, insights into beating imposter syndrome and what a day as a\nSoftware Engineer looks like for her. \n\nHey, so can you introduce yourself? \nI’m a Senior Software Engineer at Tractable, where I specialise in creating\nstable, high quality engineering products that drive real impact. Based in\nLondon, I bring together my experiences",
+    "mainEntityOfPage": "https://www.nocsdegree.com/software-engineer-from-f1/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.21">
+    <link rel="alternate" type="application/rss+xml" title="Get into tech without a CS degree" href="../rss/index.html">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.65/umd/portal.min.js" data-i18n="true" data-ghost="https://www.nocsdegree.com/" data-key="4f81a7941ac6e177c8ed17a9aa" data-api="https://nocsdegree.ghost.io/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style><script async src="https://js.stripe.com/v3/"></script>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/sodo-search.min.js" data-key="4f81a7941ac6e177c8ed17a9aa" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/main.css" data-sodo-search="https://nocsdegree.ghost.io/" data-locale="en" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/ghost/announcement-bar@~1.1/umd/announcement-bar.min.js" data-announcement-bar="https://www.nocsdegree.com/" data-api-url="https://www.nocsdegree.com/members/api/announcement/" crossorigin="anonymous"></script>
+    <link href="https://www.nocsdegree.com/webmentions/receive/" rel="webmention">
+    <script defer src="../public/cards.min.js%3Fv=fa0ea3ca48"></script>
+    <link rel="stylesheet" type="text/css" href="../public/cards.min.css%3Fv=fa0ea3ca48.css">
+    <script defer src="../public/member-attribution.min.js%3Fv=fa0ea3ca48"></script>
+    <script defer src="../public/ghost-stats.min.js%3Fv=fa0ea3ca48" data-stringify-payload="false" data-datasource="analytics_events" data-storage="localStorage" data-host="https://www.nocsdegree.com/.ghost/analytics/api/v1/page_hit"  tb_site_uuid="06cd2a4d-f611-4996-a33a-2853a20634c0" tb_post_uuid="e3fe0b62-8285-42ec-ba4a-1b8e352b7dea" tb_post_type="post" tb_member_uuid="undefined" tb_member_status="undefined"></script><style>:root {--ghost-accent-color: #2a82cd;}</style>
+    <meta name="ahrefs-site-verification" content="ecb142908b90377595a7bf25d2979bee53c8eda371700789cef15a6da70ea790">
+
+<!-- loads more interviews with theme --> 
+<script>themeGlobal.autoloadResources = true</script>
+
+<meta name="ahrefs-site-verification" content="4603482ebb63ae7febaf4943646b4c1e3051e0b5ff7b97e156355f88f6719def">
+<meta name="msvalidate.01" content="174686B2F7876A77A3E8C206D09945F1" />
+<!-- <script async data-uid="b3e0f2df93" src="https://deft-author-9787.ck.page/b3e0f2df93/index.js"></script>   --> 
+<style type="text/css">
+    
+    .btn--brand, .header .signup-link {
+    --text-accent: var(--color-brand-contrast);
+    --bg-accent: #2a82cd;
+}
+    .author-avatar, .post-info__author  {
+        display:none;
+    }
+   
+    .h1 {
+    text-align: center;
+padding-top: 20px;
+    }
+    
+    .feed-image {
+    border: 2px solid #f7f7f7;
+    }
+    
+   .input.formkit-input {
+       border:1px solid black !important;
+    }
+    
+    #joinNewsletterPara {
+        margin: 10px 0px;
+    }
+  
+ .single-meta-item {
+     color:#736d6d;
+    }
+ 
+    h1 {
+         text-transform: capitalize;
+    }
+
+    
+    .site-header .menu-item {
+
+font-size: 16px;
+}
+    [data-form="503b0b99-35c5-11ec-96e5-06b4694bee2a"] .emailoctopus-form input[type=submit] {
+    
+    font-size: 16px;
+    font-weight: 700;
+}
+	
+    #mc-embedded-subscribe {
+        background-color:darkgreen;
+        color:white;
+    }
+    .gh-btn gh-btn-accent {
+        background-color:darkgreen;
+    }
+    
+    .kg-button-card a.kg-btn-accent {
+    background-color: green;
+    color: #fff;
+        width: 205px;
+    height: 70px;
+       justify-content: center;
+        font-weight:600;
+}
+    
+    .inline-container {
+        
+    	background-color:#f7f7f7;
+    	padding: 15px;
+    	border-radius: 15px;
+    }  
+  
+
+   .logo-image {
+height: 40px;
+} 
+    
+    
+.site-header-content {
+    background-color:white;
+    color:black;
+    }
+    
+    .home-template .gh-head.has-cover {
+        background-color:black;
+    }
+   
+.post-template .m-hero {
+display:none;
+}
+
+
+    
+    .single-media {
+        display:none;
+    }
+    
+    .feed-header {
+        display:none;
+    } 
+    
+.form-button {
+  background-color:darkgreen;
+    
+    }
+    
+    .feed-image {
+    width: 320px;
+}
+    
+   #single-cta-link {
+        align-items: center;
+    background-color: darkgreen;
+    
+    color: white;
+    text-decoration: none;
+    font-weight: 800;
+    padding: 10px 20px 8px 20px;
+    border-radius: 0 8px 8px 8px;
+    display: inline-block;
+   
+    font-family:sans-serif;
+       position: fixed;
+       box-shadow: rgb(35 31 32 / 20%) 10px 18px 30px;
+    
+    
+   }
+
+  .hero , .is-home {
+    background-color: white;
+  }
+
+  .btn {
+    background-color:#2a82cd;
+  }
+
+
+
+</style>
+  </head>
+  <body class="post-template tag-women-who-code " data-hero-image="">
+    <div class="progress-bar"></div>
+    
+      <header class="header js-header" data-header="normal">
+  <div class="container wrapper flex is-rel header__inner">
+<a class="header__brand" href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">        <picture class="">
+  <source 
+    srcset="../content/images/size/w300/format/webp/2021/10/180x41.png 300w,"
+    data-sizes="auto"
+    type="image/webp"
+  >
+  <img class="header__logo"
+    data-srcset="/content/images/size/w300/2021/10/180x41.png 300w,"
+    srcset="../content/images/size/w30/2021/10/180x41.png"
+    data-sizes="auto"
+    data-src="/content/images/size/w100/2021/10/180x41.png"
+    src="../content/images/size/w30/2021/10/180x41.png"
+    alt="Get into tech without a CS degree"
+    loading="eager"
+  >
+</picture></a>
+    <nav class="header__menu items-center">
+      <ul class="nav">
+    <li class="nav-home" 
+      data-label="Home" data-length="4">
+      <a href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">
+        <span>Home</span>
+      </a>
+    </li>
+    <li class="nav-jobs" 
+      data-label="Jobs" data-length="4">
+      <a href="https://www.nocsdegree.com/jobs-newsletter/">
+        <span>Jobs</span>
+      </a>
+    </li>
+    <li class="nav-sponsor" 
+      data-label="Sponsor" data-length="7">
+      <a href="../sponsor-no-cs-degree/index.html">
+        <span>Sponsor</span>
+      </a>
+    </li>
+    <li class="nav-about" 
+      data-label="About" data-length="5">
+      <a href="../about/index.html">
+        <span>About</span>
+      </a>
+    </li>
+</ul>
+
+        <div class="header__menu--sub items-center">
+          <button class="header__menu--more is-mainitem" aria-label="Menu"><i class="icon icon-dots">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-dots" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <circle cx="5" cy="12" r="1"></circle>
+  <circle cx="12" cy="12" r="1"></circle>
+  <circle cx="19" cy="12" r="1"></circle>
+</svg>
+</i></button>
+          <ul class="nav secondary submenu">
+    <li class="nav-about" 
+      data-label="About" data-length="5">
+      <a href="../about/index.html">
+        <span>About</span>
+      </a>
+    </li>
+    <li class="nav-blog" 
+      data-label="Blog" data-length="4">
+      <a href="../blog/index.html">
+        <span>Blog</span>
+      </a>
+    </li>
+    <li class="nav-contact" 
+      data-label="Contact" data-length="7">
+      <a href="../contact/index.html">
+        <span>Contact</span>
+      </a>
+    </li>
+    <li class="nav-privacy-policy" 
+      data-label="Privacy policy" data-length="14">
+      <a href="../privacypolicy/index.html">
+        <span>Privacy policy</span>
+      </a>
+    </li>
+    <li class="nav-terms-and-conditions" 
+      data-label="Terms and Conditions" data-length="20">
+      <a href="../terms-and-conditions/index.html">
+        <span>Terms and Conditions</span>
+      </a>
+    </li>
+    <li class="nav-advertiser-terms-and-conditions" 
+      data-label="Advertiser terms and conditions" data-length="31">
+      <a href="../advertiser-terms-and-conditions/index.html">
+        <span>Advertiser terms and conditions</span>
+      </a>
+    </li>
+    <li class="nav-pete-codes-limited-registered-in-scotland-company-number-sc786142-cowan-partners-60-constitution-street-edinburgh-lothian-scotland-eh6-6rr" 
+      data-label="Pete Codes Limited. Registered in Scotland. Company number: SC786142, Cowan &amp; Partners, 60 Constitution Street, Edinburgh, Lothian, Scotland, EH6 6RR" data-length="149">
+      <a href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">
+        <span>Pete Codes Limited. Registered in Scotland. Company number: SC786142, Cowan &amp; Partners, 60 Constitution Street, Edinburgh, Lothian, Scotland, EH6 6RR</span>
+      </a>
+    </li>
+</ul>
+        </div>
+    </nav>
+
+    <span class="header--spacer"></span>
+
+    <button class="btn-toggle header-search__toggle" data-ghost-search title="Search" aria-label="Search">
+      <i class="icon icon-search">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+</i>    </button>
+
+        <a href="../signup/index.html" class="btn signup-link btn--brand radius" data-portal="signup">Subscribe</a>
+      
+
+    <div class="member-menu js-member-menu">
+      <a href="../signup/index.html" data-portal="signup" class="signup-link">
+        <i class="icon icon-arrow-up-right icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-arrow-up-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <line x1="17" y1="7" x2="7" y2="17" />
+  <polyline points="8 7 17 7 17 16" />
+</svg>
+
+
+
+</i>Sign up
+      </a>
+
+      <a href="../signin/index.html" data-portal="signin" class="signin-link">
+        <i class="icon icon-login icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-log-in">
+  <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+  <polyline points="10 17 15 12 10 7"></polyline>
+  <line x1="15" y1="12" x2="3" y2="12"></line>
+</svg>
+</i>Sign in
+      </a>
+</div>
+    <button class="btn-toggle menu__toggle js-menu-open"
+      type="button" title="Menu" aria-label="Menu">
+        <span></span>
+        <span></span>
+    </button>
+  </div>
+</header>
+
+
+      <div class="menu js-menu">
+  <div class="menu__header flex content-end">
+    <button class="btn-toggle menu__toggle is-active js-menu-close"
+      type="button" title="Menu" aria-label="Menu">
+        <span></span>
+        <span></span>
+    </button>
+  </div>
+
+  <nav class="menu__navigation">
+    <ul class="nav">
+    <li class="nav-home" 
+      data-label="Home" data-length="4">
+      <a href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">
+        <span>Home</span>
+      </a>
+    </li>
+    <li class="nav-jobs" 
+      data-label="Jobs" data-length="4">
+      <a href="https://www.nocsdegree.com/jobs-newsletter/">
+        <span>Jobs</span>
+      </a>
+    </li>
+    <li class="nav-sponsor" 
+      data-label="Sponsor" data-length="7">
+      <a href="../sponsor-no-cs-degree/index.html">
+        <span>Sponsor</span>
+      </a>
+    </li>
+    <li class="nav-about" 
+      data-label="About" data-length="5">
+      <a href="../about/index.html">
+        <span>About</span>
+      </a>
+    </li>
+</ul>
+
+      <ul class="nav secondary submenu">
+    <li class="nav-about" 
+      data-label="About" data-length="5">
+      <a href="../about/index.html">
+        <span>About</span>
+      </a>
+    </li>
+    <li class="nav-blog" 
+      data-label="Blog" data-length="4">
+      <a href="../blog/index.html">
+        <span>Blog</span>
+      </a>
+    </li>
+    <li class="nav-contact" 
+      data-label="Contact" data-length="7">
+      <a href="../contact/index.html">
+        <span>Contact</span>
+      </a>
+    </li>
+    <li class="nav-privacy-policy" 
+      data-label="Privacy policy" data-length="14">
+      <a href="../privacypolicy/index.html">
+        <span>Privacy policy</span>
+      </a>
+    </li>
+    <li class="nav-terms-and-conditions" 
+      data-label="Terms and Conditions" data-length="20">
+      <a href="../terms-and-conditions/index.html">
+        <span>Terms and Conditions</span>
+      </a>
+    </li>
+    <li class="nav-advertiser-terms-and-conditions" 
+      data-label="Advertiser terms and conditions" data-length="31">
+      <a href="../advertiser-terms-and-conditions/index.html">
+        <span>Advertiser terms and conditions</span>
+      </a>
+    </li>
+    <li class="nav-pete-codes-limited-registered-in-scotland-company-number-sc786142-cowan-partners-60-constitution-street-edinburgh-lothian-scotland-eh6-6rr" 
+      data-label="Pete Codes Limited. Registered in Scotland. Company number: SC786142, Cowan &amp; Partners, 60 Constitution Street, Edinburgh, Lothian, Scotland, EH6 6RR" data-length="149">
+      <a href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">
+        <span>Pete Codes Limited. Registered in Scotland. Company number: SC786142, Cowan &amp; Partners, 60 Constitution Street, Edinburgh, Lothian, Scotland, EH6 6RR</span>
+      </a>
+    </li>
+</ul>
+  </nav>
+
+  <div class="menu__actions flex w-100">
+        <a href="../signin/index.html" data-portal="signin" class="btn signin-link btn--bordered radius m-r">
+          Log in
+        </a>
+        <a href="../signup/index.html" data-portal="signup" class="btn signup-link btn--brand radius">
+          Subscribe
+        </a>
+  </div>
+
+  <template data-toggle-template>
+    <button class="submenu-toggle" onclick="this.parentNode.classList.toggle('is-active')" title="Menu toggle" aria-label="Menu toggle">
+      <i class="icon icon-chevron-down">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-chevron-down" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+   <polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+</i>    </button>
+  </template>
+
+</div>
+    <main class="main">
+      
+
+  <div class="container wrapper">
+  
+      <div class="post-hero is-post" 
+    data-feature-image="true" data-image-style="resource">
+    
+    <div class="post-hero__content flex flex-col">
+      <h1 class="post-hero__title">From Formula One Engineer to self-taught Software Engineer</h1>
+    
+
+        <div class="post-info text-acc m-t"> 
+  <ul class="post-info__avatars">
+      <li class="author-avatar has-image">
+        <a href="../author/pete/index.html" title="Pete Codes" aria-label="Pete Codes">
+            <picture class="">
+  <source 
+    data-srcset="/content/images/size/w30/format/webp/2025/04/6OWozP8j_400x400-5.jpg 30w,/content/images/size/w100/format/webp/2025/04/6OWozP8j_400x400-5.jpg 100w,"
+    data-sizes="auto"
+    type="image/webp"
+  >
+  <img class="lazyload"
+    data-srcset="/content/images/size/w30/2025/04/6OWozP8j_400x400-5.jpg 30w,/content/images/size/w100/2025/04/6OWozP8j_400x400-5.jpg 100w,"
+    srcset="../content/images/size/w30/2025/04/6OWozP8j_400x400-5.jpg"
+    data-sizes="auto"
+    data-src="/content/images/size/w100/2025/04/6OWozP8j_400x400-5.jpg"
+    src="../content/images/size/w30/2025/04/6OWozP8j_400x400-5.jpg"
+    alt="Pete Codes"
+    
+  >
+</picture>        </a>
+      </li>
+  </ul>
+  <div class="post-info__detail">
+    <span class="post-info__author"><a href="../author/pete/index.html">Pete Codes</a></span>
+    <div class="post-info__dr">
+      <time datetime="2022-09-13">Sep 13, 2022</time> 
+      <span class="post-info__readtime">8 min read</span>
+    </div>
+  </div>
+</div>    </div>
+
+      <div class="post-hero__media">
+        <figure class="post-hero__figure">
+          <picture class="">
+  <source 
+    data-srcset="/content/images/size/w300/format/webp/2022/09/Georgina---From-F1-Engineer-to-Software-Engineer-2-2-2.png 300w,/content/images/size/w600/format/webp/2022/09/Georgina---From-F1-Engineer-to-Software-Engineer-2-2-2.png 600w,/content/images/size/w1000/format/webp/2022/09/Georgina---From-F1-Engineer-to-Software-Engineer-2-2-2.png 1000w,/content/images/size/w2000/format/webp/2022/09/Georgina---From-F1-Engineer-to-Software-Engineer-2-2-2.png 2000w"
+    data-sizes="auto"
+    type="image/webp"
+  >
+  <img class="lazyload post-hero__img"
+    data-srcset="/content/images/size/w300/2022/09/Georgina---From-F1-Engineer-to-Software-Engineer-2-2-2.png 300w,/content/images/size/w600/2022/09/Georgina---From-F1-Engineer-to-Software-Engineer-2-2-2.png 600w,/content/images/size/w1000/2022/09/Georgina---From-F1-Engineer-to-Software-Engineer-2-2-2.png 1000w,/content/images/size/w2000/2022/09/Georgina---From-F1-Engineer-to-Software-Engineer-2-2-2.png 2000w"
+    srcset="../content/images/size/w30/2022/09/Georgina---From-F1-Engineer-to-Software-Engineer-2-2-2.png"
+    data-sizes="auto"
+    data-src="/content/images/size/w100/2022/09/Georgina---From-F1-Engineer-to-Software-Engineer-2-2-2.png"
+    src="../content/images/size/w30/2022/09/Georgina---From-F1-Engineer-to-Software-Engineer-2-2-2.png"
+    alt="From Formula One Engineer to self-taught Software Engineer"
+    
+  >
+</picture>          
+        </figure>
+      </div>
+
+  </div>
+
+
+    <article class="post tag-women-who-code content post-access-public">
+      <p>Georgina is a self-taught Software Engineer, who learned to code after working in Formula One for McLaren Racing. In this interview Georgina shares her journey into coding, insights into beating imposter syndrome and what a day as a Software Engineer looks like for her. </p><h2 id="hey-so-can-you-introduce-yourself">Hey, so can you introduce yourself? </h2><p>I’m a Senior Software Engineer at Tractable, where I specialise in creating stable, high quality engineering products that drive real impact. Based in London, I bring together my experiences in product and customer engineering teams to enable rapid scaling of Tractable's Estimating product.</p><p>A strong advocate for DEI, I regularly give talks, host workshops and mentor, striving for inclusion and change across the technology industry. My main focus is to support and empower diverse talent entering the technology sector.</p><p>Prior to becoming a Software Engineer, I worked in the fast-paced world of Formula 1 at McLaren Racing, performing structural analysis and optimisation of race car parts. I was named as one of the most promising female engineers in the UK in 2016. Combining my experience in traditional and software engineering I am able to give a unique perspective on how to bring value to an engineering team.</p><figure class="kg-card kg-image-card"><img src="https://lh5.googleusercontent.com/A0TKVqm4i5HwD7B_Mzw8bKXKJpNPAwW647cV_WsTXxV_SmbcG48GFyUM4kYKFPd8k3kI_-Zp3fe7Dq2NRuQqX5l9EJffl_9lA3ICk6_NRFFir_1zNSWqukPX9CSmiSymjXzs0x7uyetv7BtL9EtOmTd7HFSmmm1Ny4RqbyrbcS31xD4Jugd4SLkg" class="kg-image" alt="Georgina" loading="lazy"></figure><h2 id="how-and-why-did-you-learn-to-code">How and why did you learn to code? </h2><p>Whilst I was working as a Structural Design Engineer at McLaren Racing, I began to focus on how we could improve our processes and methodologies. This included coming up with best practices, standards and also automating things. In order to automate manual repetitive tasks, I started to play around with writing scripts in VBA. I really enjoyed this different way of thinking and I started to see that a career in software could satisfy my craving for continuous development.</p><p>When COVID hit at the beginning of 2020, the whole of Formula 1 went on furlough for two months. This gave me a lot of time to fully focus on what steps I wanted to take next in my career and, having learnt a bit of python through a freebie Harvard course, I decided I wanted to explore this area further. </p><p>I spoke to a lot of people - reaching out to strangers on LinkedIn, asking people to tell me their stories and why they enjoyed software, which affirmed that this would be a good choice for me.</p><p>My goals for the 2 months I had on furlough then became:<br>1. Study up and take some coding courses<br>2. Get at least one interview by the end of the 2 months<br>3. Learn to knit a scarf!</p><p>I took two courses, in addition to a python introductory course I had already taken whilst at McLaren (a freebie by Harvard). One was “Learn to Code for Data Analysis” by the Open University (again, free) and the other was “Machine Learning Introduction” on Coursera. </p><p>Once I finished the Open University course, I started to look at interview questions and applied for a role at Tractable. I got my first interview the week I went back to work after furlough and then by the end of that week I had a job offer!</p><p>Looking back at how I started now, I’m not sure I would have changed that much. I came into Tractable very green, but I was fortunate to have some great mentors who guided my learning. There are of course things that you miss when you’re self-taught, so surrounding yourself with supportive colleagues who have the patience to teach those with less experience is crucial. </p><p>If you’re going down this route, my recommendations would be to make sure that, when choosing your first software company, your future colleagues are able to teach you - how knowledgeable are they? Do you think they’ll make great teachers and mentors? Equally, a company where you’ll be exposed to a lot of different things early on will help you grow much more quickly.</p><!--kg-card-begin: markdown--><p><a href="https://petecodes.gumroad.com/l/mentors?ref=nocsdegree.com"><img src="../content/images/2022/07/mentors-1-3-2.png" alt="coding mentors" loading="lazy"></a></p>
+<!--kg-card-end: markdown--><h2 id="how-has-your-life-changed-since-learning-to-code">How has your life changed since learning to code? </h2><p>I am currently working in a role I love, being challenged every day. Don’t get me wrong, traditional engineering was interesting, and I enjoyed a lot of parts of it, but often I found the processes repetitive. In software, however, each project I get to work on is never the same and you have to approach it in a different way. </p><p>I much prefer this type of challenge. Working in such a fast paced industry means that I’ve learnt so much during my time as a software engineer and I know that that learning will never slow which excites me. </p><p>The software industry is hugely collaborative, innovative and adaptable. As a result, there are many opportunities to work across the industry to help improve the way things are done. </p><!--kg-card-begin: markdown--><p><a href="http://nocsok.com/?ref=nocsdegree.com"><img src="../content/images/2021/08/No-CS-OK-screenshot-August-2021.png" alt="No-CS-OK-screenshot-August-2021" loading="lazy"></a></p>
+<!--kg-card-end: markdown--><p>I’m working closely with a startup called Academy to help create a mentorship movement with the aim of unlocking the potential of diverse talent. I believe that creating a more diverse workforce will lead to higher functioning teams that build better products for the end users (as the teams reflect more accurately the diversity of the end users). </p><p>On top of this, if you add in the psychological safety that mentorship provides, you create a team that is more willing and able to challenge each other. This promotes much greater ideation and thus we will be able to learn much more rapidly and as a result build even better products. </p><p>By switching into software, I have been able to create a platform where I can promote positive change in one of the critical industries of our time. Learning to code has enabled me to find a career that excites my brain and also allows me to drive initiatives that are at the core of my values.</p><h2 id="what-does-a-typical-day-as-a-software-developer-look-like-for-you">What does a typical day as a software developer look like for you? </h2><p>The majority of work I do is product based feature development. This is very collaborative work, spanning across multiple engineering teams, as well as research and product. The work includes ideation discussions, creating designs, iterating on them and then finally implementation. </p><p>I am also leading a Stability initiative. For this our main focus is to reduce the amount of incidents we have, so the work involves things like implementing new testing frameworks, creating tools to track test coverage and tackling bigger picture questions, for example around release processes. </p><p>Additionally, I help out in team planning and run the sprint processes, working closely with product and the team lead to ensure we hit our targets for product and technical debt reduction within my team.</p><p>Before entering into software, I thought that the work might be quite siloed. It was one of my main concerns with making such a leap. I was really happy to find out just how collaborative it is. Typically for a project, I’ll end up working with lots of different people:</p><ul><li>Engineering teams to get ideas, make sure it aligns with their expectations, and to learn from their experiences;</li><li>Product to fully understand the user’s requirements, collaborate on what will work best, explain any tradeoffs that the solution might have for our codebase;</li><li>As well as business stakeholders to ensure that the technical expectations align with what they need to be delivered.</li></ul><p>In software we’re all very driven by learning and growth. As a result, no matter what type of team you go into, you can definitely expect to be learning a lot from those around you.</p><!--kg-card-begin: markdown--><p><a href="https://academy.zerotomastery.io/p/complete-web-developer-zero-to-mastery?affcode=441520_bguarr6q&ref=nocsdegree.com"><img src="../content/images/2021/02/Screenshot-2021-02-03-at-17.27.02.png" alt="Zero to Mastery coding course" loading="lazy"></a></p>
+<!--kg-card-end: markdown--><h2 id="what-was-the-interview-process-like-for-your-first-developer-job">What was the interview process like for your first developer job? </h2><p>There were 4 interviews and a take home test:</p><p>The first interview was a half hour screening with what was going to be my boss. This was a more general discussion followed by some questions about my interest in AI and then a discussion around the future of AI.</p><p>After the first interview I got given a take home test. This was a refactoring exercise and of course, since I had no software experience, I had to google what refactoring meant before getting started… Fortunately, it was pretty self explanatory from there!</p><p>The second interview was pair programming. We began by discussing the take home test. The questions were around my thought processes on the decisions I made. The rest of the interview was a very standard pair programming exercise.</p><p>Thirdly, I had an architectural interview. Being a junior, they centred this more around high level thinking. I didn’t need to know the correct terminologies, it was more about what my thought processes were in separating out a problem and designing a solution.</p><p>Finally I had a cultural interview. Having spent two months talking to lots of different people on LinkedIn about why they liked working in software, I was really sure that this was the career path that I wanted. I had also spent a lot of time researching the type of company I would like to work for, making sure that Tractable fit what I was looking for as well as the other way around. </p><p>This level of research really showed in this interview and now, being on the other side of the interview panel, I’d encourage everyone wanting to start this journey to do the same.</p><h2 id="did-you-ever-have-imposter-syndrome">Did you ever have imposter syndrome? </h2><p>It’s very natural to have imposter syndrome in an industry where a lot of people studied the subject at university. I remember my first day as a software engineer where I was setting up the repos on my laptop and people were giving me instructions where I didn’t understand half the words - I had never come across git before! </p><p>It’s important to remember that everyone above you has gone through the same learning curve, so they’ve been there. As an industry, we’re very open to helping people learn, so don’t be afraid to reach out and ask LOADS of questions. Remember you were hired for a reason and by having a different background (not doing a CS degree), you have something different to offer. </p><p>By bringing this diversity of thought into a team, you’ll be helping to generate better ideas and by asking lots of questions, you’ll generate improvements in processes and the designs of the systems.</p><h2 id="what-are-your-career-goals-for-the-future">What are your career goals for the future?</h2><p>My long term ambition is to become a founder or CTO of a start up. I’d like to combine my technical expertise with my studies in business to guide the technical direction of a company at its early stages. </p><p>I thrive off the fast paced and energetic start up world and it would be amazing to be able to see a business idea of mine come to life. I love the combination of working with people and tech so my next step in my career is to move into a team leadership role, which I’m aiming to do early next year.</p><p>Outside of my technical day to day, I do a lot of work promoting diversity, equity and inclusion (DEI) in the industry. I want to support and empower diverse talent entering the technology sector. When I started my career, I didn’t have any role models who were like me that I could look up to, so an aim of mine is to try and be that role model for others. </p><p>I’m doing a lot of public speaking and mentoring currently. Last year I got to speak on the same a *virtual* stage as Michelle Obama as a keynote speaker at Women In Technology World Series! Following that, my next speaking career goal was to speak at Women of Silicon Roundabout, which I am doing this November.</p><p>If you are interested in what I’m doing and would like to chat, feel free to reach out to me on <a href="https://www.linkedin.com/in/georgina-steele/?ref=nocsdegree.com">LinkedIn</a>.</p><!--kg-card-begin: html--><script async data-uid="7bbdf2f176" src="https://deft-author-9787.ck.page/7bbdf2f176/index.js"></script><!--kg-card-end: html--><p><br><br></p><p><br></p><p></p><p></p><p></p><p></p>
+    </article>
+
+          <div class="post-tags content-width">
+        <a href="../tag/women-who-code/index.html" >Women who code without CS degrees</a>
+    </div>
+
+        <div class="social-share content-width m-b-xl">
+  <a class="social-share__item twitter js-share" target="_blank"
+      href="https://twitter.com/share?text=From%20Formula%20One%20Engineer%20to%20self-taught%20Software%20Engineer&amp;url=https://www.nocsdegree.com/software-engineer-from-f1/"
+      title="Share on Twitter" aria-label="Share on Twitter">
+    <i class="icon icon-twitter icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-twitter" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M22 4.01c-1 .49 -1.98 .689 -3 .99c-1.121 -1.265 -2.783 -1.335 -4.38 -.737s-2.643 2.06 -2.62 3.737v1c-3.245 .083 -6.135 -1.395 -8 -4c0 0 -4.182 7.433 4 11c-1.872 1.247 -3.739 2.088 -6 2c3.308 1.803 6.913 2.423 10.034 1.517c3.58 -1.04 6.522 -3.723 7.651 -7.742a13.84 13.84 0 0 0 .497 -3.753c-.002 -.249 1.51 -2.772 1.818 -4.013z" />
+</svg>
+
+
+
+</i>    <span>Tweet</span>
+  </a>
+  <a class="social-share__item facebook js-share" target="_blank"
+      href="https://www.facebook.com/sharer.php?u=https://www.nocsdegree.com/software-engineer-from-f1/"
+      title="Share on Facebook" aria-label="Share on Facebook">
+    <i class="icon icon-facebook icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-facebook" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3" />
+</svg>
+
+
+
+</i>    <span>Share</span>
+  </a>
+  <a class="social-share__item linkedin js-share" target="_blank"
+      href="https://www.linkedin.com/shareArticle?mini=true&url=https://www.nocsdegree.com/software-engineer-from-f1/&title=From%20Formula%20One%20Engineer%20to%20self-taught%20Software%20Engineer&summary=From%20Formula%20One%20Engineer%20to%20self-taught%20Software%20Engineer"
+      title="Share on Linkedin" aria-label="Share on Linkedin">
+    <i class="icon icon-linkedin icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-linkedin">
+  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+  <rect x="2" y="9" width="4" height="12"></rect>
+  <circle cx="4" cy="4" r="2"></circle>
+</svg>
+</i>    <span>Share</span>
+  </a>
+  <a class="social-share__item mail"
+      href="mailto:?subject=From%20Formula%20One%20Engineer%20to%20self-taught%20Software%20Engineer&body=https://www.nocsdegree.com/software-engineer-from-f1/&nbsp;From%20Formula%20One%20Engineer%20to%20self-taught%20Software%20Engineer"
+      title="Share by email" aria-label="Share by email">
+    <i class="icon icon-mail icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-mail" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <rect x="3" y="5" width="18" height="14" rx="2" />
+  <polyline points="3 7 12 13 21 7" />
+</svg>
+</i>    <span>Email</span>
+  </a>
+  <button class="copy-link copy js-copy-link" data-url="https://www.nocsdegree.com/software-engineer-from-f1/"
+      title="Copy to clipboard" data-label="Copied!" aria-label="Copy to clipboard">
+    <i class="icon icon-copy icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <rect x="8" y="8" width="12" height="12" rx="2" />
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2" />
+</svg>
+</i>    <span>Copy</span>
+  </button>
+</div>
+
+
+        <div class="content-width author-info">
+          <span class="section-title text-10 m-b uppercase">About the author</span>
+
+            <div class="author-card in-post m-b-xl author-pete">
+  
+    <a href="../author/pete/index.html">
+      <figure class="author-card__profile">
+        <picture class="">
+  <source 
+    data-srcset="/content/images/size/w100/format/webp/2025/04/6OWozP8j_400x400-5.jpg 100w,/content/images/size/w300/format/webp/2025/04/6OWozP8j_400x400-5.jpg 300w,/content/images/size/w600/format/webp/2025/04/6OWozP8j_400x400-5.jpg 600w,"
+    data-sizes="auto"
+    type="image/webp"
+  >
+  <img class="lazyload author-card__img"
+    data-srcset="/content/images/size/w100/2025/04/6OWozP8j_400x400-5.jpg 100w,/content/images/size/w300/2025/04/6OWozP8j_400x400-5.jpg 300w,/content/images/size/w600/2025/04/6OWozP8j_400x400-5.jpg 600w,"
+    srcset="../content/images/size/w30/2025/04/6OWozP8j_400x400-5.jpg"
+    data-sizes="auto"
+    data-src="/content/images/size/w100/2025/04/6OWozP8j_400x400-5.jpg"
+    src="../content/images/size/w30/2025/04/6OWozP8j_400x400-5.jpg"
+    alt="Pete Codes"
+    
+  >
+</picture>      </figure>
+    </a>
+
+  <div class="author-card__content flex-1 has-image">
+    <h2 class="author-card__name"><a href="../author/pete/index.html">Pete Codes</a></h2>
+    
+    <p class="author-card__bio">Hey, I&#x27;m Pete and the creator of this site. 
+
+I am a self-taught web developer and I&#x27;m based in Edinburgh, Scotland. </p>
+    
+    <div class="author-card__info flex flex-cc">
+
+      <ul class="author-card__social  has-twitter has-website">
+          <li>
+            <a href="https://x.com/petecodes" class=""
+              title="Twitter" aria-label="Twitter"
+              target="_blank" rel="noopener noreferrer">
+              <i class="icon icon-twitter icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-twitter" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M22 4.01c-1 .49 -1.98 .689 -3 .99c-1.121 -1.265 -2.783 -1.335 -4.38 -.737s-2.643 2.06 -2.62 3.737v1c-3.245 .083 -6.135 -1.395 -8 -4c0 0 -4.182 7.433 4 11c-1.872 1.247 -3.739 2.088 -6 2c3.308 1.803 6.913 2.423 10.034 1.517c3.58 -1.04 6.522 -3.723 7.651 -7.742a13.84 13.84 0 0 0 .497 -3.753c-.002 -.249 1.51 -2.772 1.818 -4.013z" />
+</svg>
+
+
+
+</i>            </a>
+          </li>
+          <li>
+            <a href="https://www.petecodes.io" class=""
+              title="Website" aria-label="Website"
+              target="_blank" rel="noopener noreferrer">
+              <i class="icon icon-link icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5" />
+  <path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5" />
+</svg>
+
+
+
+</i>            </a>
+          </li>
+      </ul>
+    </div>
+  </div>
+</div>        </div>
+  </div>
+
+
+
+
+<div class="container wrapper flex flex-wrap gap-lg m-b-lg">
+  
+          <div class="related-posts radius-double p-lg flex-1 self-align-start">
+        <span class="section-title sm m-b uppercase">Read next</span>
+        <div class="post-list m-b-sm">
+            <a class="post-list-item" href="../teacher-to-software-developer/index.html">
+              <h3 class="post-list-item__title">From high school teacher to Software Developer at the BBC</h3>
+              <i class="icon icon-chevron-right">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-chevron-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+   <polyline points="9 6 15 12 9 18"></polyline>
+</svg>
+</i>            </a>
+            <a class="post-list-item" href="../moving-from-banking-to-being-a-software-developer-and-founder/index.html">
+              <h3 class="post-list-item__title">Moving from banking to being a Software Developer and  Founder</h3>
+              <i class="icon icon-chevron-right">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-chevron-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+   <polyline points="9 6 15 12 9 18"></polyline>
+</svg>
+</i>            </a>
+            <a class="post-list-item" href="../urban-planner-to-software-developer/index.html">
+              <h3 class="post-list-item__title">From urban planner to Software Developer</h3>
+              <i class="icon icon-chevron-right">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-chevron-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+   <polyline points="9 6 15 12 9 18"></polyline>
+</svg>
+</i>            </a>
+            <a class="post-list-item" href="../sales-to-software-engineer-jessie/index.html">
+              <h3 class="post-list-item__title">From Sales to Software Engineer - Jessie shares her tips</h3>
+              <i class="icon icon-chevron-right">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-chevron-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+   <polyline points="9 6 15 12 9 18"></polyline>
+</svg>
+</i>            </a>
+            <a class="post-list-item" href="../coding-bootcamp-instead-of-college-lenni/index.html">
+              <h3 class="post-list-item__title">Hired from a coding bootcamp instead of going to college</h3>
+              <i class="icon icon-chevron-right">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-chevron-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+   <polyline points="9 6 15 12 9 18"></polyline>
+</svg>
+</i>            </a>
+        </div>
+      </div>
+</div>
+
+
+    </main>
+
+          <section class="container wrapper section cta m-b-0 is-post" >
+      <div class="cta__inner radius-double is-rel w-100 p-t-lg p-b-lg">
+        <div class="cta__content flex flex-col is-rel z-index-1">
+          <h2 class="cta__title">Get into tech without a CS degree</h2>
+          <p id="cta-input-label" class="cta__description opacity-075">Read 200+ interviews with self-taught and bootcamp-trained developers</p>
+          
+              <form class="subscribe-form" 
+  data-members-form="signup" data-style="inline-joined">
+  <input data-members-email class="" 
+    type="email" autocomplete="email" placeholder="Your email address" 
+    aria-labelledby="cta-input-label" required> 
+  <button class="btn btn--brand btn--gradient uppercase" type="submit">
+    <span>Subscribe</span>
+  </button>
+  <div class="msg-success">Great! Check your inbox and click the link.</div>
+  <div class="msg-error">Sorry, something went wrong. Please try again.</div>
+</form>        </div>
+        
+      </div>
+    </section>
+      
+      <footer class="footer">
+  <div class="container wrapper">
+    <div class="row m-b">
+      <div class="col-xs-12 col-md-4">
+        <div class="footer__brand flex items-center">
+            <picture class="">
+  <source 
+    data-srcset="/content/images/size/w300/format/webp/2021/10/180x41.png 300w,"
+    data-sizes="auto"
+    type="image/webp"
+  >
+  <img class="footer__logo m-r lazyload"
+    data-srcset="/content/images/size/w300/2021/10/180x41.png 300w,"
+    srcset="../content/images/size/w30/2021/10/180x41.png"
+    data-sizes="auto"
+    data-src="/content/images/size/w100/2021/10/180x41.png"
+    src="../content/images/size/w30/2021/10/180x41.png"
+    alt="Get into tech without a CS degree"
+    
+  >
+</picture>        </div>
+
+        <div class="footer__description" id="footer-input-label">
+          Read 200+ interviews with self-taught and bootcamp-trained developers
+        </div>
+
+              <form class="subscribe-form radius-rounded m-b" 
+  data-members-form="subscribe" data-style="inline-joined">
+  <input data-members-email class="w-100 radius-rounded" 
+    type="email" autocomplete="email" placeholder="Your email address" 
+    aria-labelledby="footer-input-label" required> 
+  <button class="btn btn--primary radius-rounded" type="submit">
+    <span>Subscribe</span>
+  </button>
+  <div class="msg-success">Great! Check your inbox and click the link.</div>
+  <div class="msg-error">Sorry, something went wrong. Please try again.</div>
+</form>      </div>
+
+      <div class="col-xs-12 col-md-4 m-b footer-nav">
+        <span class="fw-700 m-b-sm display-block text-acc">Navigation</span>
+        <div class="grid col-2">
+          <ul class="nav">
+    <li class="nav-home" 
+      data-label="Home" data-length="4">
+      <a href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">
+        <span>Home</span>
+      </a>
+    </li>
+    <li class="nav-jobs" 
+      data-label="Jobs" data-length="4">
+      <a href="https://www.nocsdegree.com/jobs-newsletter/">
+        <span>Jobs</span>
+      </a>
+    </li>
+    <li class="nav-sponsor" 
+      data-label="Sponsor" data-length="7">
+      <a href="../sponsor-no-cs-degree/index.html">
+        <span>Sponsor</span>
+      </a>
+    </li>
+    <li class="nav-about" 
+      data-label="About" data-length="5">
+      <a href="../about/index.html">
+        <span>About</span>
+      </a>
+    </li>
+</ul>
+
+            <ul class="nav secondary submenu">
+    <li class="nav-about" 
+      data-label="About" data-length="5">
+      <a href="../about/index.html">
+        <span>About</span>
+      </a>
+    </li>
+    <li class="nav-blog" 
+      data-label="Blog" data-length="4">
+      <a href="../blog/index.html">
+        <span>Blog</span>
+      </a>
+    </li>
+    <li class="nav-contact" 
+      data-label="Contact" data-length="7">
+      <a href="../contact/index.html">
+        <span>Contact</span>
+      </a>
+    </li>
+    <li class="nav-privacy-policy" 
+      data-label="Privacy policy" data-length="14">
+      <a href="../privacypolicy/index.html">
+        <span>Privacy policy</span>
+      </a>
+    </li>
+    <li class="nav-terms-and-conditions" 
+      data-label="Terms and Conditions" data-length="20">
+      <a href="../terms-and-conditions/index.html">
+        <span>Terms and Conditions</span>
+      </a>
+    </li>
+    <li class="nav-advertiser-terms-and-conditions" 
+      data-label="Advertiser terms and conditions" data-length="31">
+      <a href="../advertiser-terms-and-conditions/index.html">
+        <span>Advertiser terms and conditions</span>
+      </a>
+    </li>
+    <li class="nav-pete-codes-limited-registered-in-scotland-company-number-sc786142-cowan-partners-60-constitution-street-edinburgh-lothian-scotland-eh6-6rr" 
+      data-label="Pete Codes Limited. Registered in Scotland. Company number: SC786142, Cowan &amp; Partners, 60 Constitution Street, Edinburgh, Lothian, Scotland, EH6 6RR" data-length="149">
+      <a href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">
+        <span>Pete Codes Limited. Registered in Scotland. Company number: SC786142, Cowan &amp; Partners, 60 Constitution Street, Edinburgh, Lothian, Scotland, EH6 6RR</span>
+      </a>
+    </li>
+</ul>
+        </div>
+      </div>
+
+      <div class="col-xs-12 col-sm-6 col-md-2 m-b">
+              <span class="fw-700 m-b-sm display-block text-acc">Resources</span>
+              <ul class="nav">
+                  <li><a href="../tag/coding-bootcamp/index.html">Coding bootcamp</a></li>
+                  <li><a href="../tag/self-taught-web-developer/index.html">Self Taught Web Developer</a></li>
+                  <li><a href="../tag/entrepreneurs-who-code/index.html">Entrepreneurs who code</a></li>
+                  <li><a href="../tag/six-figure-salary/index.html">Six figure salary</a></li>
+              </ul>
+      </div>
+
+      <div class="col-xs-12 col-sm-6 col-md-2 m-b">
+        <span class="fw-700 m-b-sm display-block text-acc">Social</span>
+        <div class="social-links flex flex-col">
+            <a href="https://www.facebook.com/nocsdegreedotcom" class="facebook" aria-label="Facebook"><i class="icon icon-facebook icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-facebook" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3" />
+</svg>
+
+
+
+</i><span>Facebook</span></a>
+
+  <a href="https://x.com/nocsdegree" class="twitter" aria-label="Twitter"><i class="icon icon-twitter icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-twitter" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M22 4.01c-1 .49 -1.98 .689 -3 .99c-1.121 -1.265 -2.783 -1.335 -4.38 -.737s-2.643 2.06 -2.62 3.737v1c-3.245 .083 -6.135 -1.395 -8 -4c0 0 -4.182 7.433 4 11c-1.872 1.247 -3.739 2.088 -6 2c3.308 1.803 6.913 2.423 10.034 1.517c3.58 -1.04 6.522 -3.723 7.651 -7.742a13.84 13.84 0 0 0 .497 -3.753c-.002 -.249 1.51 -2.772 1.818 -4.013z" />
+</svg>
+
+
+
+</i><span>Twitter</span></a>
+
+<a href="https://www.nocsdegree.com/rss" class="rss" aria-label="RSS"><i class="icon icon-rss icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-rss" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <circle cx="5" cy="19" r="1" />
+  <path d="M4 4a16 16 0 0 1 16 16" />
+  <path d="M4 11a9 9 0 0 1 9 9" />
+</svg>
+
+
+
+</i><span>RSS</span></a>
+
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="footer__copy">
+        <span>&copy;2026&nbsp;<a href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">Get into tech without a CS degree</a>.</span>
+        <span>Published with&nbsp;<a href="https://ghost.org">Ghost</a>&nbsp;&&nbsp;<a href="https://brightthemes.com/themes/rinne/">Rinne</a>.</span>
+      </div>
+
+      <div class="color-scheme flex flex-cc radius-half">
+  <div class="color-scheme-symbol">
+    <span class="accent-bg"></span>
+  </div>
+  <select class="color-scheme-select radius-half js-color-scheme-select" aria-label="Change color scheme">
+    <option value="system" selected>System</option>
+    <option value="light">Light</option>
+    <option value="dark">Dark</option>
+  </select>
+  <i class="icon icon-select">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-select" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M17 8.517L12 3 7 8.517M7 15.48l5 5.517 5-5.517"></path>
+</svg>
+
+
+
+</i></div>    </div>
+
+  </div>
+</footer>
+
+    <dialog class="notification">
+  <i class="icon icon-success notification-icon">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-circle-check" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M9 12l2 2l4 -4" />
+</svg>
+
+
+
+</i>  <i class="icon icon-error notification-icon">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-alert-octagon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M8.7 3h6.6c.3 0 .5 .1 .7 .3l4.7 4.7c.2 .2 .3 .4 .3 .7v6.6c0 .3 -.1 .5 -.3 .7l-4.7 4.7c-.2 .2 -.4 .3 -.7 .3h-6.6c-.3 0 -.5 -.1 -.7 -.3l-4.7 -4.7c-.2 -.2 -.3 -.4 -.3 -.7v-6.6c0 -.3 .1 -.5 .3 -.7l4.7 -4.7c.2 -.2 .4 -.3 .7 -.3z" />
+  <line x1="12" y1="8" x2="12" y2="12" />
+  <line x1="12" y1="16" x2="12.01" y2="16" />
+</svg>
+
+
+
+</i>  <i class="icon icon-warning notification-icon">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-alert-triangle" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M12 9v2m0 4v.01" />
+  <path d="M5 19h14a2 2 0 0 0 1.84 -2.75l-7.1 -12.25a2 2 0 0 0 -3.5 0l-7.1 12.25a2 2 0 0 0 1.75 2.75" />
+</svg>
+
+
+
+</i>  <p class="notification-msg signup-success">Great! You’ve successfully signed up.</p> 
+  <p class="notification-msg signin-success">Welcome back! You&#x27;ve successfully signed in.</p> 
+  <p class="notification-msg subscribe-success">You&#x27;ve successfully subscribed to Get into tech without a CS degree.</p> 
+  <p class="notification-msg link-expired">Your link has expired.</p> 
+  <p class="notification-msg checkout-success">Success! Check your email for magic link to sign-in.</p> 
+  <p class="notification-msg billing-success">Success! Your billing info has been updated.</p> 
+  <p class="notification-msg billing-cancel">Your billing was not updated.</p> 
+  <button class="notification-close js-notification-close" aria-label="Close" onclick="closeNotification(event.currentTarget.parentNode);">
+    <i class="icon icon-x">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-x" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <line x1="18" y1="6" x2="6" y2="18" />
+  <line x1="6" y1="6" x2="18" y2="18" />
+</svg>
+</i>  </button>
+</dialog>
+
+      
+    
+
+    
+
+      <script>
+    // Copy button
+    const copyBtn = document.querySelector('.js-copy-link');
+    if (copyBtn) {
+      copyBtn.onclick = function(event) {
+        copyToClipboard(event.currentTarget, event.currentTarget.getAttribute('data-url'));
+      }
+    }
+    
+    /** 
+    * Copy to clipboard
+    * @src - source element
+    * @str - string to copy
+    */ 
+    const copyToClipboard = function(src, str) {
+      const el = document.createElement('textarea');
+      el.value = str;
+      el.setAttribute('readonly', '');
+      el.style.position = 'absolute';
+      el.style.left = '-9999px';
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+
+      src.classList.add('has-tooltip');
+      src.setAttribute('data-label', 'Copied!');
+
+      src.onmouseleave = function() { 
+        src.classList.remove('has-tooltip');
+        setTimeout(function(){
+          src.setAttribute('data-label', '');
+        }, 500); 
+      }
+    };
+  </script>
+
+<script>
+  const navItems = document.querySelectorAll('.header .nav:not(.submenu) li, .menu .nav:not(.submenu) li')
+  const allNavItems = document.querySelectorAll('.is-subitem')
+
+  // Remove '-' signs
+  allNavItems.forEach(item => {
+    const itemName = item.querySelector('a span')
+    itemName.innerText = itemName.innerText.slice(1)
+  });
+
+  // Add subitems in place
+  let subMenu, hasItems
+  navItems.forEach((item, index) => {
+    if (item.classList.contains('is-subitem') && !navItems[index - 1].classList.contains('is-subitem')) navItems[index - 1].classList.add('is-mainitem'); 
+    subMenu = item.classList.contains('is-subitem') ? subMenu : document.createElement('ul');
+    if (item.classList.contains('is-subitem')) { 
+      subMenu.appendChild(item)
+      subMenu.classList.add('nav','submenu')
+    } else { 
+      item.appendChild(subMenu)
+    }
+  });
+</script>
+
+  <script>
+    const submenus = document.querySelectorAll('.menu .is-mainitem')
+    const toggle = document.querySelector('[data-toggle-template]');
+
+    submenus.forEach(menu => { 
+      const toggleBtn = toggle.content.cloneNode(true);
+      menu.appendChild(toggleBtn);
+    });
+  </script>
+
+  <script>
+    // Give the parameter a variable name
+    const qsParams = new URLSearchParams(window.location.search);
+    const isAction = qsParams.has('action');
+    const isStripe = qsParams.has('stripe');
+    const success = qsParams.get('success');
+    const action = qsParams.get('action');
+    const stripe = qsParams.get('stripe');
+
+    if (qsParams && isAction) {
+      if (success === "true") {
+        switch (action) {
+          case 'subscribe':
+            openNotification('subscribe-success');
+            break;
+          case 'signup': 
+            openNotification('signup-success');
+            break;
+          case 'signin':
+            openNotification('signin-success');
+            break;
+          default:
+            break;
+        }
+      } else {
+        openNotification('link-expired');
+      }
+    }
+
+    if (qsParams && isStripe) {
+      switch (stripe) {
+        case 'success':
+          openNotification('checkout-success');
+          break;
+        case 'billing-update-success':
+          openNotification('billing-success');
+          break;
+        case 'billing-update-cancel':
+          openNotification('billing-cancel');
+          break;
+        default:
+          break;
+      }
+    }
+
+    /**
+    * Handle Notifications
+    */
+    function openNotification(type) {
+      const notification = document.querySelector('dialog.notification');
+      if (notification) { 
+        notification.setAttribute('data-msg-type', type);
+        notification.show();
+        setTimeout(function(){ closeNotification(notification); }, 3000);
+      }
+    }
+    
+    /**
+    * Clean URI
+    */
+    function clearURI() {
+      window.history.replaceState({}, '', `${window.location.pathname}`);
+    }
+
+    function closeNotification(notification) {
+      notification.close();
+      clearURI();
+      setTimeout(function(){ notification.removeAttribute('data-msg-type') }, 500);
+    }
+  </script>
+
+
+    <script async defer src="https://cdn.simpleanalytics.io/hello.js"></script> 
+<noscript><img src="https://api.simpleanalytics.io/hello.gif" alt="simple analytics"></noscript>
+
+
+<script>
+document.querySelector('.resource-btn-name').textContent = 'All interviews';
+</script>
+  </body>
+</html>

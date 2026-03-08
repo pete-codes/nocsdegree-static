@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en" data-color-scheme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <title>Six figures software developer salary after three years [Podcast]</title>
+
+    <meta name="HandheldFriendly" content="True">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta name="theme-color" content="#2a82cd">
+
+
+    <link rel="preload" href="../assets/dist/app.min.js%3Fv=fa0ea3ca48" as="script">
+    <link rel="preload" href="../assets/dist/app.min.css%3Fv=fa0ea3ca48.css" as="style">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+
+    <link rel="preload stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" 
+          as="style" onload="this.onload=null;this.rel='stylesheet'" crossorigin>
+    <style>body { --font-body: 'Figtree', sans-serif; --font-headings: 'Figtree', sans-serif; }</style>
+
+
+
+
+
+
+
+    <script async defer src="../assets/dist/app.min.js%3Fv=fa0ea3ca48"></script>
+
+    <link rel="stylesheet" type="text/css" href="../assets/dist/app.min.css%3Fv=fa0ea3ca48.css">
+
+    <style>
+  :root {
+    --global-max-width: 1320px; /* site max width */
+    --global-content-width: 680px; /* post-content-width */
+    --global-wide-width: 960px; /* site max width */
+    --global-post-hero-content-max-width: 768px;
+    --global-radius: 5px; /* default radius */
+    --global-gallery-gap: 1em; /* Image gallery distance between images */
+    --global-hyphens: none; /* none/auto */
+    --global-header-height: 72px;
+    --global-theme-notifications: visible; /* visible/hidden */
+    --global-progress-bar: visible; /* visible/hidden */
+    --global-content-preview-fading: 0%; /* 50%-100% for fading effect */
+    --global-hero-img-filter: ;
+    --global-scroll-behavior: auto;
+  }
+</style>
+
+<script>
+  let preferredTheme = localStorage.getItem('PREFERRED_COLOR_SCHEME') || `light`;
+  document.documentElement.setAttribute('data-color-scheme', preferredTheme);
+  
+  // Global values needed
+  const themeGlobal = {
+    currentPage: parseInt(''),
+    nextPage: parseInt(''),
+    nextPageLink: '',
+    maxPages: parseInt(''), 
+    lastPage: `` === `` ? true : false,
+    postsPerPage: parseInt('24'),
+    totalPosts: parseInt(''), 
+    scrollPos: 0,
+    imageLightbox: `true` === `true` ? true : false,
+    autoloadResources: false
+  }
+
+  // Calculate contrast & HSL value;
+  function getBrandColorInfo(hexcolor) {
+    // get contrast
+    if (hexcolor.slice(0, 1) === '#') { hexcolor = hexcolor.slice(1); }
+    if (hexcolor.length === 3) { hexcolor = hexcolor.split('').map(function (hex) { return hex + hex;}).join(''); }
+    let r = parseInt(hexcolor.substr(0,2),16), g = parseInt(hexcolor.substr(2,2),16), b = parseInt(hexcolor.substr(4,2),16);
+    let yiq = ((r * 299) + (g * 587) + (b * 114)) / 1000;
+    const colorContrast = (yiq >= 128) ? '#000' : '#fff';
+
+    //get HSL
+    r /= 255, g /= 255, b /= 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    let h, s, l = (max + min)  /  2;  
+    if ( max == min ) { h = s = 0; } else {
+      let d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      switch(max){
+        case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+        case g: h = (b - r) / d + 2; break;
+        case b: h = (r - g) / d + 4; break;
+      }
+      h /= 6;
+    }
+    const colorHSL = [Math.round(h * 360), Math.round(s * 100), Math.round(l * 100)];
+
+    // return
+    return { colorContrast, colorHSL }
+  };
+
+  const brandColor = getBrandColorInfo("#2a82cd");
+  let style = document.createElement('style');
+  style.innerHTML = `:root { 
+    --color-brand-contrast: ${brandColor.colorContrast}; 
+    --color-brand-h: ${brandColor.colorHSL[0]};
+    --color-brand-s: ${brandColor.colorHSL[1]}%;
+    --color-brand-l: ${brandColor.colorHSL[2]}%;
+    --color-brand-hsl: ${brandColor.colorHSL[0]} ${brandColor.colorHSL[1]}% ${brandColor.colorHSL[2]}%;
+  }`
+  document.getElementsByTagName('head')[0].appendChild(style);
+</script>
+
+    
+    
+     
+
+    <meta name="description" content="The No CS Degree podcast is out! You can listen to an interview with Kenneth Cassel about how he switched from working in the trades to being a   developer">
+    <link rel="icon" href="../content/images/size/w256h256/2021/10/symbol-only.png" type="image/png">
+    <link rel="canonical" href="index.html">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="Get into tech without a CS degree">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Six figures software developer salary after three years [Podcast]">
+    <meta property="og:description" content="The No CS Degree podcast is out! You can listen to an interview with Kenneth Cassel about how he switched from working in the trades to being a   developer">
+    <meta property="og:url" content="https://www.nocsdegree.com/six-figures-software-developer-salary-three-years/">
+    <meta property="og:image" content="https://www.nocsdegree.com/content/images/2021/05/kenneth-2.jpg">
+    <meta property="article:published_time" content="2021-05-17T14:16:09.000Z">
+    <meta property="article:modified_time" content="2022-04-16T13:32:44.000Z">
+    <meta property="article:tag" content="Podcast">
+    
+    <meta property="article:publisher" content="https://www.facebook.com/nocsdegreedotcom">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Six figures software developer salary after three years [Podcast]">
+    <meta name="twitter:description" content="The No CS Degree podcast is out! You can listen to an interview with Kenneth Cassel about how he switched from working in the trades to being a   developer">
+    <meta name="twitter:url" content="https://www.nocsdegree.com/six-figures-software-developer-salary-three-years/">
+    <meta name="twitter:image" content="https://www.nocsdegree.com/content/images/2021/05/kenneth-2.jpg">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="Pete Codes">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="Podcast">
+    <meta name="twitter:site" content="@nocsdegree">
+    <meta name="twitter:creator" content="@petecodes">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="1600">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Get into tech without a CS degree",
+        "url": "https://www.nocsdegree.com/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.nocsdegree.com/content/images/2021/10/180x41.png",
+            "width": 180,
+            "height": 41
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Pete Codes",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://www.nocsdegree.com/content/images/2025/04/6OWozP8j_400x400-5.jpg",
+            "width": 400,
+            "height": 400
+        },
+        "url": "https://www.nocsdegree.com/author/pete/",
+        "sameAs": [
+            "https://www.petecodes.io",
+            "https://x.com/petecodes"
+        ]
+    },
+    "headline": "Six figures software developer salary after three years [Podcast]",
+    "url": "https://www.nocsdegree.com/six-figures-software-developer-salary-three-years/",
+    "datePublished": "2021-05-17T14:16:09.000Z",
+    "dateModified": "2022-04-16T13:32:44.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://www.nocsdegree.com/content/images/2021/05/kenneth-2.jpg",
+        "width": 1200,
+        "height": 1600
+    },
+    "keywords": "Podcast",
+    "description": "The No CS Degree podcast is out now! You can listen to an interview with Kenneth\nCassel about how he switched working in the trades and toiling away in the Texas\nheat on the roof of a gas station to being a work at home software developer\nmaking six figures.\n\nKenneth was able to achieve a six figure salary after just three years of\nbecoming a developer and he didn&#x27;t need a CS degree to do it either! Kenneth has\nvery recently quit his job to go full-time on his own project Slip\n[https://slip.so],",
+    "mainEntityOfPage": "https://www.nocsdegree.com/six-figures-software-developer-salary-three-years/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.21">
+    <link rel="alternate" type="application/rss+xml" title="Get into tech without a CS degree" href="../rss/index.html">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.65/umd/portal.min.js" data-i18n="true" data-ghost="https://www.nocsdegree.com/" data-key="4f81a7941ac6e177c8ed17a9aa" data-api="https://nocsdegree.ghost.io/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style><script async src="https://js.stripe.com/v3/"></script>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/sodo-search.min.js" data-key="4f81a7941ac6e177c8ed17a9aa" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/main.css" data-sodo-search="https://nocsdegree.ghost.io/" data-locale="en" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/ghost/announcement-bar@~1.1/umd/announcement-bar.min.js" data-announcement-bar="https://www.nocsdegree.com/" data-api-url="https://www.nocsdegree.com/members/api/announcement/" crossorigin="anonymous"></script>
+    <link href="https://www.nocsdegree.com/webmentions/receive/" rel="webmention">
+    <script defer src="../public/cards.min.js%3Fv=fa0ea3ca48"></script>
+    <link rel="stylesheet" type="text/css" href="../public/cards.min.css%3Fv=fa0ea3ca48.css">
+    <script defer src="../public/member-attribution.min.js%3Fv=fa0ea3ca48"></script>
+    <script defer src="../public/ghost-stats.min.js%3Fv=fa0ea3ca48" data-stringify-payload="false" data-datasource="analytics_events" data-storage="localStorage" data-host="https://www.nocsdegree.com/.ghost/analytics/api/v1/page_hit"  tb_site_uuid="06cd2a4d-f611-4996-a33a-2853a20634c0" tb_post_uuid="39624a99-e5fa-41ac-8bad-41be4d7b76ab" tb_post_type="post" tb_member_uuid="undefined" tb_member_status="undefined"></script><style>:root {--ghost-accent-color: #2a82cd;}</style>
+    <meta name="ahrefs-site-verification" content="ecb142908b90377595a7bf25d2979bee53c8eda371700789cef15a6da70ea790">
+
+<!-- loads more interviews with theme --> 
+<script>themeGlobal.autoloadResources = true</script>
+
+<meta name="ahrefs-site-verification" content="4603482ebb63ae7febaf4943646b4c1e3051e0b5ff7b97e156355f88f6719def">
+<meta name="msvalidate.01" content="174686B2F7876A77A3E8C206D09945F1" />
+<!-- <script async data-uid="b3e0f2df93" src="https://deft-author-9787.ck.page/b3e0f2df93/index.js"></script>   --> 
+<style type="text/css">
+    
+    .btn--brand, .header .signup-link {
+    --text-accent: var(--color-brand-contrast);
+    --bg-accent: #2a82cd;
+}
+    .author-avatar, .post-info__author  {
+        display:none;
+    }
+   
+    .h1 {
+    text-align: center;
+padding-top: 20px;
+    }
+    
+    .feed-image {
+    border: 2px solid #f7f7f7;
+    }
+    
+   .input.formkit-input {
+       border:1px solid black !important;
+    }
+    
+    #joinNewsletterPara {
+        margin: 10px 0px;
+    }
+  
+ .single-meta-item {
+     color:#736d6d;
+    }
+ 
+    h1 {
+         text-transform: capitalize;
+    }
+
+    
+    .site-header .menu-item {
+
+font-size: 16px;
+}
+    [data-form="503b0b99-35c5-11ec-96e5-06b4694bee2a"] .emailoctopus-form input[type=submit] {
+    
+    font-size: 16px;
+    font-weight: 700;
+}
+	
+    #mc-embedded-subscribe {
+        background-color:darkgreen;
+        color:white;
+    }
+    .gh-btn gh-btn-accent {
+        background-color:darkgreen;
+    }
+    
+    .kg-button-card a.kg-btn-accent {
+    background-color: green;
+    color: #fff;
+        width: 205px;
+    height: 70px;
+       justify-content: center;
+        font-weight:600;
+}
+    
+    .inline-container {
+        
+    	background-color:#f7f7f7;
+    	padding: 15px;
+    	border-radius: 15px;
+    }  
+  
+
+   .logo-image {
+height: 40px;
+} 
+    
+    
+.site-header-content {
+    background-color:white;
+    color:black;
+    }
+    
+    .home-template .gh-head.has-cover {
+        background-color:black;
+    }
+   
+.post-template .m-hero {
+display:none;
+}
+
+
+    
+    .single-media {
+        display:none;
+    }
+    
+    .feed-header {
+        display:none;
+    } 
+    
+.form-button {
+  background-color:darkgreen;
+    
+    }
+    
+    .feed-image {
+    width: 320px;
+}
+    
+   #single-cta-link {
+        align-items: center;
+    background-color: darkgreen;
+    
+    color: white;
+    text-decoration: none;
+    font-weight: 800;
+    padding: 10px 20px 8px 20px;
+    border-radius: 0 8px 8px 8px;
+    display: inline-block;
+   
+    font-family:sans-serif;
+       position: fixed;
+       box-shadow: rgb(35 31 32 / 20%) 10px 18px 30px;
+    
+    
+   }
+
+  .hero , .is-home {
+    background-color: white;
+  }
+
+  .btn {
+    background-color:#2a82cd;
+  }
+
+
+
+</style>
+  </head>
+  <body class="post-template tag-podcast " data-hero-image="">
+    <div class="progress-bar"></div>
+    
+      <header class="header js-header" data-header="normal">
+  <div class="container wrapper flex is-rel header__inner">
+<a class="header__brand" href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">        <picture class="">
+  <source 
+    srcset="../content/images/size/w300/format/webp/2021/10/180x41.png 300w,"
+    data-sizes="auto"
+    type="image/webp"
+  >
+  <img class="header__logo"
+    data-srcset="/content/images/size/w300/2021/10/180x41.png 300w,"
+    srcset="../content/images/size/w30/2021/10/180x41.png"
+    data-sizes="auto"
+    data-src="/content/images/size/w100/2021/10/180x41.png"
+    src="../content/images/size/w30/2021/10/180x41.png"
+    alt="Get into tech without a CS degree"
+    loading="eager"
+  >
+</picture></a>
+    <nav class="header__menu items-center">
+      <ul class="nav">
+    <li class="nav-home" 
+      data-label="Home" data-length="4">
+      <a href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">
+        <span>Home</span>
+      </a>
+    </li>
+    <li class="nav-jobs" 
+      data-label="Jobs" data-length="4">
+      <a href="https://www.nocsdegree.com/jobs-newsletter/">
+        <span>Jobs</span>
+      </a>
+    </li>
+    <li class="nav-sponsor" 
+      data-label="Sponsor" data-length="7">
+      <a href="../sponsor-no-cs-degree/index.html">
+        <span>Sponsor</span>
+      </a>
+    </li>
+    <li class="nav-about" 
+      data-label="About" data-length="5">
+      <a href="../about/index.html">
+        <span>About</span>
+      </a>
+    </li>
+</ul>
+
+        <div class="header__menu--sub items-center">
+          <button class="header__menu--more is-mainitem" aria-label="Menu"><i class="icon icon-dots">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-dots" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <circle cx="5" cy="12" r="1"></circle>
+  <circle cx="12" cy="12" r="1"></circle>
+  <circle cx="19" cy="12" r="1"></circle>
+</svg>
+</i></button>
+          <ul class="nav secondary submenu">
+    <li class="nav-about" 
+      data-label="About" data-length="5">
+      <a href="../about/index.html">
+        <span>About</span>
+      </a>
+    </li>
+    <li class="nav-blog" 
+      data-label="Blog" data-length="4">
+      <a href="../blog/index.html">
+        <span>Blog</span>
+      </a>
+    </li>
+    <li class="nav-contact" 
+      data-label="Contact" data-length="7">
+      <a href="../contact/index.html">
+        <span>Contact</span>
+      </a>
+    </li>
+    <li class="nav-privacy-policy" 
+      data-label="Privacy policy" data-length="14">
+      <a href="../privacypolicy/index.html">
+        <span>Privacy policy</span>
+      </a>
+    </li>
+    <li class="nav-terms-and-conditions" 
+      data-label="Terms and Conditions" data-length="20">
+      <a href="../terms-and-conditions/index.html">
+        <span>Terms and Conditions</span>
+      </a>
+    </li>
+    <li class="nav-advertiser-terms-and-conditions" 
+      data-label="Advertiser terms and conditions" data-length="31">
+      <a href="../advertiser-terms-and-conditions/index.html">
+        <span>Advertiser terms and conditions</span>
+      </a>
+    </li>
+    <li class="nav-pete-codes-limited-registered-in-scotland-company-number-sc786142-cowan-partners-60-constitution-street-edinburgh-lothian-scotland-eh6-6rr" 
+      data-label="Pete Codes Limited. Registered in Scotland. Company number: SC786142, Cowan &amp; Partners, 60 Constitution Street, Edinburgh, Lothian, Scotland, EH6 6RR" data-length="149">
+      <a href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">
+        <span>Pete Codes Limited. Registered in Scotland. Company number: SC786142, Cowan &amp; Partners, 60 Constitution Street, Edinburgh, Lothian, Scotland, EH6 6RR</span>
+      </a>
+    </li>
+</ul>
+        </div>
+    </nav>
+
+    <span class="header--spacer"></span>
+
+    <button class="btn-toggle header-search__toggle" data-ghost-search title="Search" aria-label="Search">
+      <i class="icon icon-search">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+</i>    </button>
+
+        <a href="../signup/index.html" class="btn signup-link btn--brand radius" data-portal="signup">Subscribe</a>
+      
+
+    <div class="member-menu js-member-menu">
+      <a href="../signup/index.html" data-portal="signup" class="signup-link">
+        <i class="icon icon-arrow-up-right icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-arrow-up-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <line x1="17" y1="7" x2="7" y2="17" />
+  <polyline points="8 7 17 7 17 16" />
+</svg>
+
+
+
+</i>Sign up
+      </a>
+
+      <a href="../signin/index.html" data-portal="signin" class="signin-link">
+        <i class="icon icon-login icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-log-in">
+  <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+  <polyline points="10 17 15 12 10 7"></polyline>
+  <line x1="15" y1="12" x2="3" y2="12"></line>
+</svg>
+</i>Sign in
+      </a>
+</div>
+    <button class="btn-toggle menu__toggle js-menu-open"
+      type="button" title="Menu" aria-label="Menu">
+        <span></span>
+        <span></span>
+    </button>
+  </div>
+</header>
+
+
+      <div class="menu js-menu">
+  <div class="menu__header flex content-end">
+    <button class="btn-toggle menu__toggle is-active js-menu-close"
+      type="button" title="Menu" aria-label="Menu">
+        <span></span>
+        <span></span>
+    </button>
+  </div>
+
+  <nav class="menu__navigation">
+    <ul class="nav">
+    <li class="nav-home" 
+      data-label="Home" data-length="4">
+      <a href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">
+        <span>Home</span>
+      </a>
+    </li>
+    <li class="nav-jobs" 
+      data-label="Jobs" data-length="4">
+      <a href="https://www.nocsdegree.com/jobs-newsletter/">
+        <span>Jobs</span>
+      </a>
+    </li>
+    <li class="nav-sponsor" 
+      data-label="Sponsor" data-length="7">
+      <a href="../sponsor-no-cs-degree/index.html">
+        <span>Sponsor</span>
+      </a>
+    </li>
+    <li class="nav-about" 
+      data-label="About" data-length="5">
+      <a href="../about/index.html">
+        <span>About</span>
+      </a>
+    </li>
+</ul>
+
+      <ul class="nav secondary submenu">
+    <li class="nav-about" 
+      data-label="About" data-length="5">
+      <a href="../about/index.html">
+        <span>About</span>
+      </a>
+    </li>
+    <li class="nav-blog" 
+      data-label="Blog" data-length="4">
+      <a href="../blog/index.html">
+        <span>Blog</span>
+      </a>
+    </li>
+    <li class="nav-contact" 
+      data-label="Contact" data-length="7">
+      <a href="../contact/index.html">
+        <span>Contact</span>
+      </a>
+    </li>
+    <li class="nav-privacy-policy" 
+      data-label="Privacy policy" data-length="14">
+      <a href="../privacypolicy/index.html">
+        <span>Privacy policy</span>
+      </a>
+    </li>
+    <li class="nav-terms-and-conditions" 
+      data-label="Terms and Conditions" data-length="20">
+      <a href="../terms-and-conditions/index.html">
+        <span>Terms and Conditions</span>
+      </a>
+    </li>
+    <li class="nav-advertiser-terms-and-conditions" 
+      data-label="Advertiser terms and conditions" data-length="31">
+      <a href="../advertiser-terms-and-conditions/index.html">
+        <span>Advertiser terms and conditions</span>
+      </a>
+    </li>
+    <li class="nav-pete-codes-limited-registered-in-scotland-company-number-sc786142-cowan-partners-60-constitution-street-edinburgh-lothian-scotland-eh6-6rr" 
+      data-label="Pete Codes Limited. Registered in Scotland. Company number: SC786142, Cowan &amp; Partners, 60 Constitution Street, Edinburgh, Lothian, Scotland, EH6 6RR" data-length="149">
+      <a href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">
+        <span>Pete Codes Limited. Registered in Scotland. Company number: SC786142, Cowan &amp; Partners, 60 Constitution Street, Edinburgh, Lothian, Scotland, EH6 6RR</span>
+      </a>
+    </li>
+</ul>
+  </nav>
+
+  <div class="menu__actions flex w-100">
+        <a href="../signin/index.html" data-portal="signin" class="btn signin-link btn--bordered radius m-r">
+          Log in
+        </a>
+        <a href="../signup/index.html" data-portal="signup" class="btn signup-link btn--brand radius">
+          Subscribe
+        </a>
+  </div>
+
+  <template data-toggle-template>
+    <button class="submenu-toggle" onclick="this.parentNode.classList.toggle('is-active')" title="Menu toggle" aria-label="Menu toggle">
+      <i class="icon icon-chevron-down">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-chevron-down" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+   <polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+</i>    </button>
+  </template>
+
+</div>
+    <main class="main">
+      
+
+  <div class="container wrapper">
+  
+      <div class="post-hero is-post" 
+    data-feature-image="true" data-image-style="resource">
+    
+    <div class="post-hero__content flex flex-col">
+      <h1 class="post-hero__title">Six figures software developer salary after three years</h1>
+    
+
+        <div class="post-info text-acc m-t"> 
+  <ul class="post-info__avatars">
+      <li class="author-avatar has-image">
+        <a href="../author/pete/index.html" title="Pete Codes" aria-label="Pete Codes">
+            <picture class="">
+  <source 
+    data-srcset="/content/images/size/w30/format/webp/2025/04/6OWozP8j_400x400-5.jpg 30w,/content/images/size/w100/format/webp/2025/04/6OWozP8j_400x400-5.jpg 100w,"
+    data-sizes="auto"
+    type="image/webp"
+  >
+  <img class="lazyload"
+    data-srcset="/content/images/size/w30/2025/04/6OWozP8j_400x400-5.jpg 30w,/content/images/size/w100/2025/04/6OWozP8j_400x400-5.jpg 100w,"
+    srcset="../content/images/size/w30/2025/04/6OWozP8j_400x400-5.jpg"
+    data-sizes="auto"
+    data-src="/content/images/size/w100/2025/04/6OWozP8j_400x400-5.jpg"
+    src="../content/images/size/w30/2025/04/6OWozP8j_400x400-5.jpg"
+    alt="Pete Codes"
+    
+  >
+</picture>        </a>
+      </li>
+  </ul>
+  <div class="post-info__detail">
+    <span class="post-info__author"><a href="../author/pete/index.html">Pete Codes</a></span>
+    <div class="post-info__dr">
+      <time datetime="2021-05-17">May 17, 2021</time> 
+      <span class="post-info__readtime">26 min read</span>
+    </div>
+  </div>
+</div>    </div>
+
+      <div class="post-hero__media">
+        <figure class="post-hero__figure">
+          <picture class="">
+  <source 
+    data-srcset="/content/images/size/w300/format/webp/2021/05/kenneth-2.jpg 300w,/content/images/size/w600/format/webp/2021/05/kenneth-2.jpg 600w,/content/images/size/w1000/format/webp/2021/05/kenneth-2.jpg 1000w,/content/images/size/w2000/format/webp/2021/05/kenneth-2.jpg 2000w"
+    data-sizes="auto"
+    type="image/webp"
+  >
+  <img class="lazyload post-hero__img"
+    data-srcset="/content/images/size/w300/2021/05/kenneth-2.jpg 300w,/content/images/size/w600/2021/05/kenneth-2.jpg 600w,/content/images/size/w1000/2021/05/kenneth-2.jpg 1000w,/content/images/size/w2000/2021/05/kenneth-2.jpg 2000w"
+    srcset="../content/images/size/w30/2021/05/kenneth-2.jpg"
+    data-sizes="auto"
+    data-src="/content/images/size/w100/2021/05/kenneth-2.jpg"
+    src="../content/images/size/w30/2021/05/kenneth-2.jpg"
+    alt="Six figures software developer salary after three years"
+    
+  >
+</picture>          
+        </figure>
+      </div>
+
+  </div>
+
+
+    <article class="post tag-podcast content post-access-public">
+      <p>The No CS Degree podcast is out now! You can listen to an interview with Kenneth Cassel about how he switched working in the trades and toiling away in the Texas heat on the roof of a gas station to being a work at home software developer making six figures.  </p><p>Kenneth was able to achieve a six figure salary after just three years of becoming a developer and he didn't need a CS degree to do it either! Kenneth has very recently quit his job to go full-time on his own project <a href="https://slip.so/?ref=nocsdegree.com">Slip</a>, which allows developers to sell their own interactive programming courses. It was a real pleasure chatting with Kenneth and I hope you enjoy the podcast!</p><!--kg-card-begin: html--><iframe width="100%" height="180" frameborder="no" scrolling="no" seamless src="https://share.transistor.fm/e/fe1dae17/dark"></iframe><!--kg-card-end: html--><p>You also now check out the interview on YouTube!</p><figure class="kg-card kg-embed-card kg-card-hascaption"><iframe width="200" height="113" src="https://www.youtube.com/embed/Udy8mGkOWtg?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><figcaption>The first YouTube interview for No CS Degree!</figcaption></figure><h2 id="transcript">Transcript</h2><p><strong>Pete: </strong>Okay, welcome to the No CS Degree show. This is a show for developers who are self-taught or have been to coding bootcamps. And it's where I talk to them by how they become successful in their jobs or how they've made their own startups. I'm joined today by Kevin Cassel, who is a developer working at Fort worth, Texas.</p><p>Kenneth works remotely, has paid off credit card that is working on slip, where developers can sell their own courses. So it's really great to have Kenneth on the show today. So yeah, why did you start learning to code in the first place?<br></p><p><strong>Kenneth: </strong>Yeah, I mean, it's, it's kind of like, you know, like a lot of people have this like meandering path into tech and I as well did too.</p><p>Um, so like, straight out of high school. I thought I wanted to be a high school band director. So I thought I wanted to like teach music to high school students. And I played music in high school and I had no interest in tech at all. Zero, 0%. I wasn't like a person that coded or really even played online games or anything like that.</p><p>And so I went to school for a couple of years for music education. And then I, I found out that field is not the best, like, especially if you like value like your time or like you ever want, if you have like big financial goals. Um, so like the average pay for like a band director in Texas is probably somewhere around $40,000 a year and you have to get a five-year music degree to get that job.</p><p>So you're going to spend five years in college and, you know, probably $150,000 in student loan debt to make 40,000 a year. And so I did that for two years and I decided I didn't really want to continue down that path. And so I dropped out and I, uh, I had my first son and I started working in a gas station.</p><p>Um, so, so at this gas station, I was like a night clerk. So I like, you know, cleaned the bathrooms and swept the floors and stock the coolers and like dealt with all the crazy drunk people. And I did that for about six months. And then I got into the maintenance department. And so that was like the biggest like career that I did before, um, tech was, I worked in the trades, so I fixed like electrical equipment, plumbing, air conditioning.</p><p>I pulled like submersible, gas, motors out of the ground. Um, you know, all that kind of stuff. Like pretty much anything and everything that could break at a gas station, like it would fix it. And I did that for six years. Oh my God. That's a long time. Yeah. So it was pretty cool. It was an interesting job.</p><p>I've made pretty good money. I made anywhere between like 50,000 and. Uh, probably close to 80,000 a year, depending on how many hours of work. But I worked holidays, the work was hard. I worked at like on the roof and the Texas heats like 110 degrees Fahrenheit.</p><p>Pete: Um, I'd be dead</p><p>Kenneth: Tons of hours. We need to overnight/ holidays.</p><p>I mean, you name it. Um, so I missed out on a lot of stuff, you know, and I started realizing that it wasn't really the greatest, like a career for someone that has a family. And I started like looking around for like how I could, um, you know, get into different career. And I was like generally interested in some kind of engineering, but I, I still wasn't even interested in tech.</p><p>So like, I, I remember one time I looked back at my email inbox and for like a couple of years in a row, I was emailing like a different engineering department at like my local university. Like asking them for like, Hey, how can I get into electrical engineering or, Hey, how can I get back started in mechanical engineering or whatever, and, uh, no reply, which is,</p><p><strong>Pete:</strong> Oh my God. That's so horrible.</p><p><strong>Kenneth:</strong> Yeah. Yeah. So I just kind of like stumbled into tech by accident. Um, I've always been like a pretty like handy person, like doing stuff with my hands and like building projects and stuff like, you know, like physical things, like tables and desks, chairs, shelves, things like that. And I was like browsing, uh, Reddit one day and I saw people were building these cool kegerators.</p><p>So a kegerator is like, someone takes like a, like a, like a refrigerated chest or whatever, like a freezer chest or, or like a. Or refrigerator basically. And they, uh, stick a keg in it and put a tap on it. And so like, you could like, you know, store a couple of kegs in there, add like a couple of taps or whatever, and people build them like as a do it yourself project.</p><p>Um, but I saw on Reddit, people are building some like cool ones with like a raspberry PI, which is like, yeah, it's like the small microcomputer and they were putting like these cool displays that showed like how much beer was left in the keg. And I thought like that was like the coolest thing. And, uh, so I, so I bought a raspberry PI and I decided I was going to build this kegerator and, uh, I didn't know anything, anything about like tech or how to do it. I just figured like, you know, I'll figure it out, whatever. And so I get the raspberry PI and I start having to learn Python to do the kegerator project. And so I started learning Python and, um, I never did the kegerator project, but I got, uh, I definitely got bit by the programming bug.</p><p>So I get the raspberry PI startling Python, and then I started figuring out like the tech field is actually like, you know, pretty amazing. Like I always heard through the grapevine, like it was good, but I thought it was like for other people, you know, like people who were like, Super computer nerds and like really good at computers. Nothing. I never really felt that way. Like I, I barely ever use computers and stuff. And so. But after I started learning Python, you know, it kind of changed.</p><p>It started building like these little tiny projects and like, I automated some stuff for my dad's business. And ultimately I ended up deciding to go back to college for computer science. And the long story short there is I went for a couple years part-time while I kept working full-time and I dropped out after I got the job.</p><p><strong>Pete</strong>: Nice. So you got a job, you got hired without a degree.</p><p><strong>Kenneth</strong>: Yeah. I mean, I, I was like super time constraint because I had a family that was working like 50 plus hours a week. I was going to school part-time and so like, my ultimate goal was like, how can I like most quickly get a job?</p><p>So I don't have to keep doing this like grind. And so I decided like, yeah, to start going to like hackathons and I joined like a programming club on campus that was like, you know, Matt, one time a week. So. I basically use those to like, like pad my resume and I was able to get a job after going to school, like part-time for two years.</p><p>I guess like most people would still be like, you know, sophomore level or lower than that, like after two years. And, you know, they might be struggling to find an internship, but if you have a goal and you can like figure out like ways to get there I feel like you don't have to go the same speed that other people do.</p><p><strong>Pete</strong>: Yeah, absolutely. I know a lot of entrepreneurs that say it's actually great having kids cause it kind of lights a fire and it's like, okay, got a family to provide for.</p><p>There's a notion and for some people, I guess, at least in business that it's like, Oh no, go to work hard, got to like work for years and then I'll have kids, but kids can actually help you. You have a sense of hard work as well. Yeah.</p><p><strong>Kenneth</strong>: I love that. Like framing, because like a lot of people would think like, cause I had my first son when I was 20. And so a lot of people would think like, that's like probably going to be like a financially like ruining decision and stuff because I'm like young and broke. But uh, like you said, honestly, it gave me something like more to strive for.</p><p>Like, I dunno if I would have ever even left that trade job if I didn't have kids because you know, it paid pretty good. And it had like decent benefits, but it just like, wasn't ideal for like a family. So like, you know, I'm very grateful that, you know, having kids definitely has affected me in that way.</p><p>So, and I I've seen other people, you know, kind of mentioned that same thing, which is really cool.</p><p><strong>Pete:</strong> Yeah. That's awesome. so in terms of getting the first job, what was the interview process, like ?</p><p><strong>Kenneth:</strong> Yeah, sure. So. I, like I said, I had been going to like these hackathons and, you know, my team won like a couple and I also had like some side projects that had on my resume because like, you know, at someone who was like super busy and had kids and a job, like, I couldn't like say like, Oh, you didn't, I was part of this research lab or, you know, I, you know, volunteered at this place over the summer or whatever.</p><p>So I had to find other ways that like, kind of fit with my lifestyle. And I think, you know, like depending on your lifestyle, you could probably find like, whatever's the best way to like, demonstrate your skills. Um, but how I got that job was, um, I was looking for like an internship or some kind of a job, and I actually landed a interview at Facebook for an internship.</p><p>And so my idea there was that I would go work there for the summer cause they pay like really high in the U S I think it's something like. Between nine and 11 grand a month. So like you could work there for a summer and make like, almost the same pay like that music teacher would've made for them whole year.</p><p><strong>Pete</strong>: Oh, that's depressing. Well depressing for the teacher.</p><p><strong>Kenneth</strong>: Yeah. Yeah, for sure. So, no, I, I got that interview and I decided that I wanted to like, get some practice cause they do those like algorithm type interviews. And I was part of this like local Slack group for developers in my area. And I saw they were hosting a like mock interview practice.</p><p>So I decided to go there. So I went to it and I met this guy, David, and he was the owner. He he's the owner of the company I work at now. Um, but he did a mock interview with me and he offered me a job the next day, but it wasn't really a software job. He, he was working on this like IOT project and it was basically like a sensor that.</p><p>Told you how much ice was left in a ice chest, like at a gas station. And he really liked my maintenance background and he wanted me to like, go install them and, you know, and I told him like, you know, I'm like really more interested in getting to the software side and he's like, okay, you know, that's fine, whatever.</p><p>So we stay connected. I connect with him on LinkedIn and, uh, he keeps seeing in our like, you know, hackathon projects cause I'm like actively posting and stuff like that. And he reaches out and he tells us that he wants to hire our whole hackathon team, which we were very skeptical about. We were like, why does this dude that owns a software company, want to hire like a bunch of like college kids for a project, but it kind of fit because he had a client that, um, They, they wanted to explore like chatbots and like I kind of technology and they didn't really need anyone to like, build anything like super crazy.</p><p>They just needed like a bunch of like small proof of concept projects. So really kind of like a hackathon team was like the perfect like fit. Um, so we ended up talking to him and he hired four of us. So, um, and he hired the other three without ever interviewing them, which was pretty crazy.</p><p>It was like part-time and I, I kept going to school and I work part-time for a couple of months and then I converted to full-time and I dropped out and I've been there ever since.</p><p><strong>Pete</strong>: That's awesome. That's really great, man. I think it's something really important for people that are learning to coach realized that networking can have a really powerful effect in your career.</p><p>Like I'm still in touch with. Developers that I met at meet ups. Like I know like five years ago and like became good friends, snare thing, lots of people like yourself find jobs through meetups. Um, so yeah, I guess like of say when COVID kind of goes away or go, everything goes, uh, back to normal a bit more than yeah.</p><p>I think meetups are pretty awesome. And they're like, kind of like also, also if you think of like the whole like hiring funnel, like you want to like get some place at other people or not so that you stand out.</p><p><strong>Kenneth</strong>: So like, submitting your resume online is probably like the lowest effort thing you can do. So, I mean, you're competing against like everybody. Whereas, like if you like go to meet up and you like have an interesting conversation with like someone who owns a company or like someone who's like a manager or whatever, like your chances of getting seen are like way, way better.</p><p>So , you might have the same skills and like either situation, but you know, getting past that filtering process, like you using your networking can definitely do that. And then with like the whole COVID thing, I actually think like, uh, Twitter's like a great place to like, replace that.</p><p>So like, you can build in public on Twitter. I've met so many, incredible people have had some really cool, interesting, people reach out, like asking me to apply for really cool jobs. just from billing on Twitter. It is something that I see a lot nowadays as well.</p><p><strong>Pete</strong>: As you know, we met on Twitter I think. I find it an awesome tale and I think it's really great for people, especially learning to code. That's sort of like a really supportive community. If you're listening to this, like get a Twitter account and start tweeting that you're learning to code.</p><p>Can you go through any of like the resources that you use to learn Python?<br></p><p><strong>Kenneth</strong>: Oh man. So it's been awhile. So I've been programming for about five years. So I've been a software engineer for two years professionally.</p><p>I think some of the stuff I use early days, I remember, watching this YouTube channel from a guy who's actually, I think pretty local to me, his name is Harrison, on YouTube. He's got like a million subscribers, but I just remember binge watching so many of his videos and like, I didn't know anything about full stack web development.</p><p>And I was following along his Django tutorials and , anytime he gets stuck, I would be like a hundred percent stuck because I didn't know any of this stuff. Yeah. And so, you know, that was like one of the biggest ones I started off with. I took a couple of the intro to CS courses. So the Harvard CS 50 is like an intro to computer science course.</p><p>It's free, it's online. And it's, it's probably like one of the best intro to computer science courses out there. Like it does a really good job of like, explaining why and giving like a high level overview of you know, what is programming and things you can do. And it gives you lots of practical practice or like hands-on practice too.</p><p>So those two and I don't know if I did free code camp right away. Or if that was like more like a year end, but I did get a bit of free code camp as well. That's fun.</p><p><strong>Pete</strong>: Yeah. That's awesome. I mean, I think there's so many resources. It's just not, if people learn to code, like, I feel. Really sore for people that learn like 20 years ago before YouTube or anything like that, because, or like, do you have any courses</p><p>yeah, there's so much online. Just go on YouTube. Some of the favorite people from me, or like, Net Ninja. Do you know that guy? Uh, he's the guy from the UK. Like maybe that's why I like him more, but uh, he's like this really enthusiastic guy. He's just does, like, he's done playlist for like so many stuff. Every language or framework you can think of and it's all free. It's all YouTube. So it's awesome.</p><p><strong>Pete</strong>: You're earning like six figures, now as a developer. Is that right?</p><p><strong>Kenneth</strong>: Yeah. Yeah. So right now my salary is $115,000 a year, which is like, kind of like double what I was making in the trades.</p><p>And, and honestly like our work much less hours. And I worked in the trades and I worked from home, so I don't even have a commute. So it's like, that's probably like more than two times as good as like my last job. I was working in the trades.</p><p>I was making probably between like 60, 80,000 a year. And then I quit for a intern position, at my current job and I was making 27, 50 an hour. So I guess that's like 50,000 a year roughly. So I took a pay cut and you know, it's kind of risky .</p><p>No, no one told me I was going to like, be able to convert to full-time or anything. Like, it was just kind of like a calculated risk. I figured, you know, I'll go do this and. If I can't convert to full-time, I'll just go find another job, like whatever. Yeah. Um, so I mean, taking that leap and I'm sure like lots of listeners and stuff, like you're feeling that, like, how do I actually like, leave my current like good job and like, do I have to like move backwards?</p><p>And, you know, it's kind of scary for sure, but it turned out amazing for me. So I got paid 27, 50 an hour for about three months. And then, I got a full-time contract position with that company. And so that doubled to 55 an hour, which is like, I guess about like a hundred thousand a year. And then I converted a full-time like employee.</p><p>So I dunno how it is like in the UK, but like in the U S like there's two different employment types, there's contractor, like full-time employee. So full-time employee like have more benefits and that kind of stuff. So it's like, like if you make the equivalent pay, like if you're a hundred grand contractor, a hundred grand, like.</p><p>Employee the employees like a much better deal. So I converted the employee and then about a year later I got another raise. So now I'm at 115,000 a year, which is like a fantastic salary yeah.</p><p><strong>Pete</strong>: Like something it'd be good to talk about is the fact that you're making six figures, but you're not in San Francisco or New York where.</p><p>You know, the rents are all sky high highs, these cost a fortune, you know, you're living somewhere that's a lot more affordable and you can also work for mostly. You don't have to commute. You don't have spent like an hour or two go into work every day. So, yeah. So another really awesome reason to get into tech.</p><p><strong>Kenneth</strong>: Yeah. So I'm in, Fort worth, Texas and it's, you know, pretty reasonably priced. Like we were talking before the podcast, like in San Francisco, like you might get like a place for, like, it might be a million dollars to get, like what, what would be like a house over here for like maybe $150,000?</p><p>And like, if you had that million dollars and you spent it over here, you would get like a, Oh man shin or like our ranch. Yeah. You can buy the block. Yeah. No, my horse around your property around here with a million dollars, like it's, it's pretty crazy.</p><p><strong>Pete</strong>: I think that should be the next benchmark instead of owning a Tesla, like riding a horse around your property. That's the benchmark for earning a little money now</p><p><strong>Kenneth</strong>: I've been seeing some like, more like, Profile like Twitter accounts say they're like leaving Twitter to go like start a ranch somewhere, or like buy a bunch of land. And I'm like, well, you guys, like this has been the dream.</p><p>Like, this is what a lot of people, really want. You know, I think that's kind of a goal for us too, is like, we want to buy a little bit of land, nothing too crazy. But, just somewhere like further out from the city from where we live and it's cool. Cause like remote work is enabling that .</p><p>Before, COVID I was already working remote, but only three days a week. And the other two days a week, I was commuting an hour to work. I work at like a consulting firm. So we like, you know, build custom software for other people. So more of our clients are like remote friendly and we've like started getting like clients out of state and stuff.</p><p>And so like at this point, like I don't think I'll ever go back into an office at my current job. So that gives us like more freedom to like, okay, well, what if we want to like, move further out from like the city and get some land or whatever, which is really cool.</p><p><strong>Pete</strong>: Yeah. It's awesome. I think like working as developer, take so many boxes, it's intellectually interesting.</p><p>It's like high paid and you can do it from anywhere. Like on the No CS Degree website, one of my favorite stories is a guy who works in Argentina and not like living in the Capitol, he lives in like a tiny town. But he works for someone like PayPal remotely.</p><p>His salary went up 84 times. It's insane. Just making like, yeah, making a six figure salary, but living in, a town of 5,000 people and rural Argentina, it's just an amazing asymmetry in your favor.</p><p><strong>Kenneth</strong>: It's awesome. yeah.</p><p><strong>Pete</strong>: It's awesome. So you're a busy guy. You've got a full-time job, but be great also to talk about your side projects.</p><p><strong>Kenneth</strong>: So it going really well. Yeah, for sure. I mean , I think another thing that I didn't mention earlier that attracted me to software was the ability to build your own business.</p><p>Cause, that's something I've always been extremely interested in like as long as I can remember, like my dad has his own business. He's nothing crazy. He's an electrician. So like goes and fixes people's lights, that kind of stuff. But, it was always cool. Like seeing him have that freedom to like, you know, oh, I don't want to work for the next</p><p>three weeks. So let me just like front load some work and I can have almost a whole month off. You know, being your own boss and stuff. And I've had my share of terrible bosses, especially in the trades, like I had some pretty awful bosses there.</p><p>In tech it's been pretty awesome actually, so it's not really the boss kind of thing, but, um, Yeah. So I'm super interested in like building my own software business. And it's something that I've been doing pretty much right. From the start. When I started learning programming, I started the first thing I did.</p><p>I mentioned earlier automated some stuff for my dad's business. And then I tried to like productize that unsuccessfully. So I've been doing like the whole indie hacking thing for about four years. And this year I've actually started making some decent revenue. So I started the year off with this course called vim.so and it was basically an interactive course that teaches developers how to learn Vim.</p><p>And I made 10 grand in my first month. That's awesome. It was pretty incredible. Yeah. I think so many people that would have just been like, Oh, I'm quitting, quitting my job, but yeah. No, that's, that's awesome. That's really cool.</p><p><strong>Pete</strong>: You're doing also this thing Slip, well, you'll be able to explain better, but , you've made this interactive in course, and then you'd be like, Oh, I can productize this and let other people sell courses like this is that kind of the deal?</p><p><strong>Kenneth</strong>: Yeah, exactly. So like the VIM course, I built in released in three days, which was pretty fast, but the only reason I was able to do that is because I worked for four months before that on a Python course. And, , I released that Python course, but I never put up a payment wall or anything.</p><p>So I just let people get in there and people had some good feedback and I was kinda I don't know, maybe bored or tired of it. And a lot of any hackers do that, they'll work on something for months and release it. And they're like, okay, cool. Like what can I work on next?</p><p>Like, no one paid me any money, but I didn't even give them a way to pay me money. But anyway, I saw this guy, Damon Chen, he's another indie hacker. He has a product called testimonial and he built that in three days. Or three or four days by using a bunch of code from his previous projects. And he didn't make any money from his previous projects, but he put testimonial up for one-time sale and he made something like five grand in the first week.</p><p>I was like, man, I'm going to like, copy that idea. I'm going to spend like a couple of days making this VIM thing, but I'm going to make it really easy for people to pay me. Like, I'll make it a one-time sale and I'll put it right up. And, people did. And that first payment that came through was like super awesome.</p><p>Like, you know, going in there. And it seemed, I skipped out of there and being like, I just made $8 on the internet. It's so great. It's so great. It's hard to explain, I remember the first time I've made money online and I was like, people were paying me for this stuff? It's awesome.</p><p><strong>Pete</strong>: Yeah. The Stripe notifications and the email . Sarah Richards just sent you $29 or whatever. So, yeah, it's awesome.</p><p><strong>Kenneth</strong>: So yeah, I mean, that was super cool, you know, and then it, it kept going. And so I made about 10 grand my first month and now it makes about a hundred dollars a day.</p><p><strong>Pete</strong>: That's awesome. I was just going to say there's so much potential for. Selling courses for people that are learning, because I think learning to coach, you know, people know that , it's going to help them with their job and jobs and tech pay. So it just makes sense to make products that help people with the jobs and help them get a better salary and make them better developers.</p><p>It's something that indie hackers should definitely make products around. I guess my views, like what I try and make products for as, for people to either learn or earn or do both at the same time. So yeah, it's really great that you've tapped into that.</p><p><strong>Kenneth</strong>: Yeah, for sure. I think like the developer market, like seems pretty great too. Like the willingness to pay is there. They're used to paying, they're very understanding of like bugs and stuff. It's been a great audience for me because before that I was trying to build software for contractors and it was like pretty bad.</p><p>Um, but, uh, I guess like the whole, the slip thing. I released them. And then people started asking me for other courses, they're like, Hey, can you make a course like this for like X technology? Can you make one for Ruby? Can you make one for like learning different command line commands and stuff?</p><p>And I initially got super excited. I was like, man, I could just make all these courses. And like soon I'll be making like, I don't know, 300 K a year. And then I had like a better idea, which was like, maybe I could just give other people the power to do this. Like the same way that I did.</p><p>And, you know, it only took me three days to make this course, like, how can I like leverage that and give other people that, because I think that's the bigger idea. So that's kind of where the idea came from. People kept asking for courses and I decided to give them a tool that lets them do it easily.</p><p>So that's what slip is. It's like a platform for developers to build and sell interactive courses so they can get on slip and use the offering tool to build courses around like Python, JavaScript, Ruby. It has in browser code execution payments set up authentication. So it basically like saves developers, the four months of work , to set up that whole full stack, like, uh, tooling.</p><p>So you can make an interactive course. And, it's been pretty cool on that. Like I launched that a week and a half ago and I'm making close to $600 a month.</p><p><strong>Pete</strong>: Yeah, that's awesome. I think just both the, products really compliment each other.</p><p>So the more that people know about Slip, the more they'll probably buy your VIM course and vice versa. It seems really smart as well , instead of being like, okay, I'm going to take, A year to make a course for react etc.</p><p>There's loads of people that can make those courses. And it's just really efficient say, okay, I'm going to make a tool for everyone to make courses instead of, having to slow it down and make the courses yourself.</p><p><strong>Kenneth</strong>: Yeah. And the people that are making the courses are much smarter than I am.</p><p>I've already said that. Yeah. They're like courses, you know, I have like an admin view where I can see like, you know, what they're making so far. I like the creativity. And like the content has been like pretty incredible so far. There's some people working on some killer stuff and there's a couple of people that have already released a course.</p><p>There's I think three people release a course and all of them have made sales. And, one person Catherine, she released a course on regular expressions and I think she's close to like $200 in sales already. That's pretty cool. And like, she doesn't have a big audience or anything.</p><p>Like, it's just people interested in learning regular expressions kept buying her course. You know, it's already paid for itself for her. So that's really awesome. No, that's fine. And I guess as well, are you having to do a ton of work on step or is it kind of not so much?</p><p>It's a lot of work. It's a lot. Yeah, no, that's good. It's good. Yeah. It has like some serious like legs and potential and like, I'm really trying to find a way that I can go full-time on it. But I have three kids and their significant other, and we touched on this before the podcast, but like a big thing about the whole bam.</p><p>Core sales was that it helped us pay off some credit card debt, faster than we had anticipated. So we've had this plan for two years that, my partner was going to quit her job after two or three years. And so we've been paying all of this debt off so that, we could get to a place where with the debt reduction and the pay increases I get, it would be around the same income and the VIM courses, greatly accelerated that.</p><p>We thought we would probably be able to pay off a credit card by the time she quit. So she's quitting like in the end of may. So a couple of months, so we thought we'd be able to pay off my credit card, but, we actually paid that off like way earlier. And I think now we're actually going to be able to pay off her vehicle.</p><p>So I think when she quits, like our quality of living, it's going to go up, like the total income, versus debt and stuff is going to go up versus from when she was working previous to when we paid off all our debt.</p><p>I think it's incredible. There are over a hundred developers on the No CS Degree website. And loads of people have said that they've paid off loans or paid off credit card debt. And yeah, it's another reason to learn to code because especially in the US it pay so well.</p><p>I guess you can also do lots of work remotely and get paid while working from other countries, but yeah, it's a lucrative field and. It's really awesome that you guys were able to change your financial position really quickly by making this fem course.</p><p><strong>Kenneth</strong>: Yeah. It's pretty crazy. Like, we've been so grateful for it and it's been really cool, but I started like telling that story because I want to go full time on slip, but I'd have to make my income basically to go.</p><p>Full-time I think I would be comfortable quitting my job if I made like 10 grand a month, which, you know, it's possible, I think maybe like in a year or so, or , you know, I've applied at a couple of different like accelerators and stuff, if I raised some money, then I'd probably quit too, but yeah, ultimately that's what I want to do is just like, work on my own project and like not have a job.</p><p><strong>Pete</strong>: Did you apply for YC?</p><p><strong>Kenneth</strong>: I did apply for YC, so I'll see what happens there. I think that's, you know, a pretty long shot and , I'm just going to keep grinding away. And I'm sure, like if I, you know, keep putting the effort in, like, I'll probably get to a point maybe with slip, maybe it was something else, where I can earn a full-time income from things that I created instead of like my time. Yeah. Yeah, definitely.</p><p><strong>Pete</strong>: So, I mean, if you were speaking to a developer, if they have the option to like sell a course on Podia or Gumroad , what's the man advantage for using Slip, for instance?</p><p><strong>Kenneth</strong>: Yeah. So I think the difference is that slips built like directly for the developer audience. So like, Gumroad like, it'd be hard to sell something that's like interactive. So like on slip, you have a lot of optionality, you can embed videos, images, you can have code execution right. In the browser. So if you want to show somebody, like if you're teaching someone the intricacies of JavaScript or methods, I guess it's hard to really get that detail in there.</p><p>If your end user can't like execute the cone. So they're going to have to spin up their own environment and do it, whereas I can slip you just do it right in the browser. And if you get the answer wrong, then you can't go onto the next part. So it forces the students to actually interact with the course and the students themselves have been saying, like they really enjoy that format.</p><p>And then like for podia, and I've mentioned this a couple of times on Twitter, is that right? I want slip to kind of be like the podia for developers. So I put is really cool because in income or it's cool in the way that they help, like a developer monetize their own audience.</p><p>So you're not relying on the distribution of some third party to get paid, whereas like something like you to me, like a lot of the distribution for your course will actually come from Udemy. Well, because it does, they take like a insane amount of the cuts. Like you spent all this time and then like you, to me, you can take like more than 50% of your course.</p><p>So I spoke to one guy, he made like 300 K in sales and on Udemy. And he only got like, I think like 70 K or 80 K from it. It's like, you don't need to look like most of them money it's.</p><p>Udemy is ripe for competition or a takeover, because it just seems criminal.</p><p>I've seen some examples for, maybe they take 70% of the sale or something. And they discount them as well. So it's always like, you know, a $200 course but discounted to like $20. And then you make like $6 of that.</p><p>So it's just like, it's crazy.</p><p><strong>Kenneth</strong>: Yeah. So that's the problem with like the, you know, the whole like course marketplaces that you're like price anchoring against like all the other courses on the platform. And so like right now, slip only has like a marketplace. So you can only put a course on like the slip website, but I'm working on like, prioritizing, like the ability to put a course, like on your own website.</p><p>Cause I think that's kind of where the real value lies is like the ability to make these like in-depth courses that are around like a certain like niche and like. Yeah, pick your own price and people are buying it because they're buying it from you and are like, you can like use SEO to drive traffic to your site.</p><p>And like all these other techniques that you couldn't use, like on a marketplace. So, that's coming really soon as slip and I'm pretty excited about that for sure.</p><p><strong>Pete</strong>: Awesome. Best of luck with future plans would Slip signed this. Awesome. And I think it's really good that you're making progress in the kind of Creator Economy where.</p><p>You know, lots of people do want to monetize their knowledge. They have and make a side hustle. And it sounds like a really good path to carry on down.</p><p>So where can people find out more about you? Yeah, probably the best place is, on Twitter. So I'm @kennethcassel and castle is, C A S S E L.</p><p>Pretty active on there. I do like the whole building public thing. I probably overshare or tweet too much. No it's cool, you can never overshare tweet too much. Or that's what I say anyway. I love Twitter and, yeah, the VIM course is vim.so. Is that right?</p><p>Yep. That's right. Yeah. And slip is slip.so</p><p><strong>Pete</strong>: So. Yep. Okay. Awesome. Well, thanks again for, being on the show. It's been great to talk to you and grit here about benefits of learning to codeHave a great day, man.</p><p><strong>Kenneth</strong>: Yeah. Thanks Pete. Cheers, man. Bye.</p><!--kg-card-begin: html--><script async src="https://eomail7.com/form/503b0b99-35c5-11ec-96e5-06b4694bee2a.js" data-form="503b0b99-35c5-11ec-96e5-06b4694bee2a"></script><!--kg-card-end: html-->
+    </article>
+
+          <div class="post-tags content-width">
+        <a href="../tag/podcast/index.html" >Podcast</a>
+    </div>
+
+        <div class="social-share content-width m-b-xl">
+  <a class="social-share__item twitter js-share" target="_blank"
+      href="https://twitter.com/share?text=Six%20figures%20software%20developer%20salary%20after%20three%20years&amp;url=https://www.nocsdegree.com/six-figures-software-developer-salary-three-years/"
+      title="Share on Twitter" aria-label="Share on Twitter">
+    <i class="icon icon-twitter icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-twitter" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M22 4.01c-1 .49 -1.98 .689 -3 .99c-1.121 -1.265 -2.783 -1.335 -4.38 -.737s-2.643 2.06 -2.62 3.737v1c-3.245 .083 -6.135 -1.395 -8 -4c0 0 -4.182 7.433 4 11c-1.872 1.247 -3.739 2.088 -6 2c3.308 1.803 6.913 2.423 10.034 1.517c3.58 -1.04 6.522 -3.723 7.651 -7.742a13.84 13.84 0 0 0 .497 -3.753c-.002 -.249 1.51 -2.772 1.818 -4.013z" />
+</svg>
+
+
+
+</i>    <span>Tweet</span>
+  </a>
+  <a class="social-share__item facebook js-share" target="_blank"
+      href="https://www.facebook.com/sharer.php?u=https://www.nocsdegree.com/six-figures-software-developer-salary-three-years/"
+      title="Share on Facebook" aria-label="Share on Facebook">
+    <i class="icon icon-facebook icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-facebook" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3" />
+</svg>
+
+
+
+</i>    <span>Share</span>
+  </a>
+  <a class="social-share__item linkedin js-share" target="_blank"
+      href="https://www.linkedin.com/shareArticle?mini=true&url=https://www.nocsdegree.com/six-figures-software-developer-salary-three-years/&title=Six%20figures%20software%20developer%20salary%20after%20three%20years&summary=Six%20figures%20software%20developer%20salary%20after%20three%20years"
+      title="Share on Linkedin" aria-label="Share on Linkedin">
+    <i class="icon icon-linkedin icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-linkedin">
+  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+  <rect x="2" y="9" width="4" height="12"></rect>
+  <circle cx="4" cy="4" r="2"></circle>
+</svg>
+</i>    <span>Share</span>
+  </a>
+  <a class="social-share__item mail"
+      href="mailto:?subject=Six%20figures%20software%20developer%20salary%20after%20three%20years&body=https://www.nocsdegree.com/six-figures-software-developer-salary-three-years/&nbsp;Six%20figures%20software%20developer%20salary%20after%20three%20years"
+      title="Share by email" aria-label="Share by email">
+    <i class="icon icon-mail icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-mail" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <rect x="3" y="5" width="18" height="14" rx="2" />
+  <polyline points="3 7 12 13 21 7" />
+</svg>
+</i>    <span>Email</span>
+  </a>
+  <button class="copy-link copy js-copy-link" data-url="https://www.nocsdegree.com/six-figures-software-developer-salary-three-years/"
+      title="Copy to clipboard" data-label="Copied!" aria-label="Copy to clipboard">
+    <i class="icon icon-copy icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <rect x="8" y="8" width="12" height="12" rx="2" />
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2" />
+</svg>
+</i>    <span>Copy</span>
+  </button>
+</div>
+
+
+        <div class="content-width author-info">
+          <span class="section-title text-10 m-b uppercase">About the author</span>
+
+            <div class="author-card in-post m-b-xl author-pete">
+  
+    <a href="../author/pete/index.html">
+      <figure class="author-card__profile">
+        <picture class="">
+  <source 
+    data-srcset="/content/images/size/w100/format/webp/2025/04/6OWozP8j_400x400-5.jpg 100w,/content/images/size/w300/format/webp/2025/04/6OWozP8j_400x400-5.jpg 300w,/content/images/size/w600/format/webp/2025/04/6OWozP8j_400x400-5.jpg 600w,"
+    data-sizes="auto"
+    type="image/webp"
+  >
+  <img class="lazyload author-card__img"
+    data-srcset="/content/images/size/w100/2025/04/6OWozP8j_400x400-5.jpg 100w,/content/images/size/w300/2025/04/6OWozP8j_400x400-5.jpg 300w,/content/images/size/w600/2025/04/6OWozP8j_400x400-5.jpg 600w,"
+    srcset="../content/images/size/w30/2025/04/6OWozP8j_400x400-5.jpg"
+    data-sizes="auto"
+    data-src="/content/images/size/w100/2025/04/6OWozP8j_400x400-5.jpg"
+    src="../content/images/size/w30/2025/04/6OWozP8j_400x400-5.jpg"
+    alt="Pete Codes"
+    
+  >
+</picture>      </figure>
+    </a>
+
+  <div class="author-card__content flex-1 has-image">
+    <h2 class="author-card__name"><a href="../author/pete/index.html">Pete Codes</a></h2>
+    
+    <p class="author-card__bio">Hey, I&#x27;m Pete and the creator of this site. 
+
+I am a self-taught web developer and I&#x27;m based in Edinburgh, Scotland. </p>
+    
+    <div class="author-card__info flex flex-cc">
+
+      <ul class="author-card__social  has-twitter has-website">
+          <li>
+            <a href="https://x.com/petecodes" class=""
+              title="Twitter" aria-label="Twitter"
+              target="_blank" rel="noopener noreferrer">
+              <i class="icon icon-twitter icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-twitter" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M22 4.01c-1 .49 -1.98 .689 -3 .99c-1.121 -1.265 -2.783 -1.335 -4.38 -.737s-2.643 2.06 -2.62 3.737v1c-3.245 .083 -6.135 -1.395 -8 -4c0 0 -4.182 7.433 4 11c-1.872 1.247 -3.739 2.088 -6 2c3.308 1.803 6.913 2.423 10.034 1.517c3.58 -1.04 6.522 -3.723 7.651 -7.742a13.84 13.84 0 0 0 .497 -3.753c-.002 -.249 1.51 -2.772 1.818 -4.013z" />
+</svg>
+
+
+
+</i>            </a>
+          </li>
+          <li>
+            <a href="https://www.petecodes.io" class=""
+              title="Website" aria-label="Website"
+              target="_blank" rel="noopener noreferrer">
+              <i class="icon icon-link icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5" />
+  <path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5" />
+</svg>
+
+
+
+</i>            </a>
+          </li>
+      </ul>
+    </div>
+  </div>
+</div>        </div>
+  </div>
+
+
+
+
+<div class="container wrapper flex flex-wrap gap-lg m-b-lg">
+  
+          <div class="related-posts radius-double p-lg flex-1 self-align-start">
+        <span class="section-title sm m-b uppercase">Read next</span>
+        <div class="post-list m-b-sm">
+            <a class="post-list-item" href="../beer-sales-to-code/index.html">
+              <h3 class="post-list-item__title">From beer sales to writing code for a living</h3>
+              <i class="icon icon-chevron-right">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-chevron-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+   <polyline points="9 6 15 12 9 18"></polyline>
+</svg>
+</i>            </a>
+            <a class="post-list-item" href="../teacher-to-software-developer-nfts/index.html">
+              <h3 class="post-list-item__title">From teacher to software developer making NFTs</h3>
+              <i class="icon icon-chevron-right">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-chevron-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+   <polyline points="9 6 15 12 9 18"></polyline>
+</svg>
+</i>            </a>
+            <a class="post-list-item" href="../ric-pros-cons-consulting/index.html">
+              <h3 class="post-list-item__title">Pros and cons of consulting as a developer</h3>
+              <i class="icon icon-chevron-right">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-chevron-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+   <polyline points="9 6 15 12 9 18"></polyline>
+</svg>
+</i>            </a>
+            <a class="post-list-item" href="../call-center-learn-code-boolean/index.html">
+              <h3 class="post-list-item__title">From a call center to learning to code with Boolean</h3>
+              <i class="icon icon-chevron-right">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-chevron-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+   <polyline points="9 6 15 12 9 18"></polyline>
+</svg>
+</i>            </a>
+            <a class="post-list-item" href="../self-taught-web-developer-arvid-kahl-podcast/index.html">
+              <h3 class="post-list-item__title">$55k/m as a self taught web developer - Arvid Kahl podcast interview</h3>
+              <i class="icon icon-chevron-right">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-chevron-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+   <polyline points="9 6 15 12 9 18"></polyline>
+</svg>
+</i>            </a>
+        </div>
+      </div>
+</div>
+
+
+    </main>
+
+          <section class="container wrapper section cta m-b-0 is-post" >
+      <div class="cta__inner radius-double is-rel w-100 p-t-lg p-b-lg">
+        <div class="cta__content flex flex-col is-rel z-index-1">
+          <h2 class="cta__title">Get into tech without a CS degree</h2>
+          <p id="cta-input-label" class="cta__description opacity-075">Read 200+ interviews with self-taught and bootcamp-trained developers</p>
+          
+              <form class="subscribe-form" 
+  data-members-form="signup" data-style="inline-joined">
+  <input data-members-email class="" 
+    type="email" autocomplete="email" placeholder="Your email address" 
+    aria-labelledby="cta-input-label" required> 
+  <button class="btn btn--brand btn--gradient uppercase" type="submit">
+    <span>Subscribe</span>
+  </button>
+  <div class="msg-success">Great! Check your inbox and click the link.</div>
+  <div class="msg-error">Sorry, something went wrong. Please try again.</div>
+</form>        </div>
+        
+      </div>
+    </section>
+      
+      <footer class="footer">
+  <div class="container wrapper">
+    <div class="row m-b">
+      <div class="col-xs-12 col-md-4">
+        <div class="footer__brand flex items-center">
+            <picture class="">
+  <source 
+    data-srcset="/content/images/size/w300/format/webp/2021/10/180x41.png 300w,"
+    data-sizes="auto"
+    type="image/webp"
+  >
+  <img class="footer__logo m-r lazyload"
+    data-srcset="/content/images/size/w300/2021/10/180x41.png 300w,"
+    srcset="../content/images/size/w30/2021/10/180x41.png"
+    data-sizes="auto"
+    data-src="/content/images/size/w100/2021/10/180x41.png"
+    src="../content/images/size/w30/2021/10/180x41.png"
+    alt="Get into tech without a CS degree"
+    
+  >
+</picture>        </div>
+
+        <div class="footer__description" id="footer-input-label">
+          Read 200+ interviews with self-taught and bootcamp-trained developers
+        </div>
+
+              <form class="subscribe-form radius-rounded m-b" 
+  data-members-form="subscribe" data-style="inline-joined">
+  <input data-members-email class="w-100 radius-rounded" 
+    type="email" autocomplete="email" placeholder="Your email address" 
+    aria-labelledby="footer-input-label" required> 
+  <button class="btn btn--primary radius-rounded" type="submit">
+    <span>Subscribe</span>
+  </button>
+  <div class="msg-success">Great! Check your inbox and click the link.</div>
+  <div class="msg-error">Sorry, something went wrong. Please try again.</div>
+</form>      </div>
+
+      <div class="col-xs-12 col-md-4 m-b footer-nav">
+        <span class="fw-700 m-b-sm display-block text-acc">Navigation</span>
+        <div class="grid col-2">
+          <ul class="nav">
+    <li class="nav-home" 
+      data-label="Home" data-length="4">
+      <a href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">
+        <span>Home</span>
+      </a>
+    </li>
+    <li class="nav-jobs" 
+      data-label="Jobs" data-length="4">
+      <a href="https://www.nocsdegree.com/jobs-newsletter/">
+        <span>Jobs</span>
+      </a>
+    </li>
+    <li class="nav-sponsor" 
+      data-label="Sponsor" data-length="7">
+      <a href="../sponsor-no-cs-degree/index.html">
+        <span>Sponsor</span>
+      </a>
+    </li>
+    <li class="nav-about" 
+      data-label="About" data-length="5">
+      <a href="../about/index.html">
+        <span>About</span>
+      </a>
+    </li>
+</ul>
+
+            <ul class="nav secondary submenu">
+    <li class="nav-about" 
+      data-label="About" data-length="5">
+      <a href="../about/index.html">
+        <span>About</span>
+      </a>
+    </li>
+    <li class="nav-blog" 
+      data-label="Blog" data-length="4">
+      <a href="../blog/index.html">
+        <span>Blog</span>
+      </a>
+    </li>
+    <li class="nav-contact" 
+      data-label="Contact" data-length="7">
+      <a href="../contact/index.html">
+        <span>Contact</span>
+      </a>
+    </li>
+    <li class="nav-privacy-policy" 
+      data-label="Privacy policy" data-length="14">
+      <a href="../privacypolicy/index.html">
+        <span>Privacy policy</span>
+      </a>
+    </li>
+    <li class="nav-terms-and-conditions" 
+      data-label="Terms and Conditions" data-length="20">
+      <a href="../terms-and-conditions/index.html">
+        <span>Terms and Conditions</span>
+      </a>
+    </li>
+    <li class="nav-advertiser-terms-and-conditions" 
+      data-label="Advertiser terms and conditions" data-length="31">
+      <a href="../advertiser-terms-and-conditions/index.html">
+        <span>Advertiser terms and conditions</span>
+      </a>
+    </li>
+    <li class="nav-pete-codes-limited-registered-in-scotland-company-number-sc786142-cowan-partners-60-constitution-street-edinburgh-lothian-scotland-eh6-6rr" 
+      data-label="Pete Codes Limited. Registered in Scotland. Company number: SC786142, Cowan &amp; Partners, 60 Constitution Street, Edinburgh, Lothian, Scotland, EH6 6RR" data-length="149">
+      <a href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">
+        <span>Pete Codes Limited. Registered in Scotland. Company number: SC786142, Cowan &amp; Partners, 60 Constitution Street, Edinburgh, Lothian, Scotland, EH6 6RR</span>
+      </a>
+    </li>
+</ul>
+        </div>
+      </div>
+
+      <div class="col-xs-12 col-sm-6 col-md-2 m-b">
+              <span class="fw-700 m-b-sm display-block text-acc">Resources</span>
+              <ul class="nav">
+                  <li><a href="../tag/coding-bootcamp/index.html">Coding bootcamp</a></li>
+                  <li><a href="../tag/self-taught-web-developer/index.html">Self Taught Web Developer</a></li>
+                  <li><a href="../tag/entrepreneurs-who-code/index.html">Entrepreneurs who code</a></li>
+                  <li><a href="../tag/six-figure-salary/index.html">Six figure salary</a></li>
+              </ul>
+      </div>
+
+      <div class="col-xs-12 col-sm-6 col-md-2 m-b">
+        <span class="fw-700 m-b-sm display-block text-acc">Social</span>
+        <div class="social-links flex flex-col">
+            <a href="https://www.facebook.com/nocsdegreedotcom" class="facebook" aria-label="Facebook"><i class="icon icon-facebook icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-facebook" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3" />
+</svg>
+
+
+
+</i><span>Facebook</span></a>
+
+  <a href="https://x.com/nocsdegree" class="twitter" aria-label="Twitter"><i class="icon icon-twitter icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-twitter" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M22 4.01c-1 .49 -1.98 .689 -3 .99c-1.121 -1.265 -2.783 -1.335 -4.38 -.737s-2.643 2.06 -2.62 3.737v1c-3.245 .083 -6.135 -1.395 -8 -4c0 0 -4.182 7.433 4 11c-1.872 1.247 -3.739 2.088 -6 2c3.308 1.803 6.913 2.423 10.034 1.517c3.58 -1.04 6.522 -3.723 7.651 -7.742a13.84 13.84 0 0 0 .497 -3.753c-.002 -.249 1.51 -2.772 1.818 -4.013z" />
+</svg>
+
+
+
+</i><span>Twitter</span></a>
+
+<a href="https://www.nocsdegree.com/rss" class="rss" aria-label="RSS"><i class="icon icon-rss icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-rss" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <circle cx="5" cy="19" r="1" />
+  <path d="M4 4a16 16 0 0 1 16 16" />
+  <path d="M4 11a9 9 0 0 1 9 9" />
+</svg>
+
+
+
+</i><span>RSS</span></a>
+
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="footer__copy">
+        <span>&copy;2026&nbsp;<a href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">Get into tech without a CS degree</a>.</span>
+        <span>Published with&nbsp;<a href="https://ghost.org">Ghost</a>&nbsp;&&nbsp;<a href="https://brightthemes.com/themes/rinne/">Rinne</a>.</span>
+      </div>
+
+      <div class="color-scheme flex flex-cc radius-half">
+  <div class="color-scheme-symbol">
+    <span class="accent-bg"></span>
+  </div>
+  <select class="color-scheme-select radius-half js-color-scheme-select" aria-label="Change color scheme">
+    <option value="system" selected>System</option>
+    <option value="light">Light</option>
+    <option value="dark">Dark</option>
+  </select>
+  <i class="icon icon-select">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-select" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M17 8.517L12 3 7 8.517M7 15.48l5 5.517 5-5.517"></path>
+</svg>
+
+
+
+</i></div>    </div>
+
+  </div>
+</footer>
+
+    <dialog class="notification">
+  <i class="icon icon-success notification-icon">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-circle-check" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M9 12l2 2l4 -4" />
+</svg>
+
+
+
+</i>  <i class="icon icon-error notification-icon">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-alert-octagon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M8.7 3h6.6c.3 0 .5 .1 .7 .3l4.7 4.7c.2 .2 .3 .4 .3 .7v6.6c0 .3 -.1 .5 -.3 .7l-4.7 4.7c-.2 .2 -.4 .3 -.7 .3h-6.6c-.3 0 -.5 -.1 -.7 -.3l-4.7 -4.7c-.2 -.2 -.3 -.4 -.3 -.7v-6.6c0 -.3 .1 -.5 .3 -.7l4.7 -4.7c.2 -.2 .4 -.3 .7 -.3z" />
+  <line x1="12" y1="8" x2="12" y2="12" />
+  <line x1="12" y1="16" x2="12.01" y2="16" />
+</svg>
+
+
+
+</i>  <i class="icon icon-warning notification-icon">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-alert-triangle" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M12 9v2m0 4v.01" />
+  <path d="M5 19h14a2 2 0 0 0 1.84 -2.75l-7.1 -12.25a2 2 0 0 0 -3.5 0l-7.1 12.25a2 2 0 0 0 1.75 2.75" />
+</svg>
+
+
+
+</i>  <p class="notification-msg signup-success">Great! You’ve successfully signed up.</p> 
+  <p class="notification-msg signin-success">Welcome back! You&#x27;ve successfully signed in.</p> 
+  <p class="notification-msg subscribe-success">You&#x27;ve successfully subscribed to Get into tech without a CS degree.</p> 
+  <p class="notification-msg link-expired">Your link has expired.</p> 
+  <p class="notification-msg checkout-success">Success! Check your email for magic link to sign-in.</p> 
+  <p class="notification-msg billing-success">Success! Your billing info has been updated.</p> 
+  <p class="notification-msg billing-cancel">Your billing was not updated.</p> 
+  <button class="notification-close js-notification-close" aria-label="Close" onclick="closeNotification(event.currentTarget.parentNode);">
+    <i class="icon icon-x">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-x" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <line x1="18" y1="6" x2="6" y2="18" />
+  <line x1="6" y1="6" x2="18" y2="18" />
+</svg>
+</i>  </button>
+</dialog>
+
+      
+    
+
+    
+
+      <script>
+    // Copy button
+    const copyBtn = document.querySelector('.js-copy-link');
+    if (copyBtn) {
+      copyBtn.onclick = function(event) {
+        copyToClipboard(event.currentTarget, event.currentTarget.getAttribute('data-url'));
+      }
+    }
+    
+    /** 
+    * Copy to clipboard
+    * @src - source element
+    * @str - string to copy
+    */ 
+    const copyToClipboard = function(src, str) {
+      const el = document.createElement('textarea');
+      el.value = str;
+      el.setAttribute('readonly', '');
+      el.style.position = 'absolute';
+      el.style.left = '-9999px';
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+
+      src.classList.add('has-tooltip');
+      src.setAttribute('data-label', 'Copied!');
+
+      src.onmouseleave = function() { 
+        src.classList.remove('has-tooltip');
+        setTimeout(function(){
+          src.setAttribute('data-label', '');
+        }, 500); 
+      }
+    };
+  </script>
+
+<script>
+  const navItems = document.querySelectorAll('.header .nav:not(.submenu) li, .menu .nav:not(.submenu) li')
+  const allNavItems = document.querySelectorAll('.is-subitem')
+
+  // Remove '-' signs
+  allNavItems.forEach(item => {
+    const itemName = item.querySelector('a span')
+    itemName.innerText = itemName.innerText.slice(1)
+  });
+
+  // Add subitems in place
+  let subMenu, hasItems
+  navItems.forEach((item, index) => {
+    if (item.classList.contains('is-subitem') && !navItems[index - 1].classList.contains('is-subitem')) navItems[index - 1].classList.add('is-mainitem'); 
+    subMenu = item.classList.contains('is-subitem') ? subMenu : document.createElement('ul');
+    if (item.classList.contains('is-subitem')) { 
+      subMenu.appendChild(item)
+      subMenu.classList.add('nav','submenu')
+    } else { 
+      item.appendChild(subMenu)
+    }
+  });
+</script>
+
+  <script>
+    const submenus = document.querySelectorAll('.menu .is-mainitem')
+    const toggle = document.querySelector('[data-toggle-template]');
+
+    submenus.forEach(menu => { 
+      const toggleBtn = toggle.content.cloneNode(true);
+      menu.appendChild(toggleBtn);
+    });
+  </script>
+
+  <script>
+    // Give the parameter a variable name
+    const qsParams = new URLSearchParams(window.location.search);
+    const isAction = qsParams.has('action');
+    const isStripe = qsParams.has('stripe');
+    const success = qsParams.get('success');
+    const action = qsParams.get('action');
+    const stripe = qsParams.get('stripe');
+
+    if (qsParams && isAction) {
+      if (success === "true") {
+        switch (action) {
+          case 'subscribe':
+            openNotification('subscribe-success');
+            break;
+          case 'signup': 
+            openNotification('signup-success');
+            break;
+          case 'signin':
+            openNotification('signin-success');
+            break;
+          default:
+            break;
+        }
+      } else {
+        openNotification('link-expired');
+      }
+    }
+
+    if (qsParams && isStripe) {
+      switch (stripe) {
+        case 'success':
+          openNotification('checkout-success');
+          break;
+        case 'billing-update-success':
+          openNotification('billing-success');
+          break;
+        case 'billing-update-cancel':
+          openNotification('billing-cancel');
+          break;
+        default:
+          break;
+      }
+    }
+
+    /**
+    * Handle Notifications
+    */
+    function openNotification(type) {
+      const notification = document.querySelector('dialog.notification');
+      if (notification) { 
+        notification.setAttribute('data-msg-type', type);
+        notification.show();
+        setTimeout(function(){ closeNotification(notification); }, 3000);
+      }
+    }
+    
+    /**
+    * Clean URI
+    */
+    function clearURI() {
+      window.history.replaceState({}, '', `${window.location.pathname}`);
+    }
+
+    function closeNotification(notification) {
+      notification.close();
+      clearURI();
+      setTimeout(function(){ notification.removeAttribute('data-msg-type') }, 500);
+    }
+  </script>
+
+
+    <script async defer src="https://cdn.simpleanalytics.io/hello.js"></script> 
+<noscript><img src="https://api.simpleanalytics.io/hello.gif" alt="simple analytics"></noscript>
+
+
+<script>
+document.querySelector('.resource-btn-name').textContent = 'All interviews';
+</script>
+  </body>
+</html>

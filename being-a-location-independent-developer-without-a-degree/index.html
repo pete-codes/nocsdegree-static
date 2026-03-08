@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en" data-color-scheme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <title>Travelling and coding at the same time without a CS degree</title>
+
+    <meta name="HandheldFriendly" content="True">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta name="theme-color" content="#2a82cd">
+
+
+    <link rel="preload" href="../assets/dist/app.min.js%3Fv=fa0ea3ca48" as="script">
+    <link rel="preload" href="../assets/dist/app.min.css%3Fv=fa0ea3ca48.css" as="style">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+
+    <link rel="preload stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" 
+          as="style" onload="this.onload=null;this.rel='stylesheet'" crossorigin>
+    <style>body { --font-body: 'Figtree', sans-serif; --font-headings: 'Figtree', sans-serif; }</style>
+
+
+
+
+
+
+
+    <script async defer src="../assets/dist/app.min.js%3Fv=fa0ea3ca48"></script>
+
+    <link rel="stylesheet" type="text/css" href="../assets/dist/app.min.css%3Fv=fa0ea3ca48.css">
+
+    <style>
+  :root {
+    --global-max-width: 1320px; /* site max width */
+    --global-content-width: 680px; /* post-content-width */
+    --global-wide-width: 960px; /* site max width */
+    --global-post-hero-content-max-width: 768px;
+    --global-radius: 5px; /* default radius */
+    --global-gallery-gap: 1em; /* Image gallery distance between images */
+    --global-hyphens: none; /* none/auto */
+    --global-header-height: 72px;
+    --global-theme-notifications: visible; /* visible/hidden */
+    --global-progress-bar: visible; /* visible/hidden */
+    --global-content-preview-fading: 0%; /* 50%-100% for fading effect */
+    --global-hero-img-filter: ;
+    --global-scroll-behavior: auto;
+  }
+</style>
+
+<script>
+  let preferredTheme = localStorage.getItem('PREFERRED_COLOR_SCHEME') || `light`;
+  document.documentElement.setAttribute('data-color-scheme', preferredTheme);
+  
+  // Global values needed
+  const themeGlobal = {
+    currentPage: parseInt(''),
+    nextPage: parseInt(''),
+    nextPageLink: '',
+    maxPages: parseInt(''), 
+    lastPage: `` === `` ? true : false,
+    postsPerPage: parseInt('24'),
+    totalPosts: parseInt(''), 
+    scrollPos: 0,
+    imageLightbox: `true` === `true` ? true : false,
+    autoloadResources: false
+  }
+
+  // Calculate contrast & HSL value;
+  function getBrandColorInfo(hexcolor) {
+    // get contrast
+    if (hexcolor.slice(0, 1) === '#') { hexcolor = hexcolor.slice(1); }
+    if (hexcolor.length === 3) { hexcolor = hexcolor.split('').map(function (hex) { return hex + hex;}).join(''); }
+    let r = parseInt(hexcolor.substr(0,2),16), g = parseInt(hexcolor.substr(2,2),16), b = parseInt(hexcolor.substr(4,2),16);
+    let yiq = ((r * 299) + (g * 587) + (b * 114)) / 1000;
+    const colorContrast = (yiq >= 128) ? '#000' : '#fff';
+
+    //get HSL
+    r /= 255, g /= 255, b /= 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    let h, s, l = (max + min)  /  2;  
+    if ( max == min ) { h = s = 0; } else {
+      let d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      switch(max){
+        case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+        case g: h = (b - r) / d + 2; break;
+        case b: h = (r - g) / d + 4; break;
+      }
+      h /= 6;
+    }
+    const colorHSL = [Math.round(h * 360), Math.round(s * 100), Math.round(l * 100)];
+
+    // return
+    return { colorContrast, colorHSL }
+  };
+
+  const brandColor = getBrandColorInfo("#2a82cd");
+  let style = document.createElement('style');
+  style.innerHTML = `:root { 
+    --color-brand-contrast: ${brandColor.colorContrast}; 
+    --color-brand-h: ${brandColor.colorHSL[0]};
+    --color-brand-s: ${brandColor.colorHSL[1]}%;
+    --color-brand-l: ${brandColor.colorHSL[2]}%;
+    --color-brand-hsl: ${brandColor.colorHSL[0]} ${brandColor.colorHSL[1]}% ${brandColor.colorHSL[2]}%;
+  }`
+  document.getElementsByTagName('head')[0].appendChild(style);
+</script>
+
+    
+    
+     
+
+    <meta name="description" content="Sander Visser is a nomad and developer who travels around Europe while coding. He talks tips for newbies, getting jobs with no CS degree and exploding vans.">
+    <link rel="icon" href="../content/images/size/w256h256/2021/10/symbol-only.png" type="image/png">
+    <link rel="canonical" href="index.html">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="Get into tech without a CS degree">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Travelling and coding at the same time without a CS degree">
+    <meta property="og:description" content="Sander Visser is a nomad and developer who travels around Europe while coding. He talks tips for newbies, getting jobs with no CS degree and exploding vans.">
+    <meta property="og:url" content="https://www.nocsdegree.com/being-a-location-independent-developer-without-a-degree/">
+    <meta property="og:image" content="https://www.nocsdegree.com/content/images/size/w1200/2019/09/sander-hoody-2.jpg">
+    <meta property="article:published_time" content="2019-09-09T17:00:00.000Z">
+    <meta property="article:modified_time" content="2025-01-09T17:41:43.000Z">
+    <meta property="article:tag" content="Self Taught Web Developer">
+    <meta property="article:tag" content="Entrepreneurs who code">
+    
+    <meta property="article:publisher" content="https://www.facebook.com/nocsdegreedotcom">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Travelling and coding at the same time without a CS degree">
+    <meta name="twitter:description" content="Digital nomad Sander Visser talks learning to code, getting developer jobs with no CS degree and his van exploding.">
+    <meta name="twitter:url" content="https://www.nocsdegree.com/being-a-location-independent-developer-without-a-degree/">
+    <meta name="twitter:image" content="https://www.nocsdegree.com/content/images/size/w1200/2019/09/sander-hoody-1.jpg">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="Pete Codes">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="Self Taught Web Developer, Entrepreneurs who code">
+    <meta name="twitter:site" content="@nocsdegree">
+    <meta name="twitter:creator" content="@petecodes">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="803">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Get into tech without a CS degree",
+        "url": "https://www.nocsdegree.com/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.nocsdegree.com/content/images/2021/10/180x41.png",
+            "width": 180,
+            "height": 41
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Pete Codes",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://www.nocsdegree.com/content/images/2025/04/6OWozP8j_400x400-5.jpg",
+            "width": 400,
+            "height": 400
+        },
+        "url": "https://www.nocsdegree.com/author/pete/",
+        "sameAs": [
+            "https://www.petecodes.io",
+            "https://x.com/petecodes"
+        ]
+    },
+    "headline": "Travelling and coding at the same time without a CS degree",
+    "url": "https://www.nocsdegree.com/being-a-location-independent-developer-without-a-degree/",
+    "datePublished": "2019-09-09T17:00:00.000Z",
+    "dateModified": "2025-01-09T17:41:43.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://www.nocsdegree.com/content/images/size/w1200/2019/09/sander-hoody.jpg",
+        "width": 1200,
+        "height": 803
+    },
+    "keywords": "Self Taught Web Developer, Entrepreneurs who code",
+    "description": "Sander is a Dutch self-taught programmer who works from wherever he likes. He has been able to go out and snowboard in the morning before coming back and starting work.\n\nHe also makes Checkout Page, a no-code solution for makers who want to accept online payments. I chatted to him about how he got work without a Computer Science degree, where he has been travelling and about that time his van exploded while he was in it.\n\n\nMany thanks for the interview! So can you give an introduction for people",
+    "mainEntityOfPage": "https://www.nocsdegree.com/being-a-location-independent-developer-without-a-degree/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.21">
+    <link rel="alternate" type="application/rss+xml" title="Get into tech without a CS degree" href="../rss/index.html">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.65/umd/portal.min.js" data-i18n="true" data-ghost="https://www.nocsdegree.com/" data-key="4f81a7941ac6e177c8ed17a9aa" data-api="https://nocsdegree.ghost.io/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style><script async src="https://js.stripe.com/v3/"></script>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/sodo-search.min.js" data-key="4f81a7941ac6e177c8ed17a9aa" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/main.css" data-sodo-search="https://nocsdegree.ghost.io/" data-locale="en" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/ghost/announcement-bar@~1.1/umd/announcement-bar.min.js" data-announcement-bar="https://www.nocsdegree.com/" data-api-url="https://www.nocsdegree.com/members/api/announcement/" crossorigin="anonymous"></script>
+    <link href="https://www.nocsdegree.com/webmentions/receive/" rel="webmention">
+    <script defer src="../public/cards.min.js%3Fv=fa0ea3ca48"></script>
+    <link rel="stylesheet" type="text/css" href="../public/cards.min.css%3Fv=fa0ea3ca48.css">
+    <script defer src="../public/member-attribution.min.js%3Fv=fa0ea3ca48"></script>
+    <script defer src="../public/ghost-stats.min.js%3Fv=fa0ea3ca48" data-stringify-payload="false" data-datasource="analytics_events" data-storage="localStorage" data-host="https://www.nocsdegree.com/.ghost/analytics/api/v1/page_hit"  tb_site_uuid="06cd2a4d-f611-4996-a33a-2853a20634c0" tb_post_uuid="9a3c9819-1e0a-4104-8fa0-9b971cffbd16" tb_post_type="post" tb_member_uuid="undefined" tb_member_status="undefined"></script><style>:root {--ghost-accent-color: #2a82cd;}</style>
+    <meta name="ahrefs-site-verification" content="ecb142908b90377595a7bf25d2979bee53c8eda371700789cef15a6da70ea790">
+
+<!-- loads more interviews with theme --> 
+<script>themeGlobal.autoloadResources = true</script>
+
+<meta name="ahrefs-site-verification" content="4603482ebb63ae7febaf4943646b4c1e3051e0b5ff7b97e156355f88f6719def">
+<meta name="msvalidate.01" content="174686B2F7876A77A3E8C206D09945F1" />
+<!-- <script async data-uid="b3e0f2df93" src="https://deft-author-9787.ck.page/b3e0f2df93/index.js"></script>   --> 
+<style type="text/css">
+    
+    .btn--brand, .header .signup-link {
+    --text-accent: var(--color-brand-contrast);
+    --bg-accent: #2a82cd;
+}
+    .author-avatar, .post-info__author  {
+        display:none;
+    }
+   
+    .h1 {
+    text-align: center;
+padding-top: 20px;
+    }
+    
+    .feed-image {
+    border: 2px solid #f7f7f7;
+    }
+    
+   .input.formkit-input {
+       border:1px solid black !important;
+    }
+    
+    #joinNewsletterPara {
+        margin: 10px 0px;
+    }
+  
+ .single-meta-item {
+     color:#736d6d;
+    }
+ 
+    h1 {
+         text-transform: capitalize;
+    }
+
+    
+    .site-header .menu-item {
+
+font-size: 16px;
+}
+    [data-form="503b0b99-35c5-11ec-96e5-06b4694bee2a"] .emailoctopus-form input[type=submit] {
+    
+    font-size: 16px;
+    font-weight: 700;
+}
+	
+    #mc-embedded-subscribe {
+        background-color:darkgreen;
+        color:white;
+    }
+    .gh-btn gh-btn-accent {
+        background-color:darkgreen;
+    }
+    
+    .kg-button-card a.kg-btn-accent {
+    background-color: green;
+    color: #fff;
+        width: 205px;
+    height: 70px;
+       justify-content: center;
+        font-weight:600;
+}
+    
+    .inline-container {
+        
+    	background-color:#f7f7f7;
+    	padding: 15px;
+    	border-radius: 15px;
+    }  
+  
+
+   .logo-image {
+height: 40px;
+} 
+    
+    
+.site-header-content {
+    background-color:white;
+    color:black;
+    }
+    
+    .home-template .gh-head.has-cover {
+        background-color:black;
+    }
+   
+.post-template .m-hero {
+display:none;
+}
+
+
+    
+    .single-media {
+        display:none;
+    }
+    
+    .feed-header {
+        display:none;
+    } 
+    
+.form-button {
+  background-color:darkgreen;
+    
+    }
+    
+    .feed-image {
+    width: 320px;
+}
+    
+   #single-cta-link {
+        align-items: center;
+    background-color: darkgreen;
+    
+    color: white;
+    text-decoration: none;
+    font-weight: 800;
+    padding: 10px 20px 8px 20px;
+    border-radius: 0 8px 8px 8px;
+    display: inline-block;
+   
+    font-family:sans-serif;
+       position: fixed;
+       box-shadow: rgb(35 31 32 / 20%) 10px 18px 30px;
+    
+    
+   }
+
+  .hero , .is-home {
+    background-color: white;
+  }
+
+  .btn {
+    background-color:#2a82cd;
+  }
+
+
+
+</style>
+  </head>
+  <body class="post-template tag-self-taught-web-developer tag-entrepreneurs-who-code " data-hero-image="">
+    <div class="progress-bar"></div>
+    
+      <header class="header js-header" data-header="normal">
+  <div class="container wrapper flex is-rel header__inner">
+<a class="header__brand" href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">        <picture class="">
+  <source 
+    srcset="../content/images/size/w300/format/webp/2021/10/180x41.png 300w,"
+    data-sizes="auto"
+    type="image/webp"
+  >
+  <img class="header__logo"
+    data-srcset="/content/images/size/w300/2021/10/180x41.png 300w,"
+    srcset="../content/images/size/w30/2021/10/180x41.png"
+    data-sizes="auto"
+    data-src="/content/images/size/w100/2021/10/180x41.png"
+    src="../content/images/size/w30/2021/10/180x41.png"
+    alt="Get into tech without a CS degree"
+    loading="eager"
+  >
+</picture></a>
+    <nav class="header__menu items-center">
+      <ul class="nav">
+    <li class="nav-home" 
+      data-label="Home" data-length="4">
+      <a href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">
+        <span>Home</span>
+      </a>
+    </li>
+    <li class="nav-jobs" 
+      data-label="Jobs" data-length="4">
+      <a href="https://www.nocsdegree.com/jobs-newsletter/">
+        <span>Jobs</span>
+      </a>
+    </li>
+    <li class="nav-sponsor" 
+      data-label="Sponsor" data-length="7">
+      <a href="../sponsor-no-cs-degree/index.html">
+        <span>Sponsor</span>
+      </a>
+    </li>
+    <li class="nav-about" 
+      data-label="About" data-length="5">
+      <a href="../about/index.html">
+        <span>About</span>
+      </a>
+    </li>
+</ul>
+
+        <div class="header__menu--sub items-center">
+          <button class="header__menu--more is-mainitem" aria-label="Menu"><i class="icon icon-dots">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-dots" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <circle cx="5" cy="12" r="1"></circle>
+  <circle cx="12" cy="12" r="1"></circle>
+  <circle cx="19" cy="12" r="1"></circle>
+</svg>
+</i></button>
+          <ul class="nav secondary submenu">
+    <li class="nav-about" 
+      data-label="About" data-length="5">
+      <a href="../about/index.html">
+        <span>About</span>
+      </a>
+    </li>
+    <li class="nav-blog" 
+      data-label="Blog" data-length="4">
+      <a href="../blog/index.html">
+        <span>Blog</span>
+      </a>
+    </li>
+    <li class="nav-contact" 
+      data-label="Contact" data-length="7">
+      <a href="../contact/index.html">
+        <span>Contact</span>
+      </a>
+    </li>
+    <li class="nav-privacy-policy" 
+      data-label="Privacy policy" data-length="14">
+      <a href="../privacypolicy/index.html">
+        <span>Privacy policy</span>
+      </a>
+    </li>
+    <li class="nav-terms-and-conditions" 
+      data-label="Terms and Conditions" data-length="20">
+      <a href="../terms-and-conditions/index.html">
+        <span>Terms and Conditions</span>
+      </a>
+    </li>
+    <li class="nav-advertiser-terms-and-conditions" 
+      data-label="Advertiser terms and conditions" data-length="31">
+      <a href="../advertiser-terms-and-conditions/index.html">
+        <span>Advertiser terms and conditions</span>
+      </a>
+    </li>
+    <li class="nav-pete-codes-limited-registered-in-scotland-company-number-sc786142-cowan-partners-60-constitution-street-edinburgh-lothian-scotland-eh6-6rr" 
+      data-label="Pete Codes Limited. Registered in Scotland. Company number: SC786142, Cowan &amp; Partners, 60 Constitution Street, Edinburgh, Lothian, Scotland, EH6 6RR" data-length="149">
+      <a href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">
+        <span>Pete Codes Limited. Registered in Scotland. Company number: SC786142, Cowan &amp; Partners, 60 Constitution Street, Edinburgh, Lothian, Scotland, EH6 6RR</span>
+      </a>
+    </li>
+</ul>
+        </div>
+    </nav>
+
+    <span class="header--spacer"></span>
+
+    <button class="btn-toggle header-search__toggle" data-ghost-search title="Search" aria-label="Search">
+      <i class="icon icon-search">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+</i>    </button>
+
+        <a href="../signup/index.html" class="btn signup-link btn--brand radius" data-portal="signup">Subscribe</a>
+      
+
+    <div class="member-menu js-member-menu">
+      <a href="../signup/index.html" data-portal="signup" class="signup-link">
+        <i class="icon icon-arrow-up-right icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-arrow-up-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <line x1="17" y1="7" x2="7" y2="17" />
+  <polyline points="8 7 17 7 17 16" />
+</svg>
+
+
+
+</i>Sign up
+      </a>
+
+      <a href="../signin/index.html" data-portal="signin" class="signin-link">
+        <i class="icon icon-login icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-log-in">
+  <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+  <polyline points="10 17 15 12 10 7"></polyline>
+  <line x1="15" y1="12" x2="3" y2="12"></line>
+</svg>
+</i>Sign in
+      </a>
+</div>
+    <button class="btn-toggle menu__toggle js-menu-open"
+      type="button" title="Menu" aria-label="Menu">
+        <span></span>
+        <span></span>
+    </button>
+  </div>
+</header>
+
+
+      <div class="menu js-menu">
+  <div class="menu__header flex content-end">
+    <button class="btn-toggle menu__toggle is-active js-menu-close"
+      type="button" title="Menu" aria-label="Menu">
+        <span></span>
+        <span></span>
+    </button>
+  </div>
+
+  <nav class="menu__navigation">
+    <ul class="nav">
+    <li class="nav-home" 
+      data-label="Home" data-length="4">
+      <a href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">
+        <span>Home</span>
+      </a>
+    </li>
+    <li class="nav-jobs" 
+      data-label="Jobs" data-length="4">
+      <a href="https://www.nocsdegree.com/jobs-newsletter/">
+        <span>Jobs</span>
+      </a>
+    </li>
+    <li class="nav-sponsor" 
+      data-label="Sponsor" data-length="7">
+      <a href="../sponsor-no-cs-degree/index.html">
+        <span>Sponsor</span>
+      </a>
+    </li>
+    <li class="nav-about" 
+      data-label="About" data-length="5">
+      <a href="../about/index.html">
+        <span>About</span>
+      </a>
+    </li>
+</ul>
+
+      <ul class="nav secondary submenu">
+    <li class="nav-about" 
+      data-label="About" data-length="5">
+      <a href="../about/index.html">
+        <span>About</span>
+      </a>
+    </li>
+    <li class="nav-blog" 
+      data-label="Blog" data-length="4">
+      <a href="../blog/index.html">
+        <span>Blog</span>
+      </a>
+    </li>
+    <li class="nav-contact" 
+      data-label="Contact" data-length="7">
+      <a href="../contact/index.html">
+        <span>Contact</span>
+      </a>
+    </li>
+    <li class="nav-privacy-policy" 
+      data-label="Privacy policy" data-length="14">
+      <a href="../privacypolicy/index.html">
+        <span>Privacy policy</span>
+      </a>
+    </li>
+    <li class="nav-terms-and-conditions" 
+      data-label="Terms and Conditions" data-length="20">
+      <a href="../terms-and-conditions/index.html">
+        <span>Terms and Conditions</span>
+      </a>
+    </li>
+    <li class="nav-advertiser-terms-and-conditions" 
+      data-label="Advertiser terms and conditions" data-length="31">
+      <a href="../advertiser-terms-and-conditions/index.html">
+        <span>Advertiser terms and conditions</span>
+      </a>
+    </li>
+    <li class="nav-pete-codes-limited-registered-in-scotland-company-number-sc786142-cowan-partners-60-constitution-street-edinburgh-lothian-scotland-eh6-6rr" 
+      data-label="Pete Codes Limited. Registered in Scotland. Company number: SC786142, Cowan &amp; Partners, 60 Constitution Street, Edinburgh, Lothian, Scotland, EH6 6RR" data-length="149">
+      <a href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">
+        <span>Pete Codes Limited. Registered in Scotland. Company number: SC786142, Cowan &amp; Partners, 60 Constitution Street, Edinburgh, Lothian, Scotland, EH6 6RR</span>
+      </a>
+    </li>
+</ul>
+  </nav>
+
+  <div class="menu__actions flex w-100">
+        <a href="../signin/index.html" data-portal="signin" class="btn signin-link btn--bordered radius m-r">
+          Log in
+        </a>
+        <a href="../signup/index.html" data-portal="signup" class="btn signup-link btn--brand radius">
+          Subscribe
+        </a>
+  </div>
+
+  <template data-toggle-template>
+    <button class="submenu-toggle" onclick="this.parentNode.classList.toggle('is-active')" title="Menu toggle" aria-label="Menu toggle">
+      <i class="icon icon-chevron-down">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-chevron-down" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+   <polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+</i>    </button>
+  </template>
+
+</div>
+    <main class="main">
+      
+
+  <div class="container wrapper">
+  
+      <div class="post-hero is-post" 
+    data-feature-image="true" data-image-style="resource">
+    
+    <div class="post-hero__content flex flex-col">
+      <h1 class="post-hero__title">Being a digital nomad developer without a CS degree</h1>
+    
+
+        <div class="post-info text-acc m-t"> 
+  <ul class="post-info__avatars">
+      <li class="author-avatar has-image">
+        <a href="../author/pete/index.html" title="Pete Codes" aria-label="Pete Codes">
+            <picture class="">
+  <source 
+    data-srcset="/content/images/size/w30/format/webp/2025/04/6OWozP8j_400x400-5.jpg 30w,/content/images/size/w100/format/webp/2025/04/6OWozP8j_400x400-5.jpg 100w,"
+    data-sizes="auto"
+    type="image/webp"
+  >
+  <img class="lazyload"
+    data-srcset="/content/images/size/w30/2025/04/6OWozP8j_400x400-5.jpg 30w,/content/images/size/w100/2025/04/6OWozP8j_400x400-5.jpg 100w,"
+    srcset="../content/images/size/w30/2025/04/6OWozP8j_400x400-5.jpg"
+    data-sizes="auto"
+    data-src="/content/images/size/w100/2025/04/6OWozP8j_400x400-5.jpg"
+    src="../content/images/size/w30/2025/04/6OWozP8j_400x400-5.jpg"
+    alt="Pete Codes"
+    
+  >
+</picture>        </a>
+      </li>
+  </ul>
+  <div class="post-info__detail">
+    <span class="post-info__author"><a href="../author/pete/index.html">Pete Codes</a></span>
+    <div class="post-info__dr">
+      <time datetime="2019-09-09">Sep 9, 2019</time> 
+      <span class="post-info__readtime">7 min read</span>
+    </div>
+  </div>
+</div>    </div>
+
+      <div class="post-hero__media">
+        <figure class="post-hero__figure">
+          <picture class="">
+  <source 
+    data-srcset="/content/images/size/w300/format/webp/2019/09/sander-hoody.jpg 300w,/content/images/size/w600/format/webp/2019/09/sander-hoody.jpg 600w,/content/images/size/w1000/format/webp/2019/09/sander-hoody.jpg 1000w,/content/images/size/w2000/format/webp/2019/09/sander-hoody.jpg 2000w"
+    data-sizes="auto"
+    type="image/webp"
+  >
+  <img class="lazyload post-hero__img"
+    data-srcset="/content/images/size/w300/2019/09/sander-hoody.jpg 300w,/content/images/size/w600/2019/09/sander-hoody.jpg 600w,/content/images/size/w1000/2019/09/sander-hoody.jpg 1000w,/content/images/size/w2000/2019/09/sander-hoody.jpg 2000w"
+    srcset="../content/images/size/w30/2019/09/sander-hoody.jpg"
+    data-sizes="auto"
+    data-src="/content/images/size/w100/2019/09/sander-hoody.jpg"
+    src="../content/images/size/w30/2019/09/sander-hoody.jpg"
+    alt="Sander"
+    
+  >
+</picture>          
+        </figure>
+      </div>
+
+  </div>
+
+
+    <article class="post tag-self-taught-web-developer tag-entrepreneurs-who-code content post-access-paid">
+      <div class="content post-sneak-peek">
+  <p>Sander is a Dutch self-taught programmer who works from wherever he likes. He has been able to go out and snowboard in the morning before coming back and starting work. </p><p>He also makes Checkout Page, a no-code solution for makers who want to accept online payments. I chatted to him about how he got work without a Computer Science degree, where he has been travelling and about that time his van exploded while he was in it. </p><figure class="kg-card kg-image-card"><img src="../content/images/2023/02/sander-hoody.jpg" class="kg-image" alt="Sander" loading="lazy" width="1600" height="1071" srcset="../content/images/size/w600/2023/02/sander-hoody.jpg 600w, ../content/images/size/w1000/2023/02/sander-hoody.jpg 1000w, ../content/images/2023/02/sander-hoody.jpg 1600w" sizes="(min-width: 720px) 720px"></figure><h2 id="many-thanks-for-the-interview-so-can-you-give-an-introduction-for-people-who-want-to-know-more-about-you">Many thanks for the interview! So can you give an introduction for people who want to know more about you? </h2><p>Cheers, thanks for the opportunity! I’m Sander, I grew up in a small town in the south of the Netherlands. I’ve been working as a freelance developer across various stacks and projects for the past 5 years. I’ve also built a few products over the past years and am currently working on <a href="https://checkoutpage.co/?ref=nocsdegree.com">Checkout Page.</a> Two years ago I decided to cancel my office rent and to start working remotely, which has been allowing me to live in various places in Europe since.</p><h2 id="i-remember-you-went-around-europe-in-a-van-while-working-where-did-you-go-and-can-you-tell-us-about-how-your-van-%E2%80%9Cended%E2%80%9D">I remember you went around Europe in a van while working. Where did you go and can you tell us about how your van “ended”? </h2><p>Yeaaaaaah. That was something! Last year I decided to buy an old converted campervan from my savings. My girlfriend and I used it to travel around France for the summer while working on the road. This year I added solar panels and more batteries to the build so I wouldn’t be tied to campsites as much. </p><p>Unfortunately the day after we set off, there was a gas leak. The van exploded in the morning while we were inside it. It was a really intense, near death experience but amazingly enough we weren’t harmed. The van was damaged beyond repair unfortunately.</p>
+</div>
+
+<div class="content-cta paid">
+  <div class="content-cta__content">
+    <h2 class="content-cta__title">Read the full story</h2>
+      <p class="content-cta__description">
+        Sign up 
+        now to read the full story and get access to all posts for 
+        paying subscribers only.
+      </p>
+
+        <a href="../signup/index.html" data-portal="signup" class="btn btn--brand m-b">
+          Subscribe
+        </a>
+      <div class="small">
+        <span>Already have an account?</span> 
+        <a href="../signin/index.html" data-portal="signin" class="content-cta-alt link-no-style">
+          Sign in
+        </a>
+      </div>
+  </div>
+</div>
+    </article>
+
+      
+  </div>
+
+
+
+
+<div class="container wrapper flex flex-wrap gap-lg m-b-lg">
+  
+          <div class="related-posts radius-double p-lg flex-1 self-align-start">
+        <span class="section-title sm m-b uppercase">Read next</span>
+        <div class="post-list m-b-sm">
+            <a class="post-list-item" href="../learning-to-code-his-friend-made-4x-more/index.html">
+              <h3 class="post-list-item__title">Learning to code after his friend made 4x more</h3>
+              <i class="icon icon-chevron-right">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-chevron-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+   <polyline points="9 6 15 12 9 18"></polyline>
+</svg>
+</i>            </a>
+            <a class="post-list-item" href="../from-no-code-to-coding-apps-bens-story/index.html">
+              <h3 class="post-list-item__title">From no-code to coding apps - Ben&#x27;s story</h3>
+              <i class="icon icon-chevron-right">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-chevron-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+   <polyline points="9 6 15 12 9 18"></polyline>
+</svg>
+</i>            </a>
+            <a class="post-list-item" href="../self-taught-dev-india-shopify-canada/index.html">
+              <h3 class="post-list-item__title">From self taught dev in India to Shopify in Canada</h3>
+              <i class="icon icon-chevron-right">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-chevron-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+   <polyline points="9 6 15 12 9 18"></polyline>
+</svg>
+</i>            </a>
+            <a class="post-list-item" href="../learning-to-code-with-ai-replit/index.html">
+              <h3 class="post-list-item__title">Learning to code with AI - Andrew&#x27;s experience with Replit</h3>
+              <i class="icon icon-chevron-right">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-chevron-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+   <polyline points="9 6 15 12 9 18"></polyline>
+</svg>
+</i>            </a>
+            <a class="post-list-item" href="../building-a-job-board-after-learning-to-code/index.html">
+              <h3 class="post-list-item__title">Building a job board after learning to code</h3>
+              <i class="icon icon-chevron-right">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-chevron-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+   <polyline points="9 6 15 12 9 18"></polyline>
+</svg>
+</i>            </a>
+        </div>
+      </div>
+</div>
+
+
+    </main>
+
+          <section class="container wrapper section cta m-b-0 is-post" >
+      <div class="cta__inner radius-double is-rel w-100 p-t-lg p-b-lg">
+        <div class="cta__content flex flex-col is-rel z-index-1">
+          <h2 class="cta__title">Get into tech without a CS degree</h2>
+          <p id="cta-input-label" class="cta__description opacity-075">Read 200+ interviews with self-taught and bootcamp-trained developers</p>
+          
+              <form class="subscribe-form" 
+  data-members-form="signup" data-style="inline-joined">
+  <input data-members-email class="" 
+    type="email" autocomplete="email" placeholder="Your email address" 
+    aria-labelledby="cta-input-label" required> 
+  <button class="btn btn--brand btn--gradient uppercase" type="submit">
+    <span>Subscribe</span>
+  </button>
+  <div class="msg-success">Great! Check your inbox and click the link.</div>
+  <div class="msg-error">Sorry, something went wrong. Please try again.</div>
+</form>        </div>
+        
+      </div>
+    </section>
+      
+      <footer class="footer">
+  <div class="container wrapper">
+    <div class="row m-b">
+      <div class="col-xs-12 col-md-4">
+        <div class="footer__brand flex items-center">
+            <picture class="">
+  <source 
+    data-srcset="/content/images/size/w300/format/webp/2021/10/180x41.png 300w,"
+    data-sizes="auto"
+    type="image/webp"
+  >
+  <img class="footer__logo m-r lazyload"
+    data-srcset="/content/images/size/w300/2021/10/180x41.png 300w,"
+    srcset="../content/images/size/w30/2021/10/180x41.png"
+    data-sizes="auto"
+    data-src="/content/images/size/w100/2021/10/180x41.png"
+    src="../content/images/size/w30/2021/10/180x41.png"
+    alt="Get into tech without a CS degree"
+    
+  >
+</picture>        </div>
+
+        <div class="footer__description" id="footer-input-label">
+          Read 200+ interviews with self-taught and bootcamp-trained developers
+        </div>
+
+              <form class="subscribe-form radius-rounded m-b" 
+  data-members-form="subscribe" data-style="inline-joined">
+  <input data-members-email class="w-100 radius-rounded" 
+    type="email" autocomplete="email" placeholder="Your email address" 
+    aria-labelledby="footer-input-label" required> 
+  <button class="btn btn--primary radius-rounded" type="submit">
+    <span>Subscribe</span>
+  </button>
+  <div class="msg-success">Great! Check your inbox and click the link.</div>
+  <div class="msg-error">Sorry, something went wrong. Please try again.</div>
+</form>      </div>
+
+      <div class="col-xs-12 col-md-4 m-b footer-nav">
+        <span class="fw-700 m-b-sm display-block text-acc">Navigation</span>
+        <div class="grid col-2">
+          <ul class="nav">
+    <li class="nav-home" 
+      data-label="Home" data-length="4">
+      <a href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">
+        <span>Home</span>
+      </a>
+    </li>
+    <li class="nav-jobs" 
+      data-label="Jobs" data-length="4">
+      <a href="https://www.nocsdegree.com/jobs-newsletter/">
+        <span>Jobs</span>
+      </a>
+    </li>
+    <li class="nav-sponsor" 
+      data-label="Sponsor" data-length="7">
+      <a href="../sponsor-no-cs-degree/index.html">
+        <span>Sponsor</span>
+      </a>
+    </li>
+    <li class="nav-about" 
+      data-label="About" data-length="5">
+      <a href="../about/index.html">
+        <span>About</span>
+      </a>
+    </li>
+</ul>
+
+            <ul class="nav secondary submenu">
+    <li class="nav-about" 
+      data-label="About" data-length="5">
+      <a href="../about/index.html">
+        <span>About</span>
+      </a>
+    </li>
+    <li class="nav-blog" 
+      data-label="Blog" data-length="4">
+      <a href="../blog/index.html">
+        <span>Blog</span>
+      </a>
+    </li>
+    <li class="nav-contact" 
+      data-label="Contact" data-length="7">
+      <a href="../contact/index.html">
+        <span>Contact</span>
+      </a>
+    </li>
+    <li class="nav-privacy-policy" 
+      data-label="Privacy policy" data-length="14">
+      <a href="../privacypolicy/index.html">
+        <span>Privacy policy</span>
+      </a>
+    </li>
+    <li class="nav-terms-and-conditions" 
+      data-label="Terms and Conditions" data-length="20">
+      <a href="../terms-and-conditions/index.html">
+        <span>Terms and Conditions</span>
+      </a>
+    </li>
+    <li class="nav-advertiser-terms-and-conditions" 
+      data-label="Advertiser terms and conditions" data-length="31">
+      <a href="../advertiser-terms-and-conditions/index.html">
+        <span>Advertiser terms and conditions</span>
+      </a>
+    </li>
+    <li class="nav-pete-codes-limited-registered-in-scotland-company-number-sc786142-cowan-partners-60-constitution-street-edinburgh-lothian-scotland-eh6-6rr" 
+      data-label="Pete Codes Limited. Registered in Scotland. Company number: SC786142, Cowan &amp; Partners, 60 Constitution Street, Edinburgh, Lothian, Scotland, EH6 6RR" data-length="149">
+      <a href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">
+        <span>Pete Codes Limited. Registered in Scotland. Company number: SC786142, Cowan &amp; Partners, 60 Constitution Street, Edinburgh, Lothian, Scotland, EH6 6RR</span>
+      </a>
+    </li>
+</ul>
+        </div>
+      </div>
+
+      <div class="col-xs-12 col-sm-6 col-md-2 m-b">
+              <span class="fw-700 m-b-sm display-block text-acc">Resources</span>
+              <ul class="nav">
+                  <li><a href="../tag/coding-bootcamp/index.html">Coding bootcamp</a></li>
+                  <li><a href="../tag/self-taught-web-developer/index.html">Self Taught Web Developer</a></li>
+                  <li><a href="../tag/entrepreneurs-who-code/index.html">Entrepreneurs who code</a></li>
+                  <li><a href="../tag/six-figure-salary/index.html">Six figure salary</a></li>
+              </ul>
+      </div>
+
+      <div class="col-xs-12 col-sm-6 col-md-2 m-b">
+        <span class="fw-700 m-b-sm display-block text-acc">Social</span>
+        <div class="social-links flex flex-col">
+            <a href="https://www.facebook.com/nocsdegreedotcom" class="facebook" aria-label="Facebook"><i class="icon icon-facebook icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-facebook" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3" />
+</svg>
+
+
+
+</i><span>Facebook</span></a>
+
+  <a href="https://x.com/nocsdegree" class="twitter" aria-label="Twitter"><i class="icon icon-twitter icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-twitter" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M22 4.01c-1 .49 -1.98 .689 -3 .99c-1.121 -1.265 -2.783 -1.335 -4.38 -.737s-2.643 2.06 -2.62 3.737v1c-3.245 .083 -6.135 -1.395 -8 -4c0 0 -4.182 7.433 4 11c-1.872 1.247 -3.739 2.088 -6 2c3.308 1.803 6.913 2.423 10.034 1.517c3.58 -1.04 6.522 -3.723 7.651 -7.742a13.84 13.84 0 0 0 .497 -3.753c-.002 -.249 1.51 -2.772 1.818 -4.013z" />
+</svg>
+
+
+
+</i><span>Twitter</span></a>
+
+<a href="https://www.nocsdegree.com/rss" class="rss" aria-label="RSS"><i class="icon icon-rss icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-rss" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <circle cx="5" cy="19" r="1" />
+  <path d="M4 4a16 16 0 0 1 16 16" />
+  <path d="M4 11a9 9 0 0 1 9 9" />
+</svg>
+
+
+
+</i><span>RSS</span></a>
+
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="footer__copy">
+        <span>&copy;2026&nbsp;<a href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">Get into tech without a CS degree</a>.</span>
+        <span>Published with&nbsp;<a href="https://ghost.org">Ghost</a>&nbsp;&&nbsp;<a href="https://brightthemes.com/themes/rinne/">Rinne</a>.</span>
+      </div>
+
+      <div class="color-scheme flex flex-cc radius-half">
+  <div class="color-scheme-symbol">
+    <span class="accent-bg"></span>
+  </div>
+  <select class="color-scheme-select radius-half js-color-scheme-select" aria-label="Change color scheme">
+    <option value="system" selected>System</option>
+    <option value="light">Light</option>
+    <option value="dark">Dark</option>
+  </select>
+  <i class="icon icon-select">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-select" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M17 8.517L12 3 7 8.517M7 15.48l5 5.517 5-5.517"></path>
+</svg>
+
+
+
+</i></div>    </div>
+
+  </div>
+</footer>
+
+    <dialog class="notification">
+  <i class="icon icon-success notification-icon">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-circle-check" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M9 12l2 2l4 -4" />
+</svg>
+
+
+
+</i>  <i class="icon icon-error notification-icon">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-alert-octagon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M8.7 3h6.6c.3 0 .5 .1 .7 .3l4.7 4.7c.2 .2 .3 .4 .3 .7v6.6c0 .3 -.1 .5 -.3 .7l-4.7 4.7c-.2 .2 -.4 .3 -.7 .3h-6.6c-.3 0 -.5 -.1 -.7 -.3l-4.7 -4.7c-.2 -.2 -.3 -.4 -.3 -.7v-6.6c0 -.3 .1 -.5 .3 -.7l4.7 -4.7c.2 -.2 .4 -.3 .7 -.3z" />
+  <line x1="12" y1="8" x2="12" y2="12" />
+  <line x1="12" y1="16" x2="12.01" y2="16" />
+</svg>
+
+
+
+</i>  <i class="icon icon-warning notification-icon">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-alert-triangle" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M12 9v2m0 4v.01" />
+  <path d="M5 19h14a2 2 0 0 0 1.84 -2.75l-7.1 -12.25a2 2 0 0 0 -3.5 0l-7.1 12.25a2 2 0 0 0 1.75 2.75" />
+</svg>
+
+
+
+</i>  <p class="notification-msg signup-success">Great! You’ve successfully signed up.</p> 
+  <p class="notification-msg signin-success">Welcome back! You&#x27;ve successfully signed in.</p> 
+  <p class="notification-msg subscribe-success">You&#x27;ve successfully subscribed to Get into tech without a CS degree.</p> 
+  <p class="notification-msg link-expired">Your link has expired.</p> 
+  <p class="notification-msg checkout-success">Success! Check your email for magic link to sign-in.</p> 
+  <p class="notification-msg billing-success">Success! Your billing info has been updated.</p> 
+  <p class="notification-msg billing-cancel">Your billing was not updated.</p> 
+  <button class="notification-close js-notification-close" aria-label="Close" onclick="closeNotification(event.currentTarget.parentNode);">
+    <i class="icon icon-x">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-x" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <line x1="18" y1="6" x2="6" y2="18" />
+  <line x1="6" y1="6" x2="18" y2="18" />
+</svg>
+</i>  </button>
+</dialog>
+
+      
+    
+
+    
+
+    <script>
+  const navItems = document.querySelectorAll('.header .nav:not(.submenu) li, .menu .nav:not(.submenu) li')
+  const allNavItems = document.querySelectorAll('.is-subitem')
+
+  // Remove '-' signs
+  allNavItems.forEach(item => {
+    const itemName = item.querySelector('a span')
+    itemName.innerText = itemName.innerText.slice(1)
+  });
+
+  // Add subitems in place
+  let subMenu, hasItems
+  navItems.forEach((item, index) => {
+    if (item.classList.contains('is-subitem') && !navItems[index - 1].classList.contains('is-subitem')) navItems[index - 1].classList.add('is-mainitem'); 
+    subMenu = item.classList.contains('is-subitem') ? subMenu : document.createElement('ul');
+    if (item.classList.contains('is-subitem')) { 
+      subMenu.appendChild(item)
+      subMenu.classList.add('nav','submenu')
+    } else { 
+      item.appendChild(subMenu)
+    }
+  });
+</script>
+
+  <script>
+    const submenus = document.querySelectorAll('.menu .is-mainitem')
+    const toggle = document.querySelector('[data-toggle-template]');
+
+    submenus.forEach(menu => { 
+      const toggleBtn = toggle.content.cloneNode(true);
+      menu.appendChild(toggleBtn);
+    });
+  </script>
+
+  <script>
+    // Give the parameter a variable name
+    const qsParams = new URLSearchParams(window.location.search);
+    const isAction = qsParams.has('action');
+    const isStripe = qsParams.has('stripe');
+    const success = qsParams.get('success');
+    const action = qsParams.get('action');
+    const stripe = qsParams.get('stripe');
+
+    if (qsParams && isAction) {
+      if (success === "true") {
+        switch (action) {
+          case 'subscribe':
+            openNotification('subscribe-success');
+            break;
+          case 'signup': 
+            openNotification('signup-success');
+            break;
+          case 'signin':
+            openNotification('signin-success');
+            break;
+          default:
+            break;
+        }
+      } else {
+        openNotification('link-expired');
+      }
+    }
+
+    if (qsParams && isStripe) {
+      switch (stripe) {
+        case 'success':
+          openNotification('checkout-success');
+          break;
+        case 'billing-update-success':
+          openNotification('billing-success');
+          break;
+        case 'billing-update-cancel':
+          openNotification('billing-cancel');
+          break;
+        default:
+          break;
+      }
+    }
+
+    /**
+    * Handle Notifications
+    */
+    function openNotification(type) {
+      const notification = document.querySelector('dialog.notification');
+      if (notification) { 
+        notification.setAttribute('data-msg-type', type);
+        notification.show();
+        setTimeout(function(){ closeNotification(notification); }, 3000);
+      }
+    }
+    
+    /**
+    * Clean URI
+    */
+    function clearURI() {
+      window.history.replaceState({}, '', `${window.location.pathname}`);
+    }
+
+    function closeNotification(notification) {
+      notification.close();
+      clearURI();
+      setTimeout(function(){ notification.removeAttribute('data-msg-type') }, 500);
+    }
+  </script>
+
+
+    <script async defer src="https://cdn.simpleanalytics.io/hello.js"></script> 
+<noscript><img src="https://api.simpleanalytics.io/hello.gif" alt="simple analytics"></noscript>
+
+
+<script>
+document.querySelector('.resource-btn-name').textContent = 'All interviews';
+</script>
+  </body>
+</html>

@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en" data-color-scheme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <title>Pricing freelance projects - an interview with Tom Hirst</title>
+
+    <meta name="HandheldFriendly" content="True">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta name="theme-color" content="#2a82cd">
+
+
+    <link rel="preload" href="../assets/dist/app.min.js%3Fv=fa0ea3ca48" as="script">
+    <link rel="preload" href="../assets/dist/app.min.css%3Fv=fa0ea3ca48.css" as="style">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+
+    <link rel="preload stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" 
+          as="style" onload="this.onload=null;this.rel='stylesheet'" crossorigin>
+    <style>body { --font-body: 'Figtree', sans-serif; --font-headings: 'Figtree', sans-serif; }</style>
+
+
+
+
+
+
+
+    <script async defer src="../assets/dist/app.min.js%3Fv=fa0ea3ca48"></script>
+
+    <link rel="stylesheet" type="text/css" href="../assets/dist/app.min.css%3Fv=fa0ea3ca48.css">
+
+    <style>
+  :root {
+    --global-max-width: 1320px; /* site max width */
+    --global-content-width: 680px; /* post-content-width */
+    --global-wide-width: 960px; /* site max width */
+    --global-post-hero-content-max-width: 768px;
+    --global-radius: 5px; /* default radius */
+    --global-gallery-gap: 1em; /* Image gallery distance between images */
+    --global-hyphens: none; /* none/auto */
+    --global-header-height: 72px;
+    --global-theme-notifications: visible; /* visible/hidden */
+    --global-progress-bar: visible; /* visible/hidden */
+    --global-content-preview-fading: 0%; /* 50%-100% for fading effect */
+    --global-hero-img-filter: ;
+    --global-scroll-behavior: auto;
+  }
+</style>
+
+<script>
+  let preferredTheme = localStorage.getItem('PREFERRED_COLOR_SCHEME') || `light`;
+  document.documentElement.setAttribute('data-color-scheme', preferredTheme);
+  
+  // Global values needed
+  const themeGlobal = {
+    currentPage: parseInt(''),
+    nextPage: parseInt(''),
+    nextPageLink: '',
+    maxPages: parseInt(''), 
+    lastPage: `` === `` ? true : false,
+    postsPerPage: parseInt('24'),
+    totalPosts: parseInt(''), 
+    scrollPos: 0,
+    imageLightbox: `true` === `true` ? true : false,
+    autoloadResources: false
+  }
+
+  // Calculate contrast & HSL value;
+  function getBrandColorInfo(hexcolor) {
+    // get contrast
+    if (hexcolor.slice(0, 1) === '#') { hexcolor = hexcolor.slice(1); }
+    if (hexcolor.length === 3) { hexcolor = hexcolor.split('').map(function (hex) { return hex + hex;}).join(''); }
+    let r = parseInt(hexcolor.substr(0,2),16), g = parseInt(hexcolor.substr(2,2),16), b = parseInt(hexcolor.substr(4,2),16);
+    let yiq = ((r * 299) + (g * 587) + (b * 114)) / 1000;
+    const colorContrast = (yiq >= 128) ? '#000' : '#fff';
+
+    //get HSL
+    r /= 255, g /= 255, b /= 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    let h, s, l = (max + min)  /  2;  
+    if ( max == min ) { h = s = 0; } else {
+      let d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      switch(max){
+        case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+        case g: h = (b - r) / d + 2; break;
+        case b: h = (r - g) / d + 4; break;
+      }
+      h /= 6;
+    }
+    const colorHSL = [Math.round(h * 360), Math.round(s * 100), Math.round(l * 100)];
+
+    // return
+    return { colorContrast, colorHSL }
+  };
+
+  const brandColor = getBrandColorInfo("#2a82cd");
+  let style = document.createElement('style');
+  style.innerHTML = `:root { 
+    --color-brand-contrast: ${brandColor.colorContrast}; 
+    --color-brand-h: ${brandColor.colorHSL[0]};
+    --color-brand-s: ${brandColor.colorHSL[1]}%;
+    --color-brand-l: ${brandColor.colorHSL[2]}%;
+    --color-brand-hsl: ${brandColor.colorHSL[0]} ${brandColor.colorHSL[1]}% ${brandColor.colorHSL[2]}%;
+  }`
+  document.getElementsByTagName('head')[0].appendChild(style);
+</script>
+
+    
+    
+     
+
+    <meta name="description" content="I&#x27;m excited to share the an interview with self-taught web developer Tom Hirst! Tom now makes six figures as a freelance Wordpress developer.">
+    <link rel="icon" href="../content/images/size/w256h256/2021/10/symbol-only.png" type="image/png">
+    <link rel="canonical" href="index.html">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="Get into tech without a CS degree">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Pricing freelance projects - an interview with Tom Hirst">
+    <meta property="og:description" content="I&#x27;m excited to share the an interview with self-taught web developer Tom Hirst! Tom now makes six figures as a freelance Wordpress developer.">
+    <meta property="og:url" content="https://www.nocsdegree.com/pricing-freelance-projects-tom-hirst/">
+    <meta property="og:image" content="https://www.nocsdegree.com/content/images/2021/08/Optimized-Tom-Hirst-1.png">
+    <meta property="article:published_time" content="2021-08-11T13:36:38.000Z">
+    <meta property="article:modified_time" content="2021-08-13T09:47:13.000Z">
+    <meta property="article:tag" content="Freelance web developer">
+    <meta property="article:tag" content="Podcast">
+    
+    <meta property="article:publisher" content="https://www.facebook.com/nocsdegreedotcom">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Pricing freelance projects - an interview with Tom Hirst">
+    <meta name="twitter:description" content="I&#x27;m excited to share the an interview with self-taught web developer Tom Hirst! Tom now makes six figures as a freelance Wordpress developer.">
+    <meta name="twitter:url" content="https://www.nocsdegree.com/pricing-freelance-projects-tom-hirst/">
+    <meta name="twitter:image" content="https://www.nocsdegree.com/content/images/2021/08/Optimized-Tom-Hirst.png">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="Pete Codes">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="Freelance web developer, Podcast">
+    <meta name="twitter:site" content="@nocsdegree">
+    <meta name="twitter:creator" content="@petecodes">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="675">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Get into tech without a CS degree",
+        "url": "https://www.nocsdegree.com/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.nocsdegree.com/content/images/2021/10/180x41.png",
+            "width": 180,
+            "height": 41
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Pete Codes",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://www.nocsdegree.com/content/images/2025/04/6OWozP8j_400x400-5.jpg",
+            "width": 400,
+            "height": 400
+        },
+        "url": "https://www.nocsdegree.com/author/pete/",
+        "sameAs": [
+            "https://www.petecodes.io",
+            "https://x.com/petecodes"
+        ]
+    },
+    "headline": "Pricing freelance projects - an interview with Tom Hirst",
+    "url": "https://www.nocsdegree.com/pricing-freelance-projects-tom-hirst/",
+    "datePublished": "2021-08-11T13:36:38.000Z",
+    "dateModified": "2021-08-13T09:47:13.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://www.nocsdegree.com/content/images/2021/08/Optimized-Tom-Hirst-2.png",
+        "width": 1200,
+        "height": 675
+    },
+    "keywords": "Freelance web developer, Podcast",
+    "description": "I&#x27;m excited to share the an interview with self-taught web developer Tom Hirst!\nTom now makes six figures as a freelance Wordpress developer.\n\nWe discussed lots of topics including: \n\n• learning to code \n\n• pricing freelance projects\n\n• Wordpress and JavaScript and headless CMS \n\n• The benefits of building an audience as a developer\n\nTom is also the author of Pricing Freelance Projects\n[https://gumroad.com/a/188675187] , The Personal Website Playboook\n[https://gumroad.com/a/188675187/GdaxO] and ",
+    "mainEntityOfPage": "https://www.nocsdegree.com/pricing-freelance-projects-tom-hirst/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.21">
+    <link rel="alternate" type="application/rss+xml" title="Get into tech without a CS degree" href="../rss/index.html">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.65/umd/portal.min.js" data-i18n="true" data-ghost="https://www.nocsdegree.com/" data-key="4f81a7941ac6e177c8ed17a9aa" data-api="https://nocsdegree.ghost.io/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style><script async src="https://js.stripe.com/v3/"></script>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/sodo-search.min.js" data-key="4f81a7941ac6e177c8ed17a9aa" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/main.css" data-sodo-search="https://nocsdegree.ghost.io/" data-locale="en" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/ghost/announcement-bar@~1.1/umd/announcement-bar.min.js" data-announcement-bar="https://www.nocsdegree.com/" data-api-url="https://www.nocsdegree.com/members/api/announcement/" crossorigin="anonymous"></script>
+    <link href="https://www.nocsdegree.com/webmentions/receive/" rel="webmention">
+    <script defer src="../public/cards.min.js%3Fv=fa0ea3ca48"></script>
+    <link rel="stylesheet" type="text/css" href="../public/cards.min.css%3Fv=fa0ea3ca48.css">
+    <script defer src="../public/member-attribution.min.js%3Fv=fa0ea3ca48"></script>
+    <script defer src="../public/ghost-stats.min.js%3Fv=fa0ea3ca48" data-stringify-payload="false" data-datasource="analytics_events" data-storage="localStorage" data-host="https://www.nocsdegree.com/.ghost/analytics/api/v1/page_hit"  tb_site_uuid="06cd2a4d-f611-4996-a33a-2853a20634c0" tb_post_uuid="d44c423c-8924-4312-927a-cfb2eab43df6" tb_post_type="post" tb_member_uuid="undefined" tb_member_status="undefined"></script><style>:root {--ghost-accent-color: #2a82cd;}</style>
+    <meta name="ahrefs-site-verification" content="ecb142908b90377595a7bf25d2979bee53c8eda371700789cef15a6da70ea790">
+
+<!-- loads more interviews with theme --> 
+<script>themeGlobal.autoloadResources = true</script>
+
+<meta name="ahrefs-site-verification" content="4603482ebb63ae7febaf4943646b4c1e3051e0b5ff7b97e156355f88f6719def">
+<meta name="msvalidate.01" content="174686B2F7876A77A3E8C206D09945F1" />
+<!-- <script async data-uid="b3e0f2df93" src="https://deft-author-9787.ck.page/b3e0f2df93/index.js"></script>   --> 
+<style type="text/css">
+    
+    .btn--brand, .header .signup-link {
+    --text-accent: var(--color-brand-contrast);
+    --bg-accent: #2a82cd;
+}
+    .author-avatar, .post-info__author  {
+        display:none;
+    }
+   
+    .h1 {
+    text-align: center;
+padding-top: 20px;
+    }
+    
+    .feed-image {
+    border: 2px solid #f7f7f7;
+    }
+    
+   .input.formkit-input {
+       border:1px solid black !important;
+    }
+    
+    #joinNewsletterPara {
+        margin: 10px 0px;
+    }
+  
+ .single-meta-item {
+     color:#736d6d;
+    }
+ 
+    h1 {
+         text-transform: capitalize;
+    }
+
+    
+    .site-header .menu-item {
+
+font-size: 16px;
+}
+    [data-form="503b0b99-35c5-11ec-96e5-06b4694bee2a"] .emailoctopus-form input[type=submit] {
+    
+    font-size: 16px;
+    font-weight: 700;
+}
+	
+    #mc-embedded-subscribe {
+        background-color:darkgreen;
+        color:white;
+    }
+    .gh-btn gh-btn-accent {
+        background-color:darkgreen;
+    }
+    
+    .kg-button-card a.kg-btn-accent {
+    background-color: green;
+    color: #fff;
+        width: 205px;
+    height: 70px;
+       justify-content: center;
+        font-weight:600;
+}
+    
+    .inline-container {
+        
+    	background-color:#f7f7f7;
+    	padding: 15px;
+    	border-radius: 15px;
+    }  
+  
+
+   .logo-image {
+height: 40px;
+} 
+    
+    
+.site-header-content {
+    background-color:white;
+    color:black;
+    }
+    
+    .home-template .gh-head.has-cover {
+        background-color:black;
+    }
+   
+.post-template .m-hero {
+display:none;
+}
+
+
+    
+    .single-media {
+        display:none;
+    }
+    
+    .feed-header {
+        display:none;
+    } 
+    
+.form-button {
+  background-color:darkgreen;
+    
+    }
+    
+    .feed-image {
+    width: 320px;
+}
+    
+   #single-cta-link {
+        align-items: center;
+    background-color: darkgreen;
+    
+    color: white;
+    text-decoration: none;
+    font-weight: 800;
+    padding: 10px 20px 8px 20px;
+    border-radius: 0 8px 8px 8px;
+    display: inline-block;
+   
+    font-family:sans-serif;
+       position: fixed;
+       box-shadow: rgb(35 31 32 / 20%) 10px 18px 30px;
+    
+    
+   }
+
+  .hero , .is-home {
+    background-color: white;
+  }
+
+  .btn {
+    background-color:#2a82cd;
+  }
+
+
+
+</style>
+  </head>
+  <body class="post-template tag-freelance-web-developer tag-podcast " data-hero-image="">
+    <div class="progress-bar"></div>
+    
+      <header class="header js-header" data-header="normal">
+  <div class="container wrapper flex is-rel header__inner">
+<a class="header__brand" href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">        <picture class="">
+  <source 
+    srcset="../content/images/size/w300/format/webp/2021/10/180x41.png 300w,"
+    data-sizes="auto"
+    type="image/webp"
+  >
+  <img class="header__logo"
+    data-srcset="/content/images/size/w300/2021/10/180x41.png 300w,"
+    srcset="../content/images/size/w30/2021/10/180x41.png"
+    data-sizes="auto"
+    data-src="/content/images/size/w100/2021/10/180x41.png"
+    src="../content/images/size/w30/2021/10/180x41.png"
+    alt="Get into tech without a CS degree"
+    loading="eager"
+  >
+</picture></a>
+    <nav class="header__menu items-center">
+      <ul class="nav">
+    <li class="nav-home" 
+      data-label="Home" data-length="4">
+      <a href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">
+        <span>Home</span>
+      </a>
+    </li>
+    <li class="nav-jobs" 
+      data-label="Jobs" data-length="4">
+      <a href="https://www.nocsdegree.com/jobs-newsletter/">
+        <span>Jobs</span>
+      </a>
+    </li>
+    <li class="nav-sponsor" 
+      data-label="Sponsor" data-length="7">
+      <a href="../sponsor-no-cs-degree/index.html">
+        <span>Sponsor</span>
+      </a>
+    </li>
+    <li class="nav-about" 
+      data-label="About" data-length="5">
+      <a href="../about/index.html">
+        <span>About</span>
+      </a>
+    </li>
+</ul>
+
+        <div class="header__menu--sub items-center">
+          <button class="header__menu--more is-mainitem" aria-label="Menu"><i class="icon icon-dots">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-dots" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <circle cx="5" cy="12" r="1"></circle>
+  <circle cx="12" cy="12" r="1"></circle>
+  <circle cx="19" cy="12" r="1"></circle>
+</svg>
+</i></button>
+          <ul class="nav secondary submenu">
+    <li class="nav-about" 
+      data-label="About" data-length="5">
+      <a href="../about/index.html">
+        <span>About</span>
+      </a>
+    </li>
+    <li class="nav-blog" 
+      data-label="Blog" data-length="4">
+      <a href="../blog/index.html">
+        <span>Blog</span>
+      </a>
+    </li>
+    <li class="nav-contact" 
+      data-label="Contact" data-length="7">
+      <a href="../contact/index.html">
+        <span>Contact</span>
+      </a>
+    </li>
+    <li class="nav-privacy-policy" 
+      data-label="Privacy policy" data-length="14">
+      <a href="../privacypolicy/index.html">
+        <span>Privacy policy</span>
+      </a>
+    </li>
+    <li class="nav-terms-and-conditions" 
+      data-label="Terms and Conditions" data-length="20">
+      <a href="../terms-and-conditions/index.html">
+        <span>Terms and Conditions</span>
+      </a>
+    </li>
+    <li class="nav-advertiser-terms-and-conditions" 
+      data-label="Advertiser terms and conditions" data-length="31">
+      <a href="../advertiser-terms-and-conditions/index.html">
+        <span>Advertiser terms and conditions</span>
+      </a>
+    </li>
+    <li class="nav-pete-codes-limited-registered-in-scotland-company-number-sc786142-cowan-partners-60-constitution-street-edinburgh-lothian-scotland-eh6-6rr" 
+      data-label="Pete Codes Limited. Registered in Scotland. Company number: SC786142, Cowan &amp; Partners, 60 Constitution Street, Edinburgh, Lothian, Scotland, EH6 6RR" data-length="149">
+      <a href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">
+        <span>Pete Codes Limited. Registered in Scotland. Company number: SC786142, Cowan &amp; Partners, 60 Constitution Street, Edinburgh, Lothian, Scotland, EH6 6RR</span>
+      </a>
+    </li>
+</ul>
+        </div>
+    </nav>
+
+    <span class="header--spacer"></span>
+
+    <button class="btn-toggle header-search__toggle" data-ghost-search title="Search" aria-label="Search">
+      <i class="icon icon-search">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+</i>    </button>
+
+        <a href="../signup/index.html" class="btn signup-link btn--brand radius" data-portal="signup">Subscribe</a>
+      
+
+    <div class="member-menu js-member-menu">
+      <a href="../signup/index.html" data-portal="signup" class="signup-link">
+        <i class="icon icon-arrow-up-right icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-arrow-up-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <line x1="17" y1="7" x2="7" y2="17" />
+  <polyline points="8 7 17 7 17 16" />
+</svg>
+
+
+
+</i>Sign up
+      </a>
+
+      <a href="../signin/index.html" data-portal="signin" class="signin-link">
+        <i class="icon icon-login icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-log-in">
+  <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+  <polyline points="10 17 15 12 10 7"></polyline>
+  <line x1="15" y1="12" x2="3" y2="12"></line>
+</svg>
+</i>Sign in
+      </a>
+</div>
+    <button class="btn-toggle menu__toggle js-menu-open"
+      type="button" title="Menu" aria-label="Menu">
+        <span></span>
+        <span></span>
+    </button>
+  </div>
+</header>
+
+
+      <div class="menu js-menu">
+  <div class="menu__header flex content-end">
+    <button class="btn-toggle menu__toggle is-active js-menu-close"
+      type="button" title="Menu" aria-label="Menu">
+        <span></span>
+        <span></span>
+    </button>
+  </div>
+
+  <nav class="menu__navigation">
+    <ul class="nav">
+    <li class="nav-home" 
+      data-label="Home" data-length="4">
+      <a href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">
+        <span>Home</span>
+      </a>
+    </li>
+    <li class="nav-jobs" 
+      data-label="Jobs" data-length="4">
+      <a href="https://www.nocsdegree.com/jobs-newsletter/">
+        <span>Jobs</span>
+      </a>
+    </li>
+    <li class="nav-sponsor" 
+      data-label="Sponsor" data-length="7">
+      <a href="../sponsor-no-cs-degree/index.html">
+        <span>Sponsor</span>
+      </a>
+    </li>
+    <li class="nav-about" 
+      data-label="About" data-length="5">
+      <a href="../about/index.html">
+        <span>About</span>
+      </a>
+    </li>
+</ul>
+
+      <ul class="nav secondary submenu">
+    <li class="nav-about" 
+      data-label="About" data-length="5">
+      <a href="../about/index.html">
+        <span>About</span>
+      </a>
+    </li>
+    <li class="nav-blog" 
+      data-label="Blog" data-length="4">
+      <a href="../blog/index.html">
+        <span>Blog</span>
+      </a>
+    </li>
+    <li class="nav-contact" 
+      data-label="Contact" data-length="7">
+      <a href="../contact/index.html">
+        <span>Contact</span>
+      </a>
+    </li>
+    <li class="nav-privacy-policy" 
+      data-label="Privacy policy" data-length="14">
+      <a href="../privacypolicy/index.html">
+        <span>Privacy policy</span>
+      </a>
+    </li>
+    <li class="nav-terms-and-conditions" 
+      data-label="Terms and Conditions" data-length="20">
+      <a href="../terms-and-conditions/index.html">
+        <span>Terms and Conditions</span>
+      </a>
+    </li>
+    <li class="nav-advertiser-terms-and-conditions" 
+      data-label="Advertiser terms and conditions" data-length="31">
+      <a href="../advertiser-terms-and-conditions/index.html">
+        <span>Advertiser terms and conditions</span>
+      </a>
+    </li>
+    <li class="nav-pete-codes-limited-registered-in-scotland-company-number-sc786142-cowan-partners-60-constitution-street-edinburgh-lothian-scotland-eh6-6rr" 
+      data-label="Pete Codes Limited. Registered in Scotland. Company number: SC786142, Cowan &amp; Partners, 60 Constitution Street, Edinburgh, Lothian, Scotland, EH6 6RR" data-length="149">
+      <a href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">
+        <span>Pete Codes Limited. Registered in Scotland. Company number: SC786142, Cowan &amp; Partners, 60 Constitution Street, Edinburgh, Lothian, Scotland, EH6 6RR</span>
+      </a>
+    </li>
+</ul>
+  </nav>
+
+  <div class="menu__actions flex w-100">
+        <a href="../signin/index.html" data-portal="signin" class="btn signin-link btn--bordered radius m-r">
+          Log in
+        </a>
+        <a href="../signup/index.html" data-portal="signup" class="btn signup-link btn--brand radius">
+          Subscribe
+        </a>
+  </div>
+
+  <template data-toggle-template>
+    <button class="submenu-toggle" onclick="this.parentNode.classList.toggle('is-active')" title="Menu toggle" aria-label="Menu toggle">
+      <i class="icon icon-chevron-down">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-chevron-down" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+   <polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+</i>    </button>
+  </template>
+
+</div>
+    <main class="main">
+      
+
+  <div class="container wrapper">
+  
+      <div class="post-hero is-post" 
+    data-feature-image="true" data-image-style="resource">
+    
+    <div class="post-hero__content flex flex-col">
+      <h1 class="post-hero__title">Pricing freelance projects - an interview with Tom Hirst</h1>
+    
+
+        <div class="post-info text-acc m-t"> 
+  <ul class="post-info__avatars">
+      <li class="author-avatar has-image">
+        <a href="../author/pete/index.html" title="Pete Codes" aria-label="Pete Codes">
+            <picture class="">
+  <source 
+    data-srcset="/content/images/size/w30/format/webp/2025/04/6OWozP8j_400x400-5.jpg 30w,/content/images/size/w100/format/webp/2025/04/6OWozP8j_400x400-5.jpg 100w,"
+    data-sizes="auto"
+    type="image/webp"
+  >
+  <img class="lazyload"
+    data-srcset="/content/images/size/w30/2025/04/6OWozP8j_400x400-5.jpg 30w,/content/images/size/w100/2025/04/6OWozP8j_400x400-5.jpg 100w,"
+    srcset="../content/images/size/w30/2025/04/6OWozP8j_400x400-5.jpg"
+    data-sizes="auto"
+    data-src="/content/images/size/w100/2025/04/6OWozP8j_400x400-5.jpg"
+    src="../content/images/size/w30/2025/04/6OWozP8j_400x400-5.jpg"
+    alt="Pete Codes"
+    
+  >
+</picture>        </a>
+      </li>
+  </ul>
+  <div class="post-info__detail">
+    <span class="post-info__author"><a href="../author/pete/index.html">Pete Codes</a></span>
+    <div class="post-info__dr">
+      <time datetime="2021-08-11">Aug 11, 2021</time> 
+      <span class="post-info__readtime">18 min read</span>
+    </div>
+  </div>
+</div>    </div>
+
+      <div class="post-hero__media">
+        <figure class="post-hero__figure">
+          <picture class="">
+  <source 
+    data-srcset="/content/images/size/w300/format/webp/2021/08/Optimized-Tom-Hirst-2.png 300w,/content/images/size/w600/format/webp/2021/08/Optimized-Tom-Hirst-2.png 600w,/content/images/size/w1000/format/webp/2021/08/Optimized-Tom-Hirst-2.png 1000w,/content/images/size/w2000/format/webp/2021/08/Optimized-Tom-Hirst-2.png 2000w"
+    data-sizes="auto"
+    type="image/webp"
+  >
+  <img class="lazyload post-hero__img"
+    data-srcset="/content/images/size/w300/2021/08/Optimized-Tom-Hirst-2.png 300w,/content/images/size/w600/2021/08/Optimized-Tom-Hirst-2.png 600w,/content/images/size/w1000/2021/08/Optimized-Tom-Hirst-2.png 1000w,/content/images/size/w2000/2021/08/Optimized-Tom-Hirst-2.png 2000w"
+    srcset="../content/images/size/w30/2021/08/Optimized-Tom-Hirst-2.png"
+    data-sizes="auto"
+    data-src="/content/images/size/w100/2021/08/Optimized-Tom-Hirst-2.png"
+    src="../content/images/size/w30/2021/08/Optimized-Tom-Hirst-2.png"
+    alt="Tom Hirst - freelance web developer"
+    
+  >
+</picture>          
+        </figure>
+      </div>
+
+  </div>
+
+
+    <article class="post tag-freelance-web-developer tag-podcast content post-access-public">
+      <p>I'm excited to share the an interview with self-taught web developer Tom Hirst! Tom now makes six figures as a freelance Wordpress developer.</p><p>We discussed lots of topics including: </p><p>• learning to code </p><p>• pricing freelance projects</p><p>• Wordpress and JavaScript and headless CMS </p><p>• The benefits of building an audience as a developer</p><p>Tom is also the author of <a href="https://gumroad.com/a/188675187?ref=nocsdegree.com">Pricing Freelance Projects</a> , <a href="https://gumroad.com/a/188675187/GdaxO?ref=nocsdegree.com">The Personal Website Playboook</a> and <a href="https://gumroad.com/a/188675187/UBsly?ref=nocsdegree.com">Writing Tweets Daily</a> (affiliate links) which you can check out on Gumroad. </p><p>The transcript for this is below but feel free to listen to this interview on the podcast or watch it on YouTube. </p><!--kg-card-begin: html--><iframe width="100%" height="180" frameborder="no" scrolling="no" seamless src="https://share.transistor.fm/e/ab1f7407"></iframe><!--kg-card-end: html--><figure class="kg-card kg-embed-card"><iframe width="200" height="113" src="https://www.youtube.com/embed/REkQ4aQVoJk?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></figure><p>Pete: Welcome to No CS Degree - this is the show where I talk to developers who are self taught or have been to coding bootcamps and it's where I find out how they've become successful.</p><p>I'm joined today by Tom Hirst, a freelance wordpress developer who now makes a six figure income. We'll be going over how Tom learned to code, his tips for finding freelance clients, how to price projects and the future of Wordpress as a headless CMS.</p><p>(Sponsor message)</p><p>Pete: So welcome to the show, Tom.</p><p>Tom: Thanks for having me, Pete. I'm glad to be here.</p><p>Pete: Yeah, no worries, man. </p><h2 id="so-first-of-all-can-you-tell-us-a-bit-about-like-where-youre-from">So first of all, can you tell us a bit about like where you're from?</h2><p>Tom: Yeah, sure. So I'm originally from a small town in the UK called Barnsley. Um, I live in Wakefield now, which is about 10 minutes away from Leeds.</p><p>I've just built this freelance business on myself, you know, not really with local clients or anything like that, because obviously location's quite irrelevant at the minute - it was even a relevant 10 or 12 years ago when I started, but even more so now, so yeah, based in, Yorkshire.</p><p>Pete: Yeah. That's awesome. Well, I think that's really great for a start because lots of people can become developers and don't have to go to the big city. So for me, I've lived in London a couple of times, but I've never desired to live there long term and like lots of jobs sectors are like, all the jobs are in London or in the States, you know, all the jobs are in San Francisco or New York. So yeah, it's really great to be able to like work remotely. </p><h2 id="youve-always-worked-from-home-havent-you">You've always worked from home, haven't you?</h2><p>Tom: Yeah. Yeah. And I just found that to be easier, you know, for me it just worked better that way.</p><p>So I always, approached clients that were happy with that arrangement.</p><p>Pete: Yeah. Perfect. So I guess like, cause you've got like home office and everything kind of just like a it's business as usual, like in terms of COVID and everything. You've just been doing the same thing.</p><p>Tom: Yeah, exactly. Yeah, it was, the work side of my life was pretty much just a continuation really. Um, but then obviously, you know, there's the other stresses of, uh, the lockdowns, you know, not being able to do the social stuff. When you work from home, you need that perspective. If you know what I mean, you need that like outside influence from your friends and your family and things like that.</p><p>So, yeah, while it's been business as usual on the coding side of things, um, it's been a little bit stressful on them.</p><p>Pete: Yeah. Yeah. That's a fair call. I mean, I really liked running anyway, but like I, because I worked from home that I was doing that before COVID I just, yeah. I like running and cycling, and like making sure I'm going outside, uh, helps a lot.</p><p>So yeah, definitely like even developers don't want to be inside a lot. Well maybe they do, but it's not very healthy.</p><p>Tom: Exactly. I think, I think I thought that I would cope with it, like really well, just because of what you said before, like just business as usual, but I didn't know that, you know, missing out on the gym and things like that, it definitely has an effect, um, you know, on your coding and things like that, too.</p><p>Pete: Yeah, definitely. I stay as well. It's kind of like a trope that on Twitter people will be like, oh, I was stuck on this bug for hours. The next day I woke up and then it's like, oh yeah, I fixed it in two seconds. So it's like, yeah, it's good to take a break. Definitely. Definitely. So yeah, you don't have a CS degree or anything like that?</p><h2 id="how-did-you-learn-to-code">How did you learn to code?</h2><p>Tom: Well, let's go about right at the beginning, actually. So I can remember when I was about 13, 14, my mum and dad bought a Packard bell PC. I think it must've cost the earth back then, like five grand or something. Um, you know, with a 56 K modem and all that.</p><p>And I just became like kind of obsessed with the internet and building websites and GeoCities and all that kind of stuff. And I think you had like some small options where you could like customize. And I used to like make banners in photo shop and things like that. And then I progressed then to an after school course.</p><p>And so when I was doing my GCSEs (English high school exams), when I was like 15, I did an afterschool course. And that's like the first coding experience that I had. And then I went to university and I actually started, um, multimedia and communication design. So it's not a CS degree, but it was more like videography and design and things.</p><p>But then I kind of got reintroduced to coding again while I was there, because we had like a free reign module where we could pretty much do whatever we wanted. And I ended up building a website for my uncle's band in WordPress. I was about 20 then 20, 21, something like that.</p><p>And that ended up being my, like part of my one sixth. You know the credit for my degree. Um, and then, yeah, I just continued with WordPress and stuck with it ever since, and just continued on my coding journey into JavaScript and other languages.</p><p>Pete: Yeah, that's awesome. And like, I mean, I think what's interesting about you is that you've built up this freelance business over the years and you've sort of just like taken your own path.</p><p>Tom: I've not worked for someone else. I think that's like really attractive to lots of people because quite a lot of people don't want to work the 9-5 or this kind of option is not so secure as it used to be.</p><h2 id="pete-so-do-you-have-any-tips-for-like-if-someones-just-starting-out-how-they-can-get-their-first-freelance-clients">Pete: So do you have any tips for like, if someone's just starting out how they can get their first freelance clients?</h2><p>Yeah, I think, um, it's probably the harder route to take if I'm being honest. If you know, not getting a job first and some real world experience, um, instead of just going straight into it, like what I did, but I mean, the, the first tip I have is to learn to be a good marketer, as well as being a good coder.</p><p>Because being a good coder is not enough. If you want him to go freelance, you need to have business skills and marketing skills too. So definitely think about, um, you know, reading books on the subject. That's what I did a lot of, a lot of research into marketing, how to position yourself and things like that because without that it's going to be really difficult to go down the path of, you know, straight into freelance without having any contacts or anything like that from previous jobs.</p><h2 id="pete-yeah-no-worries">Pete: Yeah, no worries. </h2><h2 id="do-you-know-off-the-top-of-your-head-any-like-any-books-that-you-can-suggest-people-check-out-for-marketing">Do you know off the top of your head, any like any books that you can suggest people check out for marketing?</h2><p>Tom: I mean, Seth Goden stuff's really good. He's got about four or five out there: Purple Cow's a good one. It's kind of about how to differentiate yourself, basically and to relate that kind of back to my experience, that's what I did with the WordPress stuff. Obviously WordPress is huge now, but 12 years ago, it wasn't quite as big.</p><p>I just used to advertise myself as a WordPress only developer. And that's kind of how I got the leads coming in through that speciality. So, yeah. Um, Seth Godin's, stuff's really good on marketing.</p><p>Pete: Yeah. Nice one. Yeah. I think I've noticed that definitely from recruiters on LinkedIn about, you know, positioning in general, because they've said, I remember seeing someone recently say, you know, if they're looking to fill a role, they'll look on LinkedIn for people that are like a JavaScript developer or React developer or, you know, a specialty. </p><p>So if you just put on LinkedIn, “I'm a developer”, then it's just like, well, what kind of a developer? So, yeah, I think definitely like being more specific, um, positioning. Yeah. It's really smart because it's like, you can like, yeah. Pick your niche kind of.</p><p>Tom: Yeah, definitely. I think if you just advertise yourself as a web developer only, you're just going to get lost in a sea of other candidates and that's just the truth. You know, it's really hard for people to find you, if you don't, give any specificity in what you actually do or what you want to.</p><p>And it just makes the whole game a lot harder if you don't pick something that, you know, people can find you by.</p><p>Pete: Yeah. That makes a lot of sense. And yeah, I think as well, your point about marketing is really good because I think, you know, you can be like a really great developer, but if you, if you're talking to a client and you don't know how to sell or you don't know how to like explain, or if you say something like really complex, like if you go into a cafe and say like, oh,</p><p>“I'm going to make a headless CMS” , people will be like, “well, what what's that?”</p><p>So I think it's good to be able to like talk in a way that, you know, your clients can understand.</p><p>Tom: Definitely you need to be personable as well, like with your marketing and be able to break down, you know, like complex technical things into like simpler terms. </p><p>And, and that's like, that's quite a hard skill to learn, really. You know, when you've got all the acronyms and things that you, you know, like in the back of your hand, but for people that are running like a cafe in your example, it's irrelevant to them.</p><p>They just want the website done in the best possible way. And they want to come to you as the expert to put the best technology in place. That's fine.</p><p>Pete: Yeah, absolutely. I was wondering, you've talked quite a lot on pricing projects. And again, there's a few different schools of thoughts, but there's some ways where you can like price per the hour, price per day, or just price for the project.</p><h2 id="so-lets-say-im-going-to-make-a-website-for-a-cafe-im-going-to-just-start-with-adopting-project-price-pricing-so-im-just-wondering-what-are-the-advantages">So let's say I'm going to make a website for a cafe. I'm going to just start with adopting project price pricing. So I'm just wondering, what are the advantages?</h2><p>Tom: Yeah, I think with project pricing, like the incentives of you and the client are just way more aligned from the off.</p><p>So what I mean by that is the client knows exactly what they're going to get and what it's going to cost before basically. If you are agreeing like an hourly rate, then really what's the incentive for the programmer to work fast. There isn't one. And I just think it starts things off on a really bad footing.</p><p>And I just don't think it's good business, doing hourly billing. Whereas let's say if a coffee shop wanted, you know, a WordPress website with a custom design, whatever, and I say, it's going to cost five grand. Then they know what their financial commitment is right there. So it just makes life easier.</p><p>In my experience, there's less things to worry about, you know, mid project. You don't have to go back and ask for more money, which I don't like doing. Um, and you know, it's just, it's just nice to give the client an exact figure on what their outcome's going to cost. And I just think it's just a whole way better than doing things and just like guessing with estimates and things like.</p><p>Pete: Yeah, when you explain it, like, that really makes sense.</p><p>I was just wondering, because it's project-based, I guess you have to be like really specific about the scope of the project. So it doesn't become so that they don't take advantage of you.</p><p>Tom: Yeah, you need a really specific scope before you'll give a price. And the other thing that I used to do is either that can come from the client themselves, or if they don't have, um, you know, a precise scope, then I offered to do that with them beforehand, you know pre project. </p><p>So what I would say is, um, look, if you've not got a scope that we can fix and we can agree a price on, then I'll do a pre project with you far for X amount. And we'll work on that together, which will then enable me to give you that fixed price accurately afterwards. So that's how you would do it to not get taken advantage of from the developer side.</p><p>Pete: Yeah. Awesome. I mean, because of the rise of things like Wix and Squarespace and things like that, I mean, what happens, like if you're talking to a client and maybe you're making a pitch and someone's just like, “ah, you know, I might just make it in Wix” or something like that.</p><h2 id="i-mean-is-it-just-like-a-client-you-want-to-avoid-or-like-how-would-you-handle-that-situation">I mean, is it just like a client you want to avoid or like, how would you handle that situation?</h2><p>Tom: Yeah. I mean, first I try not to get into negotiations with someone like that in the first. So I would try and pre qualify before I got on a call or into a meeting. I'd try and talk about budget really early on.</p><p>I try and talk about what I specifically offer, which is custom websites, not, theme based stuff, or page builder stuff. So then that kind of pre-qualified someone before you spend a lot of time in meetings and things like. </p><p>But if I did end up in the meeting that I would just thank them for the time and say, I don't think that there's a good, there's a good fit for my services and, and your project, unfortunately. And then I just try and recommend them to someone that I know that would specialize in the thing that they do.</p><p>Pete: Yeah, that makes a lot of sense.</p><p>I was curious about what your thinking around that, because I did see like an exchange around that kind of area - sometimes like if someone's not going to be a good fit, I mean, you can save yourself a lot of time and hassle if you're like, okay.</p><p>Like, “I don't want to have to do this project, which is going to be really cheap”</p><p>Tom: I guess, personally, and you get back more of what you accept as well. So the more of the clients who think that they could just do it on Wix that you accept, the more of them that you will get that, you know, in return, you know... you've got to put some markers down somewhere.</p><p>It's part of your positioning. Really. You've got to make like a deal with yourself that that's just not your client base and you accept that, you know? And then just keep your foot down basically when the negotiations do come up. Yeah. That's fun.</p><h2 id="pete-so-how-did-you-get-clients-at-the-moment">Pete: So how did you get clients at the moment?</h2><h2 id="are-you-actively-kind-of-you-know-pitching-your-services-to-people">Are you actively kind of, you know, pitching your services to people?</h2><p>Tom: Yeah, so I've never really done much outbound stuff. It's all been inbound. And that was kind of by design right from the beginning. Um, so like one of the main things obviously is just doing good work.</p><p>And then you will get, you'll get word of mouth coming in and repeat business. And like those two things, you can build a successful freelance business on alone. Um, but yeah, my primary tactic has been organic SEO through my personal website. So I've got two or three landing pages set up with, you know, really specific terms relating to my services.</p><p>Yeah. A lot of traffic. Um, so some weeks, you know, I'm getting like one or two leads per day from that. So that's always been my constant supply of new prospects coming in, um, aside from, you know, word of mouth and the longer that you do things, you know, the network gets bigger on it, you know, it grows and grows over time.</p><p>So yeah. They're all inbound on my side.</p><h2 id="pete-okay-yeah-thats-awesome-thats-really-good-do-you-have-any-quick-like-seo-tips-for-those">Pete: Okay. Yeah. That's awesome. That's really good. Do you have any quick, like SEO tips for those?</h2><p>Tom: Yeah, I think again, it's more like going specific again. So instead of making a page that described yourself as “I'm a freelance web developer” go like one deeper or even two deeper and like “freelance WordPress developer” was one of the things that I targeted, but obviously now that's just too saturated to try and target.</p><p>And I'm probably going too far with back links and things, but, you know, if you want it to say, if you're a JavaScript developer, you know, target React or even a vertical as well, like startups or something like that. Try and be more specific in what you're offering on your landing pages. And you've got a lot better chance of getting SEO traction.</p><h2 id="pete-yeah-that-makes-a-lot-sense-i-know-that-youre-a-big-supporter-of-the-idea-of-building-an-audience-and-getting-more-work-that-way-can-you-talk-us-through-that">Pete: Yeah. That makes a lot sense. I know that you're a big supporter of the idea of building an audience and getting more work that way. Can you talk us through that.</h2><p>Tom: Yeah, sure. I think, the audience that I'm building is kind of not really to get more freelance work it's to really help other people in the freelance game.</p><p>So it's a little bit different, but I think that the plan works either way. You know, I think, I mean, I mentor a lot of freelancers as well. And one of the tactics that we've talked about is to, you know, make friends with freelancers because you might get their overflow work and things like that.</p><p>So there's a lot of benefits to having an audience. And I think it's a worthwhile investment for freelancers that are looking to get more work or perhaps people like me who are looking to, um, create educational products and things like that.</p><p>Pete: Yeah, that makes a lot of sense. And I think like, yeah, I find over the last couple of years building up nocsdegree.com , that's improved my network massively. So yeah, it's definitely, always a good thing to know more people and everything.</p><h2 id="can-you-tell-us-about-some-of-the-educational-products-that-youve-been-selling-on-gumroad">Can you tell us about some of the educational products that you've been selling on Gumroad?</h2><p>Tom: Yeah, sure. Um, so I started doing this about, um, 11, 12 months ago now.</p><p>Um, and I just thought, how can I kind of like productize my experience basically. And, there seems to be a lot of like programming resources. But not so much like how to freelance the business of freelancing marketing and things like that. So, yeah, I just started started with a free one called 10 Steps to Becoming a Better Freelancer and basically what that one is, is just my manifesto or my 10 commandments if you want to call them that, of how I built up my freelance career over the years and what I feel is important for freelancers. So that was the first one that I released about a year ago, 11 months ago or something like that. And then, um, a few months after that I did, um, I had a viral thread.</p><p>I don't know if you saw it about freelance projects? And it went like crazy viral – I think it had like, sort of like two and a half million impressions. So, I wrote my second ebook about, you know, just, just fleshing out that thread, basically, expanding on it quite a lot.</p><p>Because obviously people liked the content. And then after that in January of this year, I released my first video class, which is the Personal Website Playbook, which is kind of like what we touched on before, like how to get leads, opportunities and revenue and building a personal website with multiple revenue streams, whether that be, you know, services, products, mentorship, and blogging and things like that.</p><p>Pete: Yeah. That's magic. It's so good to be able to productize.</p><p>And I think as well, I mean, I made like an ebook on imposter syndrome and I made that as a kind of freebie for people to sign up to my newsletter. Yeah, my conversions have gone through the roof since then. So you don't even need to be charging, you can just...let's say lots of people build up really big lists with resources for developers on that. And then obviously you can use that if you're launching a business, launching paid products.That's really useful.</p><p>Tom: Yeah, that's kind of like what the tactic was with the 10 Steps to Becoming a Better Freelancer in the beginning. I just wanted to get something out there, free for people. But also use it was to build my mailing list. I think I've got like four and a half thousand people have downloaded that. So it's a pretty good start. And then obviously any other products that I do release that after they're likely to be interested in them too.</p><p>Pete: Yeah, it's a really good tactic for sure. Yeah, definitely. Just last couple of days, I've just been telling everyone I know who has a newsletter, “give something away for free, like people like free stuff” and that's like a really good way to get people on your list. And then yeah, it builds from there.</p><h2 id="pete-i-know-that-youre-really-big-on-the-kind-of-headless-cms-for-wordpress">Pete: I know that you're really big on the kind of headless CMS for WordPress. </h2><p></p><h2 id="kind-of-like-a-lot-of-people-are-saying-its-the-future-for-wordpress">Kind of like a lot of people are saying it's the future for WordPress. </h2><p></p><h2 id="can-you-explain-what-that-is-for-people-and-why-thats-going-to-be-the-future">Can you explain what that is for people and why that's going to be the future.</h2><p>Tom: Yeah. Sure. So like we have like this JAMstack headless approach now in web development where we're kind of splitting everything off into like API driven microservices and things like that.</p><p>And relating that to my experience with WordPress, I think WordPress has kind of got that perception by a lot of people that it is quick, cheap, easy, free, and things like that. Whereas it kind of gets discounted from solving these more advanced digital problems. If you know what I mean? I think that that's a bit of a bad take really, because WordPress is super extendable, super flexible, and I've been solving hard problems with it for 12 years.</p><p>So, and anyway, to relate it back to the headless stuff, like I really believe that, um, you know, JavaScript is just going to take over. It already is, you know, um, React, Vue, all these new frontend technologies, you know, next JS. It just gives you a way to primarily like build with really nice frameworks.</p><p>It's a modular way of developing. And then the businesses at the end of it get a really fast site, you know, scalable does SEO benefits. There's just a lot going for it, but then you've got this crossover. You've got a lot of people who are so used to WordPress that they don't want to move away from it.</p><p>But they think that these headless technologies are kind of out of their reach, which is not really true because with WordPress, you've got the rest of the API and you can also use WP graph, which is a plugin that you can add, which will give you, you know, a Graph QL data layer on top, which can then be consumed by, you know, a JavaScript framwork to get you all those headless benefits.</p><p>So like a lot of people, I think that headless is going to be the future of WordPress. And it's already started really with the introduction of React to the core, with the block editor and things like that. So I think that JavaScript's just going to get bigger and bigger and bigger, and WordPress is going to be a big part of the future of web development too.</p><p>Pete: Yeah, that's awesome. I mean, I think you're absolutely right. And I'm starting to see things like, neighborhood restaurants and cafes and their websites are built with React, and it's like super fast. And I think like, there's so much potential for kind of like, you know, old, slow sites to really give an amazing experience to the users and be super fast, but in a way that, again, you can still use WordPress.</p><p>So accessible to people and you know, you're not asking like a small business owner to learn React or anything. So I was wondering as well, just kind of like rap up:</p><h2 id="are-there-any-developers-that-you-can-recommend-following-on-twitter">Are there any developers that you can recommend following on Twitter?</h2><p>Tom: Hmm, good one. I mean, I've got a good friend called Gaya Kessler and these, uh, probably the best JavaScript developer that I know, and he does a lot of node and react stuff, and we're working together on a little SaaS products for creators, but it's, um, it's under my hat at the minute. Um, so yeah, definitely give Gaia a follow.</p><p>He's <a href="https://twitter.com/GayaKessler?ref=nocsdegree.com">@GayaKessler</a> on Twitter. So, yeah, I want to go with one that's not, not an obvious one. So I think he's only got two or 3000 followers, but yeah, he's, he's a great guy and an awesome developer.</p><p>Pete: Nice one, nice one. And yeah, it's always good when it's people aren't just super famous or anything.</p><h2 id="do-you-have-any-like-favorite-tech-podcasts-to-listen-to-it">Do you have any like favorite tech podcasts to listen to it?</h2><p>Tom: Tech podccasts? I mean, I more listen to like entrepreneurial stuff and I'll listen to like My First Million. The All In podcast, pretty good with all the VC guys. Um, so yeah, that would be my two and obviously the Tim Ferriss show is always pretty good.</p><p>Pete: Yeah. Awesome. Final question: </p><h2 id="whats-your-favorite-site-for-people-learning-to-code">What's your favorite site for people learning to code.</h2><p>Tom: Hmm. I always try and point people to like free code camp because I just think it's, you know, obviously it's free and it's got like an exhaustive list of different courses and things like that. So anyone looking to start and doesn't want to spend like tons of tons of money, I would definitely start there.</p><p>Pete: Yeah, it's really popular advice. Obviously tons of resources. I was just wondering as well, where can people find out more about you?</p><p>Tom: Cool. Yeah. So, um, the best place to get me is on Twitter. I'm pretty active on there.</p><p>So I'm at @tom_hirst. And if you want to just find out a bit more about my story and links to my products and things like that, you can go to Tomhirst.com/about</p><p>Pete: Awesome. Well, thanks again for the interview. And it was awesome also to have your text interview a little while ago on nocsdegree.com.</p><p>Thanks for sharing your time with us again, and good luck with everything on your projects.</p><p>Tom: No worries. Pete, thanks for having me.</p><p>Pete: No worries. Cheers.</p>
+    </article>
+
+          <div class="post-tags content-width">
+        <a href="../tag/freelance-web-developer/index.html" >Freelance web developer</a>
+        <a href="../tag/podcast/index.html" >Podcast</a>
+    </div>
+
+        <div class="social-share content-width m-b-xl">
+  <a class="social-share__item twitter js-share" target="_blank"
+      href="https://twitter.com/share?text=Pricing%20freelance%20projects%20-%20an%20interview%20with%20Tom%20Hirst&amp;url=https://www.nocsdegree.com/pricing-freelance-projects-tom-hirst/"
+      title="Share on Twitter" aria-label="Share on Twitter">
+    <i class="icon icon-twitter icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-twitter" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M22 4.01c-1 .49 -1.98 .689 -3 .99c-1.121 -1.265 -2.783 -1.335 -4.38 -.737s-2.643 2.06 -2.62 3.737v1c-3.245 .083 -6.135 -1.395 -8 -4c0 0 -4.182 7.433 4 11c-1.872 1.247 -3.739 2.088 -6 2c3.308 1.803 6.913 2.423 10.034 1.517c3.58 -1.04 6.522 -3.723 7.651 -7.742a13.84 13.84 0 0 0 .497 -3.753c-.002 -.249 1.51 -2.772 1.818 -4.013z" />
+</svg>
+
+
+
+</i>    <span>Tweet</span>
+  </a>
+  <a class="social-share__item facebook js-share" target="_blank"
+      href="https://www.facebook.com/sharer.php?u=https://www.nocsdegree.com/pricing-freelance-projects-tom-hirst/"
+      title="Share on Facebook" aria-label="Share on Facebook">
+    <i class="icon icon-facebook icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-facebook" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3" />
+</svg>
+
+
+
+</i>    <span>Share</span>
+  </a>
+  <a class="social-share__item linkedin js-share" target="_blank"
+      href="https://www.linkedin.com/shareArticle?mini=true&url=https://www.nocsdegree.com/pricing-freelance-projects-tom-hirst/&title=Pricing%20freelance%20projects%20-%20an%20interview%20with%20Tom%20Hirst&summary=Pricing%20freelance%20projects%20-%20an%20interview%20with%20Tom%20Hirst"
+      title="Share on Linkedin" aria-label="Share on Linkedin">
+    <i class="icon icon-linkedin icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-linkedin">
+  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+  <rect x="2" y="9" width="4" height="12"></rect>
+  <circle cx="4" cy="4" r="2"></circle>
+</svg>
+</i>    <span>Share</span>
+  </a>
+  <a class="social-share__item mail"
+      href="mailto:?subject=Pricing%20freelance%20projects%20-%20an%20interview%20with%20Tom%20Hirst&body=https://www.nocsdegree.com/pricing-freelance-projects-tom-hirst/&nbsp;Pricing%20freelance%20projects%20-%20an%20interview%20with%20Tom%20Hirst"
+      title="Share by email" aria-label="Share by email">
+    <i class="icon icon-mail icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-mail" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <rect x="3" y="5" width="18" height="14" rx="2" />
+  <polyline points="3 7 12 13 21 7" />
+</svg>
+</i>    <span>Email</span>
+  </a>
+  <button class="copy-link copy js-copy-link" data-url="https://www.nocsdegree.com/pricing-freelance-projects-tom-hirst/"
+      title="Copy to clipboard" data-label="Copied!" aria-label="Copy to clipboard">
+    <i class="icon icon-copy icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <rect x="8" y="8" width="12" height="12" rx="2" />
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2" />
+</svg>
+</i>    <span>Copy</span>
+  </button>
+</div>
+
+
+        <div class="content-width author-info">
+          <span class="section-title text-10 m-b uppercase">About the author</span>
+
+            <div class="author-card in-post m-b-xl author-pete">
+  
+    <a href="../author/pete/index.html">
+      <figure class="author-card__profile">
+        <picture class="">
+  <source 
+    data-srcset="/content/images/size/w100/format/webp/2025/04/6OWozP8j_400x400-5.jpg 100w,/content/images/size/w300/format/webp/2025/04/6OWozP8j_400x400-5.jpg 300w,/content/images/size/w600/format/webp/2025/04/6OWozP8j_400x400-5.jpg 600w,"
+    data-sizes="auto"
+    type="image/webp"
+  >
+  <img class="lazyload author-card__img"
+    data-srcset="/content/images/size/w100/2025/04/6OWozP8j_400x400-5.jpg 100w,/content/images/size/w300/2025/04/6OWozP8j_400x400-5.jpg 300w,/content/images/size/w600/2025/04/6OWozP8j_400x400-5.jpg 600w,"
+    srcset="../content/images/size/w30/2025/04/6OWozP8j_400x400-5.jpg"
+    data-sizes="auto"
+    data-src="/content/images/size/w100/2025/04/6OWozP8j_400x400-5.jpg"
+    src="../content/images/size/w30/2025/04/6OWozP8j_400x400-5.jpg"
+    alt="Pete Codes"
+    
+  >
+</picture>      </figure>
+    </a>
+
+  <div class="author-card__content flex-1 has-image">
+    <h2 class="author-card__name"><a href="../author/pete/index.html">Pete Codes</a></h2>
+    
+    <p class="author-card__bio">Hey, I&#x27;m Pete and the creator of this site. 
+
+I am a self-taught web developer and I&#x27;m based in Edinburgh, Scotland. </p>
+    
+    <div class="author-card__info flex flex-cc">
+
+      <ul class="author-card__social  has-twitter has-website">
+          <li>
+            <a href="https://x.com/petecodes" class=""
+              title="Twitter" aria-label="Twitter"
+              target="_blank" rel="noopener noreferrer">
+              <i class="icon icon-twitter icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-twitter" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M22 4.01c-1 .49 -1.98 .689 -3 .99c-1.121 -1.265 -2.783 -1.335 -4.38 -.737s-2.643 2.06 -2.62 3.737v1c-3.245 .083 -6.135 -1.395 -8 -4c0 0 -4.182 7.433 4 11c-1.872 1.247 -3.739 2.088 -6 2c3.308 1.803 6.913 2.423 10.034 1.517c3.58 -1.04 6.522 -3.723 7.651 -7.742a13.84 13.84 0 0 0 .497 -3.753c-.002 -.249 1.51 -2.772 1.818 -4.013z" />
+</svg>
+
+
+
+</i>            </a>
+          </li>
+          <li>
+            <a href="https://www.petecodes.io" class=""
+              title="Website" aria-label="Website"
+              target="_blank" rel="noopener noreferrer">
+              <i class="icon icon-link icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5" />
+  <path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5" />
+</svg>
+
+
+
+</i>            </a>
+          </li>
+      </ul>
+    </div>
+  </div>
+</div>        </div>
+  </div>
+
+
+
+
+<div class="container wrapper flex flex-wrap gap-lg m-b-lg">
+  
+          <div class="related-posts radius-double p-lg flex-1 self-align-start">
+        <span class="section-title sm m-b uppercase">Read next</span>
+        <div class="post-list m-b-sm">
+            <a class="post-list-item" href="../benefits-of-learning-to-code-self-taught-programmer/index.html">
+              <h3 class="post-list-item__title">The benefits of learning to code from a self taught programmer</h3>
+              <i class="icon icon-chevron-right">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-chevron-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+   <polyline points="9 6 15 12 9 18"></polyline>
+</svg>
+</i>            </a>
+            <a class="post-list-item" href="../animation-lead-developer/index.html">
+              <h3 class="post-list-item__title">From Animation Degree To Lead Vue Developer</h3>
+              <i class="icon icon-chevron-right">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-chevron-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+   <polyline points="9 6 15 12 9 18"></polyline>
+</svg>
+</i>            </a>
+            <a class="post-list-item" href="../beer-sales-to-code/index.html">
+              <h3 class="post-list-item__title">From beer sales to writing code for a living</h3>
+              <i class="icon icon-chevron-right">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-chevron-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+   <polyline points="9 6 15 12 9 18"></polyline>
+</svg>
+</i>            </a>
+            <a class="post-list-item" href="../self-taught-freelancer-developer-tips/index.html">
+              <h3 class="post-list-item__title">A self-taught freelancer developer shares his tips</h3>
+              <i class="icon icon-chevron-right">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-chevron-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+   <polyline points="9 6 15 12 9 18"></polyline>
+</svg>
+</i>            </a>
+            <a class="post-list-item" href="../teacher-to-software-developer-nfts/index.html">
+              <h3 class="post-list-item__title">From teacher to software developer making NFTs</h3>
+              <i class="icon icon-chevron-right">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-chevron-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+   <polyline points="9 6 15 12 9 18"></polyline>
+</svg>
+</i>            </a>
+        </div>
+      </div>
+</div>
+
+
+    </main>
+
+          <section class="container wrapper section cta m-b-0 is-post" >
+      <div class="cta__inner radius-double is-rel w-100 p-t-lg p-b-lg">
+        <div class="cta__content flex flex-col is-rel z-index-1">
+          <h2 class="cta__title">Get into tech without a CS degree</h2>
+          <p id="cta-input-label" class="cta__description opacity-075">Read 200+ interviews with self-taught and bootcamp-trained developers</p>
+          
+              <form class="subscribe-form" 
+  data-members-form="signup" data-style="inline-joined">
+  <input data-members-email class="" 
+    type="email" autocomplete="email" placeholder="Your email address" 
+    aria-labelledby="cta-input-label" required> 
+  <button class="btn btn--brand btn--gradient uppercase" type="submit">
+    <span>Subscribe</span>
+  </button>
+  <div class="msg-success">Great! Check your inbox and click the link.</div>
+  <div class="msg-error">Sorry, something went wrong. Please try again.</div>
+</form>        </div>
+        
+      </div>
+    </section>
+      
+      <footer class="footer">
+  <div class="container wrapper">
+    <div class="row m-b">
+      <div class="col-xs-12 col-md-4">
+        <div class="footer__brand flex items-center">
+            <picture class="">
+  <source 
+    data-srcset="/content/images/size/w300/format/webp/2021/10/180x41.png 300w,"
+    data-sizes="auto"
+    type="image/webp"
+  >
+  <img class="footer__logo m-r lazyload"
+    data-srcset="/content/images/size/w300/2021/10/180x41.png 300w,"
+    srcset="../content/images/size/w30/2021/10/180x41.png"
+    data-sizes="auto"
+    data-src="/content/images/size/w100/2021/10/180x41.png"
+    src="../content/images/size/w30/2021/10/180x41.png"
+    alt="Get into tech without a CS degree"
+    
+  >
+</picture>        </div>
+
+        <div class="footer__description" id="footer-input-label">
+          Read 200+ interviews with self-taught and bootcamp-trained developers
+        </div>
+
+              <form class="subscribe-form radius-rounded m-b" 
+  data-members-form="subscribe" data-style="inline-joined">
+  <input data-members-email class="w-100 radius-rounded" 
+    type="email" autocomplete="email" placeholder="Your email address" 
+    aria-labelledby="footer-input-label" required> 
+  <button class="btn btn--primary radius-rounded" type="submit">
+    <span>Subscribe</span>
+  </button>
+  <div class="msg-success">Great! Check your inbox and click the link.</div>
+  <div class="msg-error">Sorry, something went wrong. Please try again.</div>
+</form>      </div>
+
+      <div class="col-xs-12 col-md-4 m-b footer-nav">
+        <span class="fw-700 m-b-sm display-block text-acc">Navigation</span>
+        <div class="grid col-2">
+          <ul class="nav">
+    <li class="nav-home" 
+      data-label="Home" data-length="4">
+      <a href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">
+        <span>Home</span>
+      </a>
+    </li>
+    <li class="nav-jobs" 
+      data-label="Jobs" data-length="4">
+      <a href="https://www.nocsdegree.com/jobs-newsletter/">
+        <span>Jobs</span>
+      </a>
+    </li>
+    <li class="nav-sponsor" 
+      data-label="Sponsor" data-length="7">
+      <a href="../sponsor-no-cs-degree/index.html">
+        <span>Sponsor</span>
+      </a>
+    </li>
+    <li class="nav-about" 
+      data-label="About" data-length="5">
+      <a href="../about/index.html">
+        <span>About</span>
+      </a>
+    </li>
+</ul>
+
+            <ul class="nav secondary submenu">
+    <li class="nav-about" 
+      data-label="About" data-length="5">
+      <a href="../about/index.html">
+        <span>About</span>
+      </a>
+    </li>
+    <li class="nav-blog" 
+      data-label="Blog" data-length="4">
+      <a href="../blog/index.html">
+        <span>Blog</span>
+      </a>
+    </li>
+    <li class="nav-contact" 
+      data-label="Contact" data-length="7">
+      <a href="../contact/index.html">
+        <span>Contact</span>
+      </a>
+    </li>
+    <li class="nav-privacy-policy" 
+      data-label="Privacy policy" data-length="14">
+      <a href="../privacypolicy/index.html">
+        <span>Privacy policy</span>
+      </a>
+    </li>
+    <li class="nav-terms-and-conditions" 
+      data-label="Terms and Conditions" data-length="20">
+      <a href="../terms-and-conditions/index.html">
+        <span>Terms and Conditions</span>
+      </a>
+    </li>
+    <li class="nav-advertiser-terms-and-conditions" 
+      data-label="Advertiser terms and conditions" data-length="31">
+      <a href="../advertiser-terms-and-conditions/index.html">
+        <span>Advertiser terms and conditions</span>
+      </a>
+    </li>
+    <li class="nav-pete-codes-limited-registered-in-scotland-company-number-sc786142-cowan-partners-60-constitution-street-edinburgh-lothian-scotland-eh6-6rr" 
+      data-label="Pete Codes Limited. Registered in Scotland. Company number: SC786142, Cowan &amp; Partners, 60 Constitution Street, Edinburgh, Lothian, Scotland, EH6 6RR" data-length="149">
+      <a href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">
+        <span>Pete Codes Limited. Registered in Scotland. Company number: SC786142, Cowan &amp; Partners, 60 Constitution Street, Edinburgh, Lothian, Scotland, EH6 6RR</span>
+      </a>
+    </li>
+</ul>
+        </div>
+      </div>
+
+      <div class="col-xs-12 col-sm-6 col-md-2 m-b">
+              <span class="fw-700 m-b-sm display-block text-acc">Resources</span>
+              <ul class="nav">
+                  <li><a href="../tag/coding-bootcamp/index.html">Coding bootcamp</a></li>
+                  <li><a href="../tag/self-taught-web-developer/index.html">Self Taught Web Developer</a></li>
+                  <li><a href="../tag/entrepreneurs-who-code/index.html">Entrepreneurs who code</a></li>
+                  <li><a href="../tag/six-figure-salary/index.html">Six figure salary</a></li>
+              </ul>
+      </div>
+
+      <div class="col-xs-12 col-sm-6 col-md-2 m-b">
+        <span class="fw-700 m-b-sm display-block text-acc">Social</span>
+        <div class="social-links flex flex-col">
+            <a href="https://www.facebook.com/nocsdegreedotcom" class="facebook" aria-label="Facebook"><i class="icon icon-facebook icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-facebook" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3" />
+</svg>
+
+
+
+</i><span>Facebook</span></a>
+
+  <a href="https://x.com/nocsdegree" class="twitter" aria-label="Twitter"><i class="icon icon-twitter icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-twitter" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M22 4.01c-1 .49 -1.98 .689 -3 .99c-1.121 -1.265 -2.783 -1.335 -4.38 -.737s-2.643 2.06 -2.62 3.737v1c-3.245 .083 -6.135 -1.395 -8 -4c0 0 -4.182 7.433 4 11c-1.872 1.247 -3.739 2.088 -6 2c3.308 1.803 6.913 2.423 10.034 1.517c3.58 -1.04 6.522 -3.723 7.651 -7.742a13.84 13.84 0 0 0 .497 -3.753c-.002 -.249 1.51 -2.772 1.818 -4.013z" />
+</svg>
+
+
+
+</i><span>Twitter</span></a>
+
+<a href="https://www.nocsdegree.com/rss" class="rss" aria-label="RSS"><i class="icon icon-rss icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-rss" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <circle cx="5" cy="19" r="1" />
+  <path d="M4 4a16 16 0 0 1 16 16" />
+  <path d="M4 11a9 9 0 0 1 9 9" />
+</svg>
+
+
+
+</i><span>RSS</span></a>
+
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="footer__copy">
+        <span>&copy;2026&nbsp;<a href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">Get into tech without a CS degree</a>.</span>
+        <span>Published with&nbsp;<a href="https://ghost.org">Ghost</a>&nbsp;&&nbsp;<a href="https://brightthemes.com/themes/rinne/">Rinne</a>.</span>
+      </div>
+
+      <div class="color-scheme flex flex-cc radius-half">
+  <div class="color-scheme-symbol">
+    <span class="accent-bg"></span>
+  </div>
+  <select class="color-scheme-select radius-half js-color-scheme-select" aria-label="Change color scheme">
+    <option value="system" selected>System</option>
+    <option value="light">Light</option>
+    <option value="dark">Dark</option>
+  </select>
+  <i class="icon icon-select">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-select" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M17 8.517L12 3 7 8.517M7 15.48l5 5.517 5-5.517"></path>
+</svg>
+
+
+
+</i></div>    </div>
+
+  </div>
+</footer>
+
+    <dialog class="notification">
+  <i class="icon icon-success notification-icon">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-circle-check" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M9 12l2 2l4 -4" />
+</svg>
+
+
+
+</i>  <i class="icon icon-error notification-icon">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-alert-octagon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M8.7 3h6.6c.3 0 .5 .1 .7 .3l4.7 4.7c.2 .2 .3 .4 .3 .7v6.6c0 .3 -.1 .5 -.3 .7l-4.7 4.7c-.2 .2 -.4 .3 -.7 .3h-6.6c-.3 0 -.5 -.1 -.7 -.3l-4.7 -4.7c-.2 -.2 -.3 -.4 -.3 -.7v-6.6c0 -.3 .1 -.5 .3 -.7l4.7 -4.7c.2 -.2 .4 -.3 .7 -.3z" />
+  <line x1="12" y1="8" x2="12" y2="12" />
+  <line x1="12" y1="16" x2="12.01" y2="16" />
+</svg>
+
+
+
+</i>  <i class="icon icon-warning notification-icon">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-alert-triangle" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M12 9v2m0 4v.01" />
+  <path d="M5 19h14a2 2 0 0 0 1.84 -2.75l-7.1 -12.25a2 2 0 0 0 -3.5 0l-7.1 12.25a2 2 0 0 0 1.75 2.75" />
+</svg>
+
+
+
+</i>  <p class="notification-msg signup-success">Great! You’ve successfully signed up.</p> 
+  <p class="notification-msg signin-success">Welcome back! You&#x27;ve successfully signed in.</p> 
+  <p class="notification-msg subscribe-success">You&#x27;ve successfully subscribed to Get into tech without a CS degree.</p> 
+  <p class="notification-msg link-expired">Your link has expired.</p> 
+  <p class="notification-msg checkout-success">Success! Check your email for magic link to sign-in.</p> 
+  <p class="notification-msg billing-success">Success! Your billing info has been updated.</p> 
+  <p class="notification-msg billing-cancel">Your billing was not updated.</p> 
+  <button class="notification-close js-notification-close" aria-label="Close" onclick="closeNotification(event.currentTarget.parentNode);">
+    <i class="icon icon-x">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-x" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <line x1="18" y1="6" x2="6" y2="18" />
+  <line x1="6" y1="6" x2="18" y2="18" />
+</svg>
+</i>  </button>
+</dialog>
+
+      
+    
+
+    
+
+      <script>
+    // Copy button
+    const copyBtn = document.querySelector('.js-copy-link');
+    if (copyBtn) {
+      copyBtn.onclick = function(event) {
+        copyToClipboard(event.currentTarget, event.currentTarget.getAttribute('data-url'));
+      }
+    }
+    
+    /** 
+    * Copy to clipboard
+    * @src - source element
+    * @str - string to copy
+    */ 
+    const copyToClipboard = function(src, str) {
+      const el = document.createElement('textarea');
+      el.value = str;
+      el.setAttribute('readonly', '');
+      el.style.position = 'absolute';
+      el.style.left = '-9999px';
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+
+      src.classList.add('has-tooltip');
+      src.setAttribute('data-label', 'Copied!');
+
+      src.onmouseleave = function() { 
+        src.classList.remove('has-tooltip');
+        setTimeout(function(){
+          src.setAttribute('data-label', '');
+        }, 500); 
+      }
+    };
+  </script>
+
+<script>
+  const navItems = document.querySelectorAll('.header .nav:not(.submenu) li, .menu .nav:not(.submenu) li')
+  const allNavItems = document.querySelectorAll('.is-subitem')
+
+  // Remove '-' signs
+  allNavItems.forEach(item => {
+    const itemName = item.querySelector('a span')
+    itemName.innerText = itemName.innerText.slice(1)
+  });
+
+  // Add subitems in place
+  let subMenu, hasItems
+  navItems.forEach((item, index) => {
+    if (item.classList.contains('is-subitem') && !navItems[index - 1].classList.contains('is-subitem')) navItems[index - 1].classList.add('is-mainitem'); 
+    subMenu = item.classList.contains('is-subitem') ? subMenu : document.createElement('ul');
+    if (item.classList.contains('is-subitem')) { 
+      subMenu.appendChild(item)
+      subMenu.classList.add('nav','submenu')
+    } else { 
+      item.appendChild(subMenu)
+    }
+  });
+</script>
+
+  <script>
+    const submenus = document.querySelectorAll('.menu .is-mainitem')
+    const toggle = document.querySelector('[data-toggle-template]');
+
+    submenus.forEach(menu => { 
+      const toggleBtn = toggle.content.cloneNode(true);
+      menu.appendChild(toggleBtn);
+    });
+  </script>
+
+  <script>
+    // Give the parameter a variable name
+    const qsParams = new URLSearchParams(window.location.search);
+    const isAction = qsParams.has('action');
+    const isStripe = qsParams.has('stripe');
+    const success = qsParams.get('success');
+    const action = qsParams.get('action');
+    const stripe = qsParams.get('stripe');
+
+    if (qsParams && isAction) {
+      if (success === "true") {
+        switch (action) {
+          case 'subscribe':
+            openNotification('subscribe-success');
+            break;
+          case 'signup': 
+            openNotification('signup-success');
+            break;
+          case 'signin':
+            openNotification('signin-success');
+            break;
+          default:
+            break;
+        }
+      } else {
+        openNotification('link-expired');
+      }
+    }
+
+    if (qsParams && isStripe) {
+      switch (stripe) {
+        case 'success':
+          openNotification('checkout-success');
+          break;
+        case 'billing-update-success':
+          openNotification('billing-success');
+          break;
+        case 'billing-update-cancel':
+          openNotification('billing-cancel');
+          break;
+        default:
+          break;
+      }
+    }
+
+    /**
+    * Handle Notifications
+    */
+    function openNotification(type) {
+      const notification = document.querySelector('dialog.notification');
+      if (notification) { 
+        notification.setAttribute('data-msg-type', type);
+        notification.show();
+        setTimeout(function(){ closeNotification(notification); }, 3000);
+      }
+    }
+    
+    /**
+    * Clean URI
+    */
+    function clearURI() {
+      window.history.replaceState({}, '', `${window.location.pathname}`);
+    }
+
+    function closeNotification(notification) {
+      notification.close();
+      clearURI();
+      setTimeout(function(){ notification.removeAttribute('data-msg-type') }, 500);
+    }
+  </script>
+
+
+    <script async defer src="https://cdn.simpleanalytics.io/hello.js"></script> 
+<noscript><img src="https://api.simpleanalytics.io/hello.gif" alt="simple analytics"></noscript>
+
+
+<script>
+document.querySelector('.resource-btn-name').textContent = 'All interviews';
+</script>
+  </body>
+</html>

@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en" data-color-scheme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <title>Advertiser terms and conditions</title>
+
+    <meta name="HandheldFriendly" content="True">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta name="theme-color" content="#2a82cd">
+
+
+    <link rel="preload" href="../assets/dist/app.min.js%3Fv=fa0ea3ca48" as="script">
+    <link rel="preload" href="../assets/dist/app.min.css%3Fv=fa0ea3ca48.css" as="style">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+
+    <link rel="preload stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" 
+          as="style" onload="this.onload=null;this.rel='stylesheet'" crossorigin>
+    <style>body { --font-body: 'Figtree', sans-serif; --font-headings: 'Figtree', sans-serif; }</style>
+
+
+
+
+
+
+
+    <script async defer src="../assets/dist/app.min.js%3Fv=fa0ea3ca48"></script>
+
+    <link rel="stylesheet" type="text/css" href="../assets/dist/app.min.css%3Fv=fa0ea3ca48.css">
+
+    <style>
+  :root {
+    --global-max-width: 1320px; /* site max width */
+    --global-content-width: 680px; /* post-content-width */
+    --global-wide-width: 960px; /* site max width */
+    --global-post-hero-content-max-width: 768px;
+    --global-radius: 5px; /* default radius */
+    --global-gallery-gap: 1em; /* Image gallery distance between images */
+    --global-hyphens: none; /* none/auto */
+    --global-header-height: 72px;
+    --global-theme-notifications: visible; /* visible/hidden */
+    --global-progress-bar: visible; /* visible/hidden */
+    --global-content-preview-fading: 0%; /* 50%-100% for fading effect */
+    --global-hero-img-filter: ;
+    --global-scroll-behavior: auto;
+  }
+</style>
+
+<script>
+  let preferredTheme = localStorage.getItem('PREFERRED_COLOR_SCHEME') || `light`;
+  document.documentElement.setAttribute('data-color-scheme', preferredTheme);
+  
+  // Global values needed
+  const themeGlobal = {
+    currentPage: parseInt(''),
+    nextPage: parseInt(''),
+    nextPageLink: '',
+    maxPages: parseInt(''), 
+    lastPage: `` === `` ? true : false,
+    postsPerPage: parseInt('24'),
+    totalPosts: parseInt(''), 
+    scrollPos: 0,
+    imageLightbox: `true` === `true` ? true : false,
+    autoloadResources: false
+  }
+
+  // Calculate contrast & HSL value;
+  function getBrandColorInfo(hexcolor) {
+    // get contrast
+    if (hexcolor.slice(0, 1) === '#') { hexcolor = hexcolor.slice(1); }
+    if (hexcolor.length === 3) { hexcolor = hexcolor.split('').map(function (hex) { return hex + hex;}).join(''); }
+    let r = parseInt(hexcolor.substr(0,2),16), g = parseInt(hexcolor.substr(2,2),16), b = parseInt(hexcolor.substr(4,2),16);
+    let yiq = ((r * 299) + (g * 587) + (b * 114)) / 1000;
+    const colorContrast = (yiq >= 128) ? '#000' : '#fff';
+
+    //get HSL
+    r /= 255, g /= 255, b /= 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    let h, s, l = (max + min)  /  2;  
+    if ( max == min ) { h = s = 0; } else {
+      let d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      switch(max){
+        case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+        case g: h = (b - r) / d + 2; break;
+        case b: h = (r - g) / d + 4; break;
+      }
+      h /= 6;
+    }
+    const colorHSL = [Math.round(h * 360), Math.round(s * 100), Math.round(l * 100)];
+
+    // return
+    return { colorContrast, colorHSL }
+  };
+
+  const brandColor = getBrandColorInfo("#2a82cd");
+  let style = document.createElement('style');
+  style.innerHTML = `:root { 
+    --color-brand-contrast: ${brandColor.colorContrast}; 
+    --color-brand-h: ${brandColor.colorHSL[0]};
+    --color-brand-s: ${brandColor.colorHSL[1]}%;
+    --color-brand-l: ${brandColor.colorHSL[2]}%;
+    --color-brand-hsl: ${brandColor.colorHSL[0]} ${brandColor.colorHSL[1]}% ${brandColor.colorHSL[2]}%;
+  }`
+  document.getElementsByTagName('head')[0].appendChild(style);
+</script>
+
+    
+    
+     
+
+    <meta name="description" content="Terms and conditions for advertisers">
+    <link rel="icon" href="../content/images/size/w256h256/2021/10/symbol-only.png" type="image/png">
+    <link rel="canonical" href="index.html">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="Get into tech without a CS degree">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Advertiser terms and conditions">
+    <meta property="og:description" content="Terms and conditions for advertisers">
+    <meta property="og:url" content="https://www.nocsdegree.com/advertiser-terms-and-conditions/">
+    <meta property="og:image" content="https://www.nocsdegree.com/content/images/2020/07/Header-Interviewees.jpg">
+    <meta property="article:published_time" content="2021-11-02T11:37:46.000Z">
+    <meta property="article:modified_time" content="2025-07-01T10:57:36.000Z">
+    <meta property="article:publisher" content="https://www.facebook.com/nocsdegreedotcom">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Advertiser terms and conditions">
+    <meta name="twitter:description" content="Terms and conditions for advertisers">
+    <meta name="twitter:url" content="https://www.nocsdegree.com/advertiser-terms-and-conditions/">
+    <meta name="twitter:image" content="https://www.nocsdegree.com/content/images/2020/07/Header-Interviewees-1.jpg">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="Pete Codes">
+    <meta name="twitter:site" content="@nocsdegree">
+    <meta name="twitter:creator" content="@petecodes">
+    <meta property="og:image:width" content="826">
+    <meta property="og:image:height" content="650">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Get into tech without a CS degree",
+        "url": "https://www.nocsdegree.com/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.nocsdegree.com/content/images/2021/10/180x41.png",
+            "width": 180,
+            "height": 41
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Pete Codes",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://www.nocsdegree.com/content/images/2025/04/6OWozP8j_400x400-5.jpg",
+            "width": 400,
+            "height": 400
+        },
+        "url": "https://www.nocsdegree.com/author/pete/",
+        "sameAs": [
+            "https://www.petecodes.io",
+            "https://x.com/petecodes"
+        ]
+    },
+    "headline": "Advertiser terms and conditions",
+    "url": "https://www.nocsdegree.com/advertiser-terms-and-conditions/",
+    "datePublished": "2021-11-02T11:37:46.000Z",
+    "dateModified": "2025-07-01T10:57:36.000Z",
+    "description": "\nSTANDARD TERMS AND CONDITIONS OF ADVERTISING\n1.               Definitions and Interpretation\nIn this Agreement, the following words and expressions shall have the\ncorresponding meanings:\n1.1             “Advertisement” means the advertisement(s) and/or Inserts\nsupplied by You to Us for placing in the Company Publication;\n“Agreement” means the Order Communication and these Standard Terms and\nConditions of Advertising;\n“Campaign Period” means the period during which the Advertisement is to be\npub",
+    "mainEntityOfPage": "https://www.nocsdegree.com/advertiser-terms-and-conditions/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.21">
+    <link rel="alternate" type="application/rss+xml" title="Get into tech without a CS degree" href="../rss/index.html">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.65/umd/portal.min.js" data-i18n="true" data-ghost="https://www.nocsdegree.com/" data-key="4f81a7941ac6e177c8ed17a9aa" data-api="https://nocsdegree.ghost.io/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style><script async src="https://js.stripe.com/v3/"></script>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/sodo-search.min.js" data-key="4f81a7941ac6e177c8ed17a9aa" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/main.css" data-sodo-search="https://nocsdegree.ghost.io/" data-locale="en" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/ghost/announcement-bar@~1.1/umd/announcement-bar.min.js" data-announcement-bar="https://www.nocsdegree.com/" data-api-url="https://www.nocsdegree.com/members/api/announcement/" crossorigin="anonymous"></script>
+    <link href="https://www.nocsdegree.com/webmentions/receive/" rel="webmention">
+    <script defer src="../public/cards.min.js%3Fv=fa0ea3ca48"></script>
+    <link rel="stylesheet" type="text/css" href="../public/cards.min.css%3Fv=fa0ea3ca48.css">
+    <script defer src="../public/member-attribution.min.js%3Fv=fa0ea3ca48"></script>
+    <script defer src="../public/ghost-stats.min.js%3Fv=fa0ea3ca48" data-stringify-payload="false" data-datasource="analytics_events" data-storage="localStorage" data-host="https://www.nocsdegree.com/.ghost/analytics/api/v1/page_hit"  tb_site_uuid="06cd2a4d-f611-4996-a33a-2853a20634c0" tb_post_uuid="7d21b191-9bb8-4df3-a092-80bfeaa8ac11" tb_post_type="page" tb_member_uuid="undefined" tb_member_status="undefined"></script><style>:root {--ghost-accent-color: #2a82cd;}</style>
+    <meta name="ahrefs-site-verification" content="ecb142908b90377595a7bf25d2979bee53c8eda371700789cef15a6da70ea790">
+
+<!-- loads more interviews with theme --> 
+<script>themeGlobal.autoloadResources = true</script>
+
+<meta name="ahrefs-site-verification" content="4603482ebb63ae7febaf4943646b4c1e3051e0b5ff7b97e156355f88f6719def">
+<meta name="msvalidate.01" content="174686B2F7876A77A3E8C206D09945F1" />
+<!-- <script async data-uid="b3e0f2df93" src="https://deft-author-9787.ck.page/b3e0f2df93/index.js"></script>   --> 
+<style type="text/css">
+    
+    .btn--brand, .header .signup-link {
+    --text-accent: var(--color-brand-contrast);
+    --bg-accent: #2a82cd;
+}
+    .author-avatar, .post-info__author  {
+        display:none;
+    }
+   
+    .h1 {
+    text-align: center;
+padding-top: 20px;
+    }
+    
+    .feed-image {
+    border: 2px solid #f7f7f7;
+    }
+    
+   .input.formkit-input {
+       border:1px solid black !important;
+    }
+    
+    #joinNewsletterPara {
+        margin: 10px 0px;
+    }
+  
+ .single-meta-item {
+     color:#736d6d;
+    }
+ 
+    h1 {
+         text-transform: capitalize;
+    }
+
+    
+    .site-header .menu-item {
+
+font-size: 16px;
+}
+    [data-form="503b0b99-35c5-11ec-96e5-06b4694bee2a"] .emailoctopus-form input[type=submit] {
+    
+    font-size: 16px;
+    font-weight: 700;
+}
+	
+    #mc-embedded-subscribe {
+        background-color:darkgreen;
+        color:white;
+    }
+    .gh-btn gh-btn-accent {
+        background-color:darkgreen;
+    }
+    
+    .kg-button-card a.kg-btn-accent {
+    background-color: green;
+    color: #fff;
+        width: 205px;
+    height: 70px;
+       justify-content: center;
+        font-weight:600;
+}
+    
+    .inline-container {
+        
+    	background-color:#f7f7f7;
+    	padding: 15px;
+    	border-radius: 15px;
+    }  
+  
+
+   .logo-image {
+height: 40px;
+} 
+    
+    
+.site-header-content {
+    background-color:white;
+    color:black;
+    }
+    
+    .home-template .gh-head.has-cover {
+        background-color:black;
+    }
+   
+.post-template .m-hero {
+display:none;
+}
+
+
+    
+    .single-media {
+        display:none;
+    }
+    
+    .feed-header {
+        display:none;
+    } 
+    
+.form-button {
+  background-color:darkgreen;
+    
+    }
+    
+    .feed-image {
+    width: 320px;
+}
+    
+   #single-cta-link {
+        align-items: center;
+    background-color: darkgreen;
+    
+    color: white;
+    text-decoration: none;
+    font-weight: 800;
+    padding: 10px 20px 8px 20px;
+    border-radius: 0 8px 8px 8px;
+    display: inline-block;
+   
+    font-family:sans-serif;
+       position: fixed;
+       box-shadow: rgb(35 31 32 / 20%) 10px 18px 30px;
+    
+    
+   }
+
+  .hero , .is-home {
+    background-color: white;
+  }
+
+  .btn {
+    background-color:#2a82cd;
+  }
+
+
+
+</style>
+  </head>
+  <body class="page-template page-advertiser-terms-and-conditions " data-hero-image="">
+    
+    
+      <header class="header js-header" data-header="normal">
+  <div class="container wrapper flex is-rel header__inner">
+<a class="header__brand" href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">        <picture class="">
+  <source 
+    srcset="../content/images/size/w300/format/webp/2021/10/180x41.png 300w,"
+    data-sizes="auto"
+    type="image/webp"
+  >
+  <img class="header__logo"
+    data-srcset="/content/images/size/w300/2021/10/180x41.png 300w,"
+    srcset="../content/images/size/w30/2021/10/180x41.png"
+    data-sizes="auto"
+    data-src="/content/images/size/w100/2021/10/180x41.png"
+    src="../content/images/size/w30/2021/10/180x41.png"
+    alt="Get into tech without a CS degree"
+    loading="eager"
+  >
+</picture></a>
+    <nav class="header__menu items-center">
+      <ul class="nav">
+    <li class="nav-home" 
+      data-label="Home" data-length="4">
+      <a href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">
+        <span>Home</span>
+      </a>
+    </li>
+    <li class="nav-jobs" 
+      data-label="Jobs" data-length="4">
+      <a href="https://www.nocsdegree.com/jobs-newsletter/">
+        <span>Jobs</span>
+      </a>
+    </li>
+    <li class="nav-sponsor" 
+      data-label="Sponsor" data-length="7">
+      <a href="../sponsor-no-cs-degree/index.html">
+        <span>Sponsor</span>
+      </a>
+    </li>
+    <li class="nav-about" 
+      data-label="About" data-length="5">
+      <a href="../about/index.html">
+        <span>About</span>
+      </a>
+    </li>
+</ul>
+
+        <div class="header__menu--sub items-center">
+          <button class="header__menu--more is-mainitem" aria-label="Menu"><i class="icon icon-dots">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-dots" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <circle cx="5" cy="12" r="1"></circle>
+  <circle cx="12" cy="12" r="1"></circle>
+  <circle cx="19" cy="12" r="1"></circle>
+</svg>
+</i></button>
+          <ul class="nav secondary submenu">
+    <li class="nav-about" 
+      data-label="About" data-length="5">
+      <a href="../about/index.html">
+        <span>About</span>
+      </a>
+    </li>
+    <li class="nav-blog" 
+      data-label="Blog" data-length="4">
+      <a href="../blog/index.html">
+        <span>Blog</span>
+      </a>
+    </li>
+    <li class="nav-contact" 
+      data-label="Contact" data-length="7">
+      <a href="../contact/index.html">
+        <span>Contact</span>
+      </a>
+    </li>
+    <li class="nav-privacy-policy" 
+      data-label="Privacy policy" data-length="14">
+      <a href="../privacypolicy/index.html">
+        <span>Privacy policy</span>
+      </a>
+    </li>
+    <li class="nav-terms-and-conditions" 
+      data-label="Terms and Conditions" data-length="20">
+      <a href="../terms-and-conditions/index.html">
+        <span>Terms and Conditions</span>
+      </a>
+    </li>
+    <li class="nav-advertiser-terms-and-conditions nav-current" 
+      data-label="Advertiser terms and conditions" data-length="31">
+      <a href="index.html">
+        <span>Advertiser terms and conditions</span>
+      </a>
+    </li>
+    <li class="nav-pete-codes-limited-registered-in-scotland-company-number-sc786142-cowan-partners-60-constitution-street-edinburgh-lothian-scotland-eh6-6rr" 
+      data-label="Pete Codes Limited. Registered in Scotland. Company number: SC786142, Cowan &amp; Partners, 60 Constitution Street, Edinburgh, Lothian, Scotland, EH6 6RR" data-length="149">
+      <a href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">
+        <span>Pete Codes Limited. Registered in Scotland. Company number: SC786142, Cowan &amp; Partners, 60 Constitution Street, Edinburgh, Lothian, Scotland, EH6 6RR</span>
+      </a>
+    </li>
+</ul>
+        </div>
+    </nav>
+
+    <span class="header--spacer"></span>
+
+    <button class="btn-toggle header-search__toggle" data-ghost-search title="Search" aria-label="Search">
+      <i class="icon icon-search">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+</i>    </button>
+
+        <a href="../signup/index.html" class="btn signup-link btn--brand radius" data-portal="signup">Subscribe</a>
+      
+
+    <div class="member-menu js-member-menu">
+      <a href="../signup/index.html" data-portal="signup" class="signup-link">
+        <i class="icon icon-arrow-up-right icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-arrow-up-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <line x1="17" y1="7" x2="7" y2="17" />
+  <polyline points="8 7 17 7 17 16" />
+</svg>
+
+
+
+</i>Sign up
+      </a>
+
+      <a href="../signin/index.html" data-portal="signin" class="signin-link">
+        <i class="icon icon-login icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-log-in">
+  <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+  <polyline points="10 17 15 12 10 7"></polyline>
+  <line x1="15" y1="12" x2="3" y2="12"></line>
+</svg>
+</i>Sign in
+      </a>
+</div>
+    <button class="btn-toggle menu__toggle js-menu-open"
+      type="button" title="Menu" aria-label="Menu">
+        <span></span>
+        <span></span>
+    </button>
+  </div>
+</header>
+
+
+      <div class="menu js-menu">
+  <div class="menu__header flex content-end">
+    <button class="btn-toggle menu__toggle is-active js-menu-close"
+      type="button" title="Menu" aria-label="Menu">
+        <span></span>
+        <span></span>
+    </button>
+  </div>
+
+  <nav class="menu__navigation">
+    <ul class="nav">
+    <li class="nav-home" 
+      data-label="Home" data-length="4">
+      <a href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">
+        <span>Home</span>
+      </a>
+    </li>
+    <li class="nav-jobs" 
+      data-label="Jobs" data-length="4">
+      <a href="https://www.nocsdegree.com/jobs-newsletter/">
+        <span>Jobs</span>
+      </a>
+    </li>
+    <li class="nav-sponsor" 
+      data-label="Sponsor" data-length="7">
+      <a href="../sponsor-no-cs-degree/index.html">
+        <span>Sponsor</span>
+      </a>
+    </li>
+    <li class="nav-about" 
+      data-label="About" data-length="5">
+      <a href="../about/index.html">
+        <span>About</span>
+      </a>
+    </li>
+</ul>
+
+      <ul class="nav secondary submenu">
+    <li class="nav-about" 
+      data-label="About" data-length="5">
+      <a href="../about/index.html">
+        <span>About</span>
+      </a>
+    </li>
+    <li class="nav-blog" 
+      data-label="Blog" data-length="4">
+      <a href="../blog/index.html">
+        <span>Blog</span>
+      </a>
+    </li>
+    <li class="nav-contact" 
+      data-label="Contact" data-length="7">
+      <a href="../contact/index.html">
+        <span>Contact</span>
+      </a>
+    </li>
+    <li class="nav-privacy-policy" 
+      data-label="Privacy policy" data-length="14">
+      <a href="../privacypolicy/index.html">
+        <span>Privacy policy</span>
+      </a>
+    </li>
+    <li class="nav-terms-and-conditions" 
+      data-label="Terms and Conditions" data-length="20">
+      <a href="../terms-and-conditions/index.html">
+        <span>Terms and Conditions</span>
+      </a>
+    </li>
+    <li class="nav-advertiser-terms-and-conditions nav-current" 
+      data-label="Advertiser terms and conditions" data-length="31">
+      <a href="index.html">
+        <span>Advertiser terms and conditions</span>
+      </a>
+    </li>
+    <li class="nav-pete-codes-limited-registered-in-scotland-company-number-sc786142-cowan-partners-60-constitution-street-edinburgh-lothian-scotland-eh6-6rr" 
+      data-label="Pete Codes Limited. Registered in Scotland. Company number: SC786142, Cowan &amp; Partners, 60 Constitution Street, Edinburgh, Lothian, Scotland, EH6 6RR" data-length="149">
+      <a href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">
+        <span>Pete Codes Limited. Registered in Scotland. Company number: SC786142, Cowan &amp; Partners, 60 Constitution Street, Edinburgh, Lothian, Scotland, EH6 6RR</span>
+      </a>
+    </li>
+</ul>
+  </nav>
+
+  <div class="menu__actions flex w-100">
+        <a href="../signin/index.html" data-portal="signin" class="btn signin-link btn--bordered radius m-r">
+          Log in
+        </a>
+        <a href="../signup/index.html" data-portal="signup" class="btn signup-link btn--brand radius">
+          Subscribe
+        </a>
+  </div>
+
+  <template data-toggle-template>
+    <button class="submenu-toggle" onclick="this.parentNode.classList.toggle('is-active')" title="Menu toggle" aria-label="Menu toggle">
+      <i class="icon icon-chevron-down">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-chevron-down" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+   <polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+</i>    </button>
+  </template>
+
+</div>
+    <main class="main">
+      
+
+  <div class="container wrapper">
+  
+      <div class="post-hero is-page" 
+    data-feature-image="false" data-image-style="default">
+    
+    <div class="post-hero__content flex flex-col">
+      <h1 class="post-hero__title m-b-0">Advertiser terms and conditions</h1>
+    
+
+    </div>
+
+
+  </div>
+
+    <article class=" content post-access-public">
+      <h1></h1><h6 id="standard-terms-and-conditions-of-advertising"><strong><strong>STANDARD TERMS AND CONDITIONS OF ADVERTISING</strong></strong></h6><h6 id="1-definitions-and-interpretation"><strong><strong>1.               Definitions and Interpretation</strong></strong></h6><h6 id="in-this-agreement-the-following-words-and-expressions-shall-have-the-corresponding-meanings"><strong><strong>In this Agreement, the following words and expressions shall have the corresponding meanings:</strong></strong></h6><h6 id="11-%E2%80%9Cadvertisement%E2%80%9D-means-the-advertisements-andor-inserts-supplied-by-you-to-us-for-placing-in-the-company-publication"><strong><strong>1.1             “Advertisement” means the advertisement(s) and/or Inserts supplied by You to Us for placing in the Company Publication;</strong></strong></h6><h6 id="%E2%80%9Cagreement%E2%80%9D-means-the-order-communication-and-these-standard-terms-and-conditions-of-advertising"><strong>“<strong>Agreement” means the Order Communication and these Standard Terms and Conditions of Advertising;</strong></strong></h6><h6 id="%E2%80%9Ccampaign-period%E2%80%9D-means-the-period-during-which-the-advertisement-is-to-be-published-in-the-company-publication-as-set-out-in-the-order-communication"><strong>“<strong>Campaign Period” means the period during which the Advertisement is to be published in the Company Publication, as set out in the Order Communication;</strong></strong></h6><h6 id="%E2%80%9Ccompany-publication%E2%80%9D-means-the-publication-or-the-website-or-social-media-accounts-in-relation-to-any-online-advertisement-detailed-in-the-order-communication"><strong>“<strong>Company Publication” means the publication, or the website or social media accounts in relation to any online Advertisement, detailed in the Order Communication;</strong></strong></h6><h6 id="%E2%80%9Cconfidential-information%E2%80%9D-means-the-existence-andor-terms-of-this-agreement-andor-all-information-disclosed-by-one-party-to-the-other-whether-before-or-after-the-date-of-this-agreement-which-is-marked-as-or-has-been-otherwise-indicated-to-be-confidential-which-derives-value-to-a-party-from-being-confidential-or-which-would-be-regarded-as-confidential-by-a-reasonable-business-person-save-to-the-extent-that-such-information-can-be-proven-by-the-recipient-party-to-this-agreement-to"><strong>“<strong>Confidential Information” means the existence and/or terms of this Agreement and/or all information disclosed by one party to the other (whether before or after the date of this Agreement) which is marked as, or has been otherwise indicated to be, confidential, which derives value to a party from being confidential or which would be regarded as confidential by a reasonable business person, save to the extent that such information can be proven by the recipient party to this agreement to:</strong></strong></h6><h6 id="i-have-already-been-in-the-public-domain-at-the-time-of-disclosure-or"><strong><strong>(i)               have already been in the public domain at the time of disclosure; or</strong></strong></h6><h6 id="ii-have-entered-the-public-domain-other-than-by-a-breach-of-any-obligation-of-confidentiality"><strong><strong>(ii)              have entered the public domain other than by a breach of any obligation of confidentiality;</strong></strong></h6><h6 id="%E2%80%9Cdeadline%E2%80%9D-means-the-dates-communicated-to-you-by-us-on-the-order-communication-as-the-dates-by-which-you-must-provide-to-us-a-the-advertisement-ready-to-be-published-or-b-where-agreed-between-the-parties-the-underlying-materials-to-enable-us-to-prepare-and-publish-such-advertisement-on-your-behalf-in-the-company-publication"><strong>“<strong>Deadline” means the date(s) communicated to You by Us on the Order Communication as the date(s) by which You must provide to Us a)  the Advertisement ready to be published or b) (where agreed between the parties) the underlying materials to enable us to prepare and publish such Advertisement on your behalf in the Company Publication;</strong></strong></h6><h6 id="%E2%80%9Cgroup-company%E2%80%9D-means-any-of-our-holding-companies-or-subsidiaries-and-%E2%80%9Cholding-company%E2%80%9D-and-%E2%80%9Csubsidiary%E2%80%9D-shall-have-the-meanings-given-in-the-companies-act-2006"><strong>“<strong>Group Company” means any of Our holding companies or subsidiaries and “holding company” and “subsidiary” shall have the meanings given in the Companies Act 2006;</strong></strong></h6><h6 id="%E2%80%9Cinsert%E2%80%9D-means-a-loose-leaf-flyer-or-bound-in-flyer-for-insertion-into-a-company-publication-or-a-tip-on-or-covermount"><strong>“<strong>Insert” means a loose-leaf flyer or bound in flyer for insertion into a Company Publication, or a tip on or covermount;</strong></strong></h6><h6 id="%E2%80%9Cipr%E2%80%9D-means-copyright-moral-rights-trade-marks-trade-names-designs-design-rights-patents-domain-names-rights-to-goodwill-rights-in-confidential-information-including-knowhow-and-trade-secrets-rights-to-prevent-passing-off-or-unfair-competition-and-all-other-intellectual-or-industrial-property-rights-in-each-case-whether-registered-or-unregistered-applications-for-and-rights-to-apply-for-any-of-the-foregoing-and-similar-or-equivalent-rights-which-subsist-or-will-subsist-now-or-in-the-future-in-any-part-of-the-world-together-with-all-renewals-extensions-continuations-divisions-reissues-re-examinations-and-substitutions"><strong>“<strong>IPR” means copyright, moral rights, trade marks, trade names, designs, design rights, patents, domain names, rights to goodwill, rights in confidential information (including knowhow and trade secrets), rights to prevent passing off or unfair competition, and all other intellectual or industrial property rights, in each case whether registered or unregistered, applications for and rights to apply for any of the foregoing and similar or equivalent rights which subsist or will subsist now or in the future in any part of the world, together with all renewals, extensions, continuations, divisions, reissues, re-examinations and substitutions;</strong></strong></h6><h6 id="%E2%80%9Corder-communication%E2%80%9D-means-the-order-confirmation-setting-out-the-commercial-details-relating-to-the-advertisement-whether-provided-over-the-telephone-in-person-or-electronically"><strong>“<strong>Order Communication” means the order confirmation setting out the commercial details relating to the Advertisement, whether provided over the telephone, in person or electronically;</strong></strong></h6><h6 id="%E2%80%9Cprice%E2%80%9D-means-the-price-payable-by-you-for-publishing-the-advertisement-in-the-company-publication-as-stated-in-the-order-communication"><strong>“<strong>Price” means the price payable by You for publishing the Advertisement in the Company Publication as stated in the Order Communication;</strong></strong></h6><h6 id="%E2%80%9Cspecification%E2%80%9D-means-the-technical-specification-communicated-to-you-by-us-which-the-advertisements-must-meet-and-which-we-may-send-to-you-before-or-after-the-order-communication"><strong>“<strong>Specification” means the technical specification communicated to You by Us which the Advertisement(s) must meet and which We may send to You before or after the Order Communication;</strong></strong></h6><h6 id="%E2%80%9Cwe%E2%80%9D-%E2%80%9Cus%E2%80%9D-%E2%80%9Cour%E2%80%9D-means-no-cs-degree"><strong>“<strong>We”, “Us”, “Our” means No CS Degree</strong></strong></h6><h6 id="%E2%80%9Cworking-day%E2%80%9D-means-a-day-other-than-a-saturday-sunday-or-public-holiday-in-england-when-banks-in-london-are-open-for-business-and"><strong>“<strong>Working Day” means a day (other than a Saturday, Sunday or public holiday in England) when banks in London are open for business; and</strong></strong></h6><h6 id="%E2%80%9Cyou%E2%80%9D-or-%E2%80%9Cyour%E2%80%9D-means-the-agency-company-firm-or-individual-placing-the-order-for-advertisement-to-be-published-in-a-company-publication-as-detailed-in-the-order-communication"><strong>“<strong>You” or “Your” means the agency, company, firm or individual placing the order for Advertisement to be published in a Company Publication, as detailed in the Order Communication.</strong></strong></h6><h6 id="12-any-reference-to-a-statute-statutory-provision-or-subordinate-legislation-%E2%80%9Clegislation%E2%80%9D-shall-except-where-the-context-requires-otherwise-be-construed-as-referring-to-i-such-legislation-as-amended-and-in-force-from-time-to-time-and-to-any-legislation-which-either-with-or-without-modification-re-enacts-consolidates-or-enacts-in-rewritten-form-any-such-legislation-and-ii-any-former-legislation-which-it-re-enacts-consolidates-or-enacts-in-rewritten-form"><strong><strong>1.2             Any reference to a statute, statutory provision or subordinate legislation (“legislation”) shall (except where the context requires otherwise) be construed as referring to (i) such legislation as amended and in force from time to time and to any legislation which (either with or without modification) re-enacts, consolidates or enacts in rewritten form any such legislation and (ii) any former legislation which it re-enacts, consolidates or enacts in rewritten form;</strong></strong></h6><h6 id="13-any-phrase-introduced-by-the-terms-%E2%80%9Cincluding%E2%80%9D-%E2%80%9Cinclude%E2%80%9D-%E2%80%9Cin-particular%E2%80%9D-or-any-similar-expression-shall-be-construed-as-illustrative-and-shall-not-limit-the-meaning-of-the-words-preceding-them-and"><strong><strong>1.3             Any phrase introduced by the terms “including”, “include”, “in particular” or any similar expression shall be construed as illustrative and shall not limit the meaning of the words preceding them; and</strong></strong></h6><h6 id="14-the-clause-headings-in-this-agreement-are-included-for-convenience-only-and-do-not-affect-the-interpretation-of-this-agreement"><strong><strong>1.4             The clause headings in this Agreement are included for convenience only and do not affect the interpretation of this Agreement.</strong></strong></h6><h6 id="2-application-of-these-standard-terms-and-conditions"><strong><strong>2.               Application of these Standard Terms and Conditions</strong></strong></h6><h6 id="21-all-advertisements-that-you-request-us-to-publish-in-a-company-publication-and-which-are-accepted-for-such-placing-by-us-are-accepted-subject-to-the-terms-of-this-standard-terms-and-conditions-of-advertising-and-the-terms-of-the-order-communication-which-shall-apply-to-the-exclusion-of-all-other-terms-and-conditions-by-submitting-an-order-to-us-you-confirm-that-you-have-read-understood-and-agree-to-these-standard-terms-and-conditions"><strong><strong>2.1             All Advertisements that You request Us to publish in a Company Publication and which are accepted for such placing by Us are accepted subject to the terms of this Standard Terms and Conditions of Advertising and the terms of the Order Communication, which shall apply to the exclusion of all other terms and conditions.  By Submitting an order to Us, You confirm that you have read, understood and agree to these Standard Terms and Conditions.</strong></strong></h6><h6 id="22-in-the-event-of-any-conflict-between-the-terms-of-the-order-communication-and-these-standard-terms-and-conditions-these-standard-terms-and-conditions-shall-prevail-to-the-extent-of-any-conflict"><strong><strong>2.2             In the event of any conflict between the terms of the Order Communication and these Standard Terms and Conditions, these Standard Terms and Conditions shall prevail to the extent of any conflict.</strong></strong></h6><h6 id="23-where-we-provide-you-with-a-range-of-advertisements-and-ancillary-services-related-directly-to-the-advertisements-both-in-print-online-or-otherwise-as-part-of-an-integrated-campaign-you-agree-that-these-standard-terms-and-conditions-or-the-applicable-parts-of-them-will-apply-to-all-such-elements-of-the-advertising-campaign-even-if-individual-elements-of-each-campaign-are-not-referred-to-in-these-standard-terms-and-conditions"><strong><strong>2.3             Where We provide You with a range of Advertisements and ancillary services related directly to the Advertisements, both in print, online or otherwise, as part of an integrated campaign, You agree that these Standard Terms and Conditions, or the applicable parts of them, will apply to all such elements of the advertising campaign, even if individual elements of each campaign are not referred to in these Standard Terms and Conditions.</strong></strong></h6><h6 id="3-order-process"><strong><strong>3.               Order Process</strong></strong></h6><h6 id="31-you-will-ensure-that-all-advertisements-or-materials-as-the-case-may-be-are-submitted-to-us-by-the-deadline-and-are-in-accordance-with-the-specification"><strong><strong>3.1             You will ensure that all Advertisement(s) or materials (as the case may be) are submitted to Us by the Deadline and are in accordance with the Specification.</strong></strong></h6><h6 id="32-advertisements-which-are-not-inserts-must-be-submitted-to-us-in-person-by-email-or-telephone-to-the-contactaddress-for-the-relevant-company-publication-communicated-by-us-to-you-from-time-to-time-where-the-advertisements-is-an-insert-you-are-responsible-for-all-preparation-and-printing-of-the-advertisements-and-delivering-the-correct-quantities-of-physical-copies-of-the-same-as-set-out-in-the-order-communication-to-an-address-notified-to-you-by-us-and-all-associated-costs-in-relation-thereto"><strong><strong>3.2             Advertisement(s) which are not Inserts must be submitted to Us in person, by email or telephone to the contact/address for the relevant Company Publication communicated by Us to You from time to time. Where the Advertisement(s) is an Insert, You are responsible for all preparation and printing of the Advertisement(s) and delivering the correct quantities of physical copies of the same (as set out in the Order Communication) to an address notified to You by Us (and all associated costs in relation thereto).</strong></strong></h6><h6 id="33-you-shall-be-fully-responsible-for-proof-reading-your-advertisements-for-errors-prior-to-submission-to-us-this-is-without-prejudice-to-your-obligation-in-clause-82-to-proof-read-your-advertisement-on-an-on-going-basis-we-will-use-reasonable-endeavours-to-provide-proof-copies-of-advertisements-to-you-before-the-deadline-where-requested-and-where-reasonably-practicable"><strong><strong>3.3             You shall be fully responsible for proof-reading Your Advertisement(s) for errors prior to submission to Us. This is without prejudice to Your obligation in Clause 8.2 to proof-read Your Advertisement on an on-going basis. We will use reasonable endeavours to provide proof copies of Advertisement(s) to You before the Deadline where requested and where reasonably practicable.</strong></strong></h6><h6 id="34-by-placing-an-order-for-an-advertisement-with-us-you-accept-and-agree-to-be-bound-by-the-terms-of-this-agreement-but-each-order-shall-not-be-binding-until-we-have-communicated-to-you-that-we-have-accepted-your-order-by-either-placing-the-advertisement-in-the-company-publication-or-by-providing-you-with-an-order-communication"><strong><strong>3.4             By placing an order for an Advertisement with Us, You accept and agree to be bound by the terms of this Agreement but each order shall not be binding until We have communicated to You that We have accepted Your order by either placing the Advertisement in the Company Publication or by providing You with an Order Communication.</strong></strong></h6><h6 id="4-content-of-advertisements"><strong><strong>4.               Content of Advertisements</strong></strong></h6><h6 id="41-you-warrant-and-represent-to-us-that"><strong><strong>4.1             You warrant and represent to Us that:</strong></strong></h6><h6 id="a-you-have-the-right-to-publish-the-advertisement-and-offer-the-products-andor-services-advertised-in-the-same"><strong><strong>(a)             You have the right to publish the Advertisement and offer the products and/or services advertised in the same;</strong></strong></h6><h6 id="b-the-advertisement-and-any-information-supplied-in-connection-with-the-advertisement-is-accurate-complete-true-and-not-misleading"><strong><strong>(b)             the Advertisement and any information supplied in connection with the Advertisement is accurate, complete, true and not misleading;</strong></strong></h6><h6 id="c-the-advertisement-is-not-in-our-view-and-at-our-sole-discretion-offensive-defamatory-libellous-obscene-immoral-or-inappropriate"><strong><strong>(c)              the Advertisement is not (in Our view and at Our sole discretion) offensive, defamatory, libellous, obscene, immoral or inappropriate;</strong></strong></h6><h6 id="d-the-advertisement-does-not-breach-any-contract-with-a-third-party-or-infringe-any-ipr-or-other-proprietary-right-of-any-third-party-or-otherwise-render-us-liable-to-any-proceedings-claims-demands-costs-or-expenses-or-any-other-loss-whatsoever"><strong><strong>(d)             the Advertisement does not breach any contract with a third party or infringe any IPR or other proprietary right of any third party or otherwise render Us liable to any proceedings, claims, demands, costs or expenses or any other loss whatsoever;</strong></strong></h6><h6 id="e-all-instructions-artwork-or-other-material-submitted-to-us-by-you-by-electronic-means-shall-not-contain-software-viruses-or-any-other-computer-code-files-or-programs-designed-to-interrupt-damage-destroy-or-limit-the-functionality-of-any-computer-software-or-hardware-or-telecommunications-equipment-and-shall-not-be-corrupted"><strong><strong>(e)             all instructions, artwork or other material submitted to Us by You by electronic means shall not contain software viruses or any other computer code, files or programs designed to interrupt, damage, destroy or limit the functionality of any computer software or hardware or telecommunications equipment, and shall not be corrupted;</strong></strong></h6><h6 id="f-you-have-obtained-the-consent-of-any-living-person-whose-name-or-image-in-whole-or-in-part-is-contained-in-any-advertisement"><strong><strong>(f)               You have obtained the consent of any living person whose name or image (in whole or in part) is contained in any Advertisement;</strong></strong></h6><h6 id="g-the-advertisements-are-legal-decent-honest-and-truthful-and-comply-with-all-applicable-laws-and-regulations-and-industry-codes-of-practice-from-time-to-time-including-the-british-code-of-advertising-sales-promotion-and-direct-marketing-the-consumer-protection-from-unfair-trading-regulations-and-other-consumer-protection-legislation"><strong><strong>(g)             the Advertisements are legal, decent, honest and truthful and comply with all applicable laws and regulations and industry codes of practice from time to time including the British Code of Advertising, Sales Promotion and Direct Marketing, the Consumer Protection from Unfair Trading Regulations and other consumer protection legislation;</strong></strong></h6><h6 id="h-where-applicable-the-advertisement-will-comply-with-the-requirements-from-time-to-time-of-united-kingdom-financial-services-legislation-both-as-to-content-and-authorisation-including-the-financial-services-and-markets-act-2000-and-legislation-pertaining-to-gambling"><strong><strong>(h)             where applicable, the Advertisement will comply with the requirements from time to time of United Kingdom financial services legislation both as to content and authorisation (including the Financial Services and Markets Act 2000 and legislation pertaining to gambling);</strong></strong></h6><h6 id="i-the-advertisement-will-not-indicate-an-intention-to-discriminate-on-grounds-of-sex-race-religion-or-belief-disability-ethnic-origin-age-or-sexual-orientation-unless-such-advertisement-is-exempted-from-any-statutory-requirements-relating-to-such-forms-of-discrimination-and-you-notify-us-of-the-applicability-of-such-an-exemption-at-the-time-when-you-place-an-order-for-advertisements"><strong><strong>(i)               the Advertisement will not indicate an intention to discriminate on grounds of sex, race, religion or belief, disability, ethnic origin, age or sexual orientation (unless such Advertisement is exempted from any statutory requirements relating to such forms of discrimination and You notify Us of the applicability of such an exemption at the time when You place an order for Advertisements);</strong></strong></h6><h6 id="j-you-will-be-responsible-for-obtaining-and-paying-for-all-necessary-licences-and-consents-for-the-publication-of-any-materials-contained-in-any-advertisement"><strong><strong>(j)               You will be responsible for obtaining and paying for all necessary licences and consents for the publication of any materials contained in any Advertisement;</strong></strong></h6><h6 id="k-where-you-are-an-advertising-agency-or-a-media-buyer-you-warrant-that-you-are-authorised-by-the-advertiser-of-the-product-or-service-to-place-the-advertisement-with-us-and-are-doing-so-as-principal-and-you-will-indemnify-us-against-any-claim-made-by-such-advertiser-against-us-and"><strong><strong>(k)              where You are an advertising agency or a media buyer, You warrant that You are authorised by the advertiser of the product or service to place the Advertisement with Us and are doing so as principal and You will indemnify Us against any claim made by such advertiser against Us; and</strong></strong></h6><h6 id="l-the-advertisement-will-not-be-detrimental-to-the-image-or-reputation-of-no-cs-degree-our-group-companies-our-products-and-services-or-the-company-publication"><strong><strong>(l)               the Advertisement will not be detrimental to the image or reputation of No CS Degree, Our Group Companies, Our products and services or the Company Publication.</strong></strong></h6><h6 id="5-amendments-and-moderation"><strong><strong>5.               Amendments and Moderation</strong></strong></h6><h6 id="51-without-prejudice-to-clauses-33-and-82-we-may-make-reasonable-amendments-or-edits-to-any-advertisements-created-by-you-including-advertisements-submitted-through-any-of-our-self-service-facilities-any-advertisements-submitted-to-us-by-you-over-the-telephone-or-any-unformatted-advertisements-you-send-to-us"><strong><strong>5.1             Without prejudice to Clauses 3.3 and 8.2, We may make reasonable amendments or edits to any Advertisements created by You including  Advertisements submitted through any of our self service facilities, any Advertisements submitted to Us by You over the telephone or any unformatted Advertisements You send to Us.</strong></strong></h6><h6 id="52-notwithstanding-any-amendments-or-moderation-which-we-may-conduct-on-any-advertisements-from-time-to-time-it-is-your-responsibility-in-accordance-with-clauses-33-and-82-to-check-your-advertisement-and-to-notify-us-promptly-if-you-have-any-concerns-or-queries"><strong><strong>5.2             Notwithstanding any amendments or moderation which We may conduct on any Advertisements from time to time, it is Your responsibility in accordance with Clauses 3.3 and 8.2 to check Your Advertisement and to notify Us promptly if You have any concerns or queries.</strong></strong></h6><h6 id="6-online-advertising-if-any"><strong><strong>6.               Online Advertising (if any)</strong></strong></h6><h6 id="61-if-there-is-any-disagreement-regarding-the-number-of-impressions-served-in-relation-to-an-advertisement-which-we-publish-on-a-company-publication-which-is-a-website-you-agree-that-the-figures-provided-by-no-cs-degree-will-be-final-and-binding"><strong><strong>6.1             If there is any disagreement regarding the number of impressions served in relation to an Advertisement which we publish on a Company Publication which is a website, You agree that the figures provided by No CS Degree will be final and binding.</strong></strong></h6><h6 id="62-no-cs-degree-cannot-guarantee-the-number-of-impressions-on-a-webpage-containing-the-advertisement-and-has-no-liability-for-failure-to-reach-the-number-of-impressions-during-the-campaign-period-that-may-be-set-out-on-the-order-communication-if-any"><strong><strong>6.2             No CS Degree cannot guarantee the number of impressions on a webpage containing the Advertisement and has no liability for failure to reach the number of impressions during the Campaign Period that may be set out on the Order Communication, if any.</strong></strong></h6><h6 id="63-in-the-event-that-any-non-guaranteed-total-impressions-%E2%80%98non-gti%E2%80%99-figure-is-not-reached-despite-not-being-guaranteed-we-reserve-the-right-to-either-refund-a-proportion-of-the-fee-pro-rata-to-the-shortfall-or-to-extend-the-period-the-advertisement-is-displayed-until-the-non-gti-target-is-reached-in-the-event-that-the-non-gti-figure-is-reached-prior-to-the-agreed-period-the-advertisement-will-be-displayed-we-shall-give-the-advertiser-notice-thereof-and-reserves-the-right-to-cease-publication-of-the-advertisement"><strong><strong>6.3             In the event that any non-guaranteed total impressions (‘Non GTI’) figure is not reached, despite not being guaranteed we reserve the right to either refund a proportion of the fee, pro rata to the shortfall, or to extend the period the Advertisement is displayed until the Non GTI target is reached. In the event that the Non GTI figure is reached prior to the agreed period the Advertisement will be displayed, We shall give the Advertiser notice thereof and reserves the right to cease publication of the Advertisement.</strong></strong></h6><h6 id="64-advertising-performance-reports-concerning-the-advertisement-creatives-are-generated-by-our-preferred-third-party-advertising-delivery-system-the-figures-in-such-reports-shall-be-the-official-definitive-measure-of-the-advertiser%E2%80%99s-performance-and-the-billing-of-costs-will-be-based-where-applicable-on-these-figures-upon-reasonable-request-and-at-the-advertiser%E2%80%99s-cost-we-shall-provide-monthly-performance-reports-to-the-advertiser"><strong><strong>6.4             Advertising performance reports concerning the Advertisement creatives are generated by Our preferred third party advertising delivery system. The figures in such reports shall be the official definitive measure of the Advertiser’s performance and the billing of costs will be based, where applicable, on these figures. Upon reasonable request, and at the Advertiser’s cost, We shall provide monthly  performance reports to the Advertiser.</strong></strong></h6><h6 id="65-if-a-discrepancy-occurs-between-the-number-of-booked-creative-types-as-set-out-in-the-creative-information-section-on-the-order-and-actual-delivery-by-us-through-the-under-delivery-of-advertising-due-to-our-default-of-its-obligations-under-this-agreement-a-credit-will-only-be-given-to-the-advertiser-when-such-under-delivery-is-in-excess-of-10-ten-percent-of-the-advertiser%E2%80%99s-total-booked-creative"><strong><strong>6.5             If a discrepancy occurs between the number of booked creative types (as set out in the creative information section on the order) and actual delivery by Us, through the under-delivery of advertising due to Our default of its obligations under this agreement, a credit will only be given to the Advertiser when such under-delivery is in excess of 10% (ten percent) of the Advertiser’s total booked creative</strong></strong></h6><h6 id="66-there-is-no-obligation-on-us-to-supply-screen-shots-to-the-advertiser-and-their-absence-shall-not-affect-the-advertiser%E2%80%99s-liability-for-the-agreed-charge"><strong><strong>6.6             There is no obligation on Us to supply screen shots to the Advertiser and their absence shall not affect the Advertiser’s liability for the agreed charge.</strong></strong></h6><h6 id="67-in-respect-of-advertisements-published-from-time-to-time-in-company-publications-which-are-websites-no-cs-degree-does-not-guarantee-continuous-uninterrupted-access-by-users-of-those-websites"><strong><strong>6.7             In respect of Advertisements published from time to time in Company Publications which are websites, No CS Degree does not guarantee continuous uninterrupted access by users of those websites.</strong></strong></h6><h6 id="7-payment"><strong><strong>7.               Payment</strong></strong></h6><h6 id="71-the-price-payable-to-us-for-publishing-the-advertisement-is-as-stated-on-or-as-part-of-the-order-communication-exclusive-of-all-applicable-taxes-and-levies-such-as-the-levy-payable-by-advertisers-to-the-advertising-standards-board-of-finance-or-such-other-levy-or-body-that-may-replace-it-from-time-to-time-which-will-be-payable-in-addition-by-you-as-necessary-for-the-avoidance-of-doubt-if-you-are-an-advertising-agency-or-media-buyer-the-price-will-be-payable-by-you-regardless-of-the-solvency-of-any-advertiser-who-you-act-as-principal-for"><strong><strong>7.1             The Price payable to Us for publishing the Advertisement is as stated on, or as part of, the Order Communication exclusive of all applicable taxes and levies (such as the levy payable by advertisers to the Advertising Standards Board of Finance, or such other levy or body that may replace it from time to time) which will be payable in addition by You as necessary. For the avoidance of doubt, if You are an advertising agency or media buyer the Price will be payable by You regardless of the solvency of any advertiser who you act as principal for.</strong></strong></h6><h6 id="72-unless-otherwise-specified-in-writing-by-us-payments-of-the-price-and-any-other-sums-due-from-you-under-this-agreement-i-will-be-made-either-by-major-credit-card-or-by-bank-transfer-in-either-case-in-pounds-sterling-and-ii-must-be-paid-within-30-days-of-the-date-on-which-the-invoice-is-issued-with-the-exception-of-where-we-have-agreed-specific-payment-terms-with-you-see-clause-77-or-the-order-communication-specifies-that-pre-payment-is-required-in-which-case-payment-must-be-made-prior-to-the-relevant-pre-payment-date"><strong><strong>7.2             Unless otherwise specified in writing by Us payments of the Price and any other sums due from You under this Agreement; i) will be made either by major credit card or by bank transfer (in either case in pounds sterling) and ii) must be paid within 30 days of the date on which the invoice is issued with the exception of where We have agreed specific payment terms with  You (see Clause 7.7) or the Order Communication specifies that pre-payment is required in which case payment must be made prior to the relevant pre payment date.</strong></strong></h6><h6 id="73-in-the-absence-of-any-other-specific-written-arrangement-between-us-and-you-we-will-be-entitled-to-invoice-you-for-the-price-from-the-beginning-of-the-month-in-which-the-advertisement-is-published-in-the-relevant-company-publication-including-in-respect-of-any-partial-insertion-of-inserts"><strong><strong>7.3             In the absence of any other specific written arrangement between Us and You, We will be entitled to invoice You for the Price from the beginning of the month in which the Advertisement is published in the relevant Company Publication, including in respect of any partial insertion of Inserts.</strong></strong></h6><h6 id="74-we-may-charge-interest-on-any-late-payments-at-the-rate-of-4-per-annum-above-the-base-rate-of-the-bank-of-scotland-accruing-from-day-to-day-until-the-date-that-payment-is-made-whether-before-or-after-judgment"><strong><strong>7.4             We may charge interest on any late payments at the rate of 4% per annum above the base rate of the Bank of Scotland accruing from day to day until the date that payment is made (whether before or after judgment).</strong></strong></h6><h6 id="75-where-in-respect-of-an-order-to-publish-an-agreed-number-of-advertisements-in-one-or-more-company-publications-a-volume-discount-has-been-given-by-us-to-you-you-understand-and-acknowledge-that-this-is-subject-to-such-advertisements-being-published-in-the-relevant-company-publications-within-six-6-months-or-such-longer-period-set-out-in-the-order-confirmation-of-the-date-of-the-order-communication-where-an-order-communication-is-for-a-series-of-advertisements-and-you-wish-to-exercise-your-cancellation-rights-under-clause-11-in-respect-of-some-or-all-of-such-series-then-any-volume-discount-given-to-you-for-such-series-of-advertisements-shall-cease-to-apply-and-you-shall-be-liable-to-pay-us-for-such-series-at-our-non-discounted-price-applicable-as-at-the-time-of-the-order-communication-or-such-other-price-which-we-communicate-to-you-in-the-order-communication"><strong><strong>7.5             Where, in respect of an order to publish an agreed number of Advertisements in one or more Company Publications, a volume discount has been given by Us to You, You understand and acknowledge that this is subject to such Advertisements being published in the relevant Company Publication(s) within six (6) months (or such longer period set out in the Order Confirmation) of the date of the Order Communication. Where an Order Communication is for a series of Advertisements and You wish to exercise your cancellation rights under Clause 11 in respect of some, or all, of such series then any volume discount given to You for such series of Advertisements shall cease to apply and You shall be liable to pay Us for such series at Our non-discounted Price applicable as at the time of the Order Communication or such other Price which We communicate to You in the Order Communication.</strong></strong></h6><h6 id="76-any-queries-relating-to-the-price-of-the-advertisements-or-payments-of-the-same-or-any-other-item-contained-in-our-invoices-from-time-to-time-must-be-notified-to-our-account-department-details-of-which-shall-be-set-out-on-the-invoice-within-7-days-of-the-invoice-queries-notified-to-us-after-this-date-will-not-be-accepted-and-the-invoice-shall-remain-payable-in-full-a-query-in-relation-to-a-specific-item-on-an-invoice-shall-not-affect-the-due-date-for-payment-for-the-undisputed-items-invoiced"><strong><strong>7.6 Any queries relating to the Price of the Advertisements or payments of the same or any other item contained in Our invoices from time to time must be notified to Our account department (details of which shall be set out on the invoice) within 7 days of the invoice. Queries notified to Us after this date will not be accepted and the invoice shall remain payable in full. A query in relation to a specific item on an invoice shall not affect the due date for payment for the undisputed items invoiced.</strong></strong></h6><h6 id="77-we-may-in-our-absolute-discretion-at-any-time-grant-or-revoke-any-credit-or-vary-the-limits-placed-upon-any-such-credit-credit-application-forms-are-available-from-us-on-reasonable-demand-you-must-provide-us-with-all-information-we-reasonably-require-to-set-up-a-credit-account-where-you-have-requested-this-facility-and-you-warrant-that-such-information-shall-be-true-accurate-and-not-misleading-any-special-terms-relating-to-your-credit-account-including-bank-guarantees-shall-be-set-out-on-the-order-communication-where-you-wish-to-set-up-a-credit-account-with-us-you-agree-that-we-are-entitled-to-carry-out-a-credit-search-using-a-credit-referencing-agency-this-search-will-be-recorded-and-will-be-shown-on-subsequent-searches-we-will-only-use-the-information-from-these-searches-to-make-credit-decisions-and-if-necessary-for-fraud-prevention-or-tracing-debtors-where-a-credit-account-has-been-opened-by-you-with-us-then-payment-of-the-account-shall-become-due-30-days-after-our-invoice-unless-we-specify-in-writing-to-you-otherwise"><strong><strong>7.7 We may in Our absolute discretion at any time grant or revoke any credit or vary the limits placed upon any such credit. Credit application forms are available from Us on reasonable demand. You must provide Us with all information We reasonably require to set up a credit account where You have requested this facility and You warrant that such information shall be true, accurate and not misleading. Any special terms relating to Your credit account (including bank guarantees) shall be set out on the Order Communication. Where You wish to set up a credit account with us, You agree that We are entitled to carry out a credit search using a credit referencing agency. This search will be recorded and will be shown on subsequent searches. We will only use the information from these searches to make credit decisions and if necessary for fraud prevention or tracing debtors. Where a credit account has been opened by You with Us then payment of the account shall become due 30 days after Our invoice unless we specify in writing to you otherwise.</strong></strong></h6><h6 id="78-all-payments-to-no-cs-degree-must-be-made-in-full-without-set-off-deduction-withholding-or-counterclaim"><strong><strong>7.8 All payments to No CS Degree must be made in full without set-off, deduction, withholding or counterclaim.</strong></strong></h6><h6 id="8-liability-of-no-cs-degree"><strong><strong>8. Liability of No CS Degree</strong></strong></h6><h6 id="81-no-cs-degree-accepts-no-responsibility-for-any-interruption-or-delay-you-experience-in-delivering-any-advertisement-to-no-cs-degree-or-any-loss-or-damage-to-any-advertisement-or-any-other-materials-or-any-failure-to-publish-any-advertisement-in-whole-or-in-part-save-as-expressly-set-out-in-this-agreement"><strong><strong>8.1 No CS Degree accepts no responsibility for any interruption or delay You experience in delivering any Advertisement to No CS Degree or any loss or damage to any Advertisement or any other materials or any failure to publish any Advertisement in whole or in part, save as expressly set out in this Agreement.</strong></strong></h6><h6 id="82-no-cs-degree-shall-not-be-liable-for-any-errors-or-repetition-of-errors-in-advertisements-notwithstanding-any-approval-no-cs-degree-has-given-to-the-advertisement-and-it-is-your-responsibility-to-check-and-proof-the-advertisements-on-an-on-going-basis-and-immediately-inform-no-cs-degree-of-any-errors-and-provide-us-with-such-assistance-as-we-may-require-in-order-to-avoid-such-errors-or-repetition"><strong><strong>8.2 No CS Degree shall not be liable for any errors or repetition of errors in Advertisements (notwithstanding any approval No CS Degree has given to the Advertisement) and it is Your responsibility to check and proof the Advertisements on an on-going basis and immediately inform No CS Degree of any errors and provide Us with such assistance as We may require in order to avoid such errors or repetition.</strong></strong></h6><h6 id="83-as-set-out-in-clauses-33-and-82-it-is-your-responsibility-to-check-the-advertisement-for-errors-if-the-advertisement-as-reproduced-by-no-cs-degree-contains-a-substantial-error-solely-due-to-a-mistake-on-no-cs-degree%E2%80%99s-part-no-cs-degree-may-at-its-discretion-either-i-refund-a-reasonable-amount-of-the-price-paid-by-you-for-the-placement-of-the-advertisement-or-adjust-the-price-payable-by-you-as-appropriate-or-ii-re-publish-the-advertisement-in-the-company-publication-at-a-different-date-at-no-additional-cost-to-you-other-than-your-obligation-to-pay-the-price-no-re-publication-or-refund-or-adjustment-to-the-price-will-be-made-where-the-error-does-not-in-our-sole-opinion-and-discretion-materially-detract-from-the-advertisement"><strong><strong>8.3 As set out in Clauses 3.3 and 8.2, it is Your responsibility to check the Advertisement for errors. If the Advertisement as reproduced by No CS Degree contains a substantial error solely due to a mistake on No CS Degree’s part, No CS Degree may, at its discretion either (i) refund a reasonable amount of the Price paid by You for the placement of the Advertisement or adjust the Price payable by You (as appropriate); or (ii) re-publish the Advertisement in the Company Publication at a different date at no additional cost to You (other than Your obligation to pay the Price). No re-publication or refund or adjustment to the Price will be made where the error does not (in Our sole opinion and discretion) materially detract from the Advertisement.</strong></strong></h6><h6 id="84-if-a-booked-advertisement-is-not-published-or-inserted-in-the-relevant-company-publication-at-all-solely-due-to-a-mistake-on-no-cs-degree%E2%80%99s-part-no-cs-degree-will-use-reasonable-endeavours-to-offer-an-alternative-publication-dates-for-the-advertisement-if-the-alternative-dates-is-not-accepted-by-you-the-original-booking-will-be-cancelled-and-you-shall-be-entitled-to-a-full-refund-if-you-have-paid-in-advance-for-the-advertisement-this-shall-be-your-sole-remedy-for-our-failure-to-publish-the-advertisement"><strong><strong>8.4 If a booked Advertisement is not published or inserted in the relevant Company Publication at all solely due to a mistake on No CS Degree’s part, No CS Degree will use reasonable endeavours to offer an alternative publication date(s) for the Advertisement. If the alternative date(s) is not accepted by You, the original booking will be cancelled and You shall be entitled to a full refund if You have paid in advance for the Advertisement. This shall be Your sole remedy for Our failure to publish the advertisement.</strong></strong></h6><h6 id="85-if-you-deliver-a-quantity-of-inserts-which-are-more-than-or-less-than-the-quantity-set-out-in-the-order-communication"><strong><strong>8.5 If You deliver a quantity of Inserts which are more than or less than the quantity set out in the Order Communication:</strong></strong></h6><h6 id="a-we-will-be-entitled-to-reject-the-excess-inserts-delivered-and-at-your-risk-and-expense-such-excess-will-at-our-option-be-i-returnable-to-you-or-ii-andor-disposed-of-by-us-andor"><strong><strong>(a) We will be entitled to reject the excess Inserts delivered and at Your risk and expense such excess will, at our option, be i)  returnable to You or ii) and/or disposed of by Us; and/or</strong></strong></h6><h6 id="b-if-we-accept-delivery-of-a-quantity-of-inserts-which-is-more-or-less-than-the-quantity-set-out-in-the-order-communication-the-sum-invoiced-by-us-will-be-adjusted-on-a-pro-rata-basis-to-take-account-of-the-over-or-under-delivery"><strong><strong>(b) If We accept delivery of a quantity of Inserts which is more or less than the quantity set out in the Order Communication the sum invoiced by Us will be adjusted on a pro rata basis to take account of the over or under delivery.</strong></strong></h6><h6 id="86-occasionally-no-cs-degree-cannot-distribute-the-number-of-inserts-agreed-with-you-on-a-specific-day-due-to-changes-in-the-print-run-where-this-happens-no-cs-degree-will-distribute-all-such-non-distributed-inserts-at-the-next-appropriate-and-available-opportunity-or-you-and-we-will-act-reasonably-and-in-good-faith-to-agree-an-appropriate-remedy-for-such-inserts-which-were-not-inserted-in-to-the-company-publication-in-accordance-with-this-agreement-in-no-event-will-no-cs-degree-be-liable-for-loss-arising-from-failure-to-insert-or-any-errors-in-the-insertion-of-inserts"><strong><strong>8.6 Occasionally, No CS Degree cannot distribute the number of Inserts agreed with You on a specific day due to changes in the print run. Where this happens, No CS Degree will distribute all such non-distributed Inserts at the next appropriate and available opportunity or You and We will act reasonably and in good faith to agree an appropriate remedy for such Inserts which were not inserted in to the Company Publication in accordance with this Agreement.  In no event will No CS Degree be liable for loss arising from failure to insert or any errors in the insertion of Inserts.</strong></strong></h6><h6 id="87-no-cs-degree-shall-use-its-reasonable-endeavours-to-reproduce-advertisements-as-provided-by-you-but-cannot-guarantee-that-the-advertisement-will-be-of-the-same-quality"><strong><strong>8.7 No CS Degree shall use its reasonable endeavours to reproduce Advertisements as provided by You but cannot guarantee that the Advertisement will be of the same quality.</strong></strong></h6><h6 id="88-no-cs-degree-will-not-be-responsible-for-any-additions-to-changes-in-deletions-from-delays-in-publication-or-withdrawal-of-any-advertisements-required-by-any-authority-having-responsibility-for-the-regulation-of-advertising"><strong><strong>8.8 No CS Degree will not be responsible for any additions to, changes in, deletions from, delays in publication or withdrawal of any Advertisements required by any authority having responsibility for the regulation of advertising.</strong></strong></h6><h6 id="89-no-cs-degree-will-use-reasonable-endeavours-to-comply-with-your-wishes-in-relation-to-the-time-dates-andor-position-of-advertisements-in-the-company-publication-which-must-be-communicated-by-you-to-us-before-the-order-communication-is-given-to-you"><strong><strong>8.9 No CS Degree will use reasonable endeavours to comply with Your wishes in relation to the time, dates and/or position of Advertisements in the Company Publication which must be communicated by You to Us before the Order Communication is given to You.</strong></strong></h6><h6 id="810-you-acknowledge-that-no-cs-degree%E2%80%99s-digital-facilities-are-maintained-by-no-cs-degree%E2%80%99s-hosting-service-providers-from-time-to-time-and-whilst-no-cs-degree-shall-use-its-reasonable-endeavours-to-ensure-the-continuity-of-those-facilities-no-cs-degree-will-not-be-liable-for-any-delay-or-failure-to-provide-online-advertisements-caused-by-such-providers-or-other-reasons-beyond-no-cs-degree%E2%80%99s-reasonable-control-including-for-the-avoidance-of-doubt-any-force-majeure-event-as-defined-in-clause-815"><strong><strong>8.10 You acknowledge that No CS Degree’s digital facilities are maintained by No CS Degree’s hosting service providers from time to time and whilst No CS Degree shall use its reasonable endeavours to ensure the continuity of those facilities, No CS Degree will not be liable for any delay or failure to provide online Advertisements caused by such providers or other reasons beyond No CS Degree’s reasonable control including (for the avoidance of doubt) any Force Majeure Event (as defined in Clause 8.15).</strong></strong></h6><h6 id="811-any-material-submitted-by-you-is-held-by-no-cs-degree-at-your-risk-and-should-be-insured-by-you-against-loss-or-damage-due-to-any-cause-no-cs-degree-reserves-the-right-to-destroy-without-notice-all-such-property-after-the-date-of-its-last-scheduled-appearance-in-a-company-publication-unless-you-have-given-reasonable-prior-instructions-to-the-contrary-at-the-time-of-the-order-communication-you-warrant-and-represent-that-you-have-retained-sufficient-quantities-and-qualities-of-any-copy-or-other-materials-relating-to-the-advertisement-as-required-by-you-so-that-no-cs-degree-shall-not-be-liable-for-any-loss-or-damage-to-any-such-items-submitted-to-us"><strong><strong>8.11 Any material submitted by You is held by No CS Degree at Your risk and should be insured by You against loss or damage due to any cause. No CS Degree reserves the right to destroy without notice all such property after the date of its last scheduled appearance in a Company Publication unless You have given reasonable prior instructions to the contrary at the time of the Order Communication. You warrant and represent that You have retained sufficient quantities and qualities of any copy or other materials relating to the Advertisement as required by You so that No CS Degree shall not be liable for any loss or damage to any such items submitted to Us.</strong></strong></h6><h6 id="812-no-cs-degree-shall-not-be-responsible-under-any-circumstances-for-any-loss-of-profit-loss-of-opportunity-loss-of-goodwill-loss-of-anticipated-saving-or-loss-of-revenue-in-each-case-whether-direct-or-indirect-or-consequential-andor-any-other-indirect-consequential-or-special-loss"><strong><strong>8.12 No CS Degree shall not be responsible, under any circumstances, for any: loss of profit, loss of opportunity, loss of goodwill, loss of anticipated saving, or loss of revenue (in each case whether direct or indirect or consequential) and/or any other indirect, consequential or special loss.</strong></strong></h6><h6 id="813-no-cs-degree%E2%80%99s-maximum-total-liability-for-any-loss-or-damage-arising-out-of-or-in-relation-to-any-advertisement-whether-in-contract-tort-including-negligence-or-otherwise-shall-not-exceed-the-total-price-for-the-relevant-advertisement-actually-paid-by-you-or-on-your-behalf"><strong><strong>8.13 No CS Degree’s maximum total liability for any loss or damage arising out of or in relation to any Advertisement whether in contract, tort (including negligence) or otherwise shall not exceed the total Price for the relevant Advertisement actually paid by You or on Your behalf.</strong></strong></h6><h6 id="814-for-the-avoidance-of-doubt-nothing-in-this-agreement-will-limit-or-exclude-no-cs-degree%E2%80%99s-responsibility-for-death-or-personal-injury-resulting-from-its-own-negligence-fraud-or-any-other-liability-that-cannot-be-excluded-or-limited-as-a-matter-of-law"><strong><strong>8.14 For the avoidance of doubt, nothing in this Agreement will limit or exclude No CS Degree’s responsibility for death or personal injury resulting from its own negligence, fraud or any other liability that cannot be excluded or limited as a matter of law.</strong></strong></h6><h6 id="815-no-cs-degree-shall-not-be-responsible-for-any-failure-to-publish-or-delay-in-publishing-an-advertisement-or-any-error-in-the-same-or-other-breach-of-this-agreement-which-is-caused-by-any-reason-beyond-its-reasonable-control-including-war-armed-conflict-terrorist-attack-riot-civil-commotion-malicious-damage-compliance-with-any-law-or-govern%C2%ADmental-order-rule-regulation-or-direction-the-breaking-off-of-relevant-diplomatic-relations-strikes-lock-outs-or-other-industrial-disputes-accident-explosion-breakdown-of-plant-or-machinery-failure-of-transport-links-failure-of-telecoms-links-unavailability-of-the-internet-or-any-utility-failure-of-subcontractors-earthquake-fire-flood-storm-or-extreme-adverse-weather-conditions-epidemic-or-pandemic-nuclear-chemical-or-biological-contamination-and-acts-of-god-a-%E2%80%9Cforce-majeure-event%E2%80%9D"><strong><strong>8.15 No CS Degree shall not be responsible for any failure to publish, or delay in publishing, an Advertisement or any error in the same or other breach of this Agreement which is caused by any reason beyond its reasonable control including: war, armed conflict, terrorist attack, riot, civil commotion, malicious damage, compliance with any law or govern­mental order, rule, regulation or direction, the breaking off of relevant diplomatic relations, strikes, lock-outs or other industrial disputes, accident, explosion, breakdown of plant or machinery, failure of transport links, failure of telecoms links, unavailability of the internet or any utility, failure of subcontractors, earthquake, fire, flood, storm or extreme adverse weather conditions, epidemic or pandemic, nuclear, chemical or biological contamination and acts of God (a “Force Majeure Event”).</strong></strong></h6><h6 id="816-if-a-force-majeure-event-which-gives-rise-to-relief-from-liability-under-clause-815-continues-for-a-period-of-more-than-2-weeks-we-will-be-entitled-to-terminate-this-agreement-immediately-by-giving-1-weeks%E2%80%99-written-notice-to-that-effect-to-you"><strong><strong>8.16 If a Force Majeure Event which gives rise to relief from liability under Clause 8.15 continues for a period of more than 2 weeks, We will be entitled to terminate this Agreement immediately by giving 1 weeks’ written notice to that effect to You.</strong></strong></h6><h6 id="9-rights"><strong><strong>9. Rights</strong></strong></h6><h6 id="91-as-between-the-parties-no-cs-degree-owns-all-ipr-in-all-company-publications-and-any-other-materials-written-or-designed-by-it-or-on-its-behalf"><strong><strong>9.1 As between the parties, No CS Degree owns all IPR in all Company Publications and any other materials written or designed by it or on its behalf.</strong></strong></h6><h6 id="92-you-grant-no-cs-degree-the-right-free-of-charge-to"><strong><strong>9.2 You grant No CS Degree the right (free of charge) to:</strong></strong></h6><h6 id="a-use-such-of-your-names-trade-marks-andor-logos-as-no-cs-degree-may-consider-necessary-for-the-purposes-of-publishing-the-advertisements-in-the-company-publications-and"><strong><strong>(a) use such of Your names, trade marks and/or logos as No CS Degree may consider necessary for the purposes of publishing the Advertisements in the Company Publications; and</strong></strong></h6><h6 id="b-reproduce-publish-and-distribute-all-advertisements-or-any-part-thereof-and-to-make-them-available-in-the-company-publications"><strong><strong>(b) reproduce, publish and distribute all Advertisements, or any part thereof, and to make them available in the Company Publications.</strong></strong></h6><h6 id="10-cancellation-and-termination"><strong><strong>10. Cancellation and Termination</strong></strong></h6><h6 id="101-you-may-cancel-any-request-to-publish-an-advertisement-in-a-company-publication-without-liability-to-pay-the-price-provided-you-notify-us-of-your-wish-to-cancel-in-writing-at-least-28-working-days-before-the-deadline-or-such-later-%E2%80%9Cfree-cancellation%E2%80%9D-date-set-out-in-the-order-confirmation-should-you-withdraw-the-advertisement-in-a-company-publication-less-than-28-working-days-before-the-deadline-or-after-the-%E2%80%9Cfree-cancellation%E2%80%9D-date-as-applicable-you-shall-be-liable-for-the-price-and-we-will-use-reasonable-endeavours-to-withdraw-that-advertisement-from-the-company-publication"><strong><strong>10.1 You may cancel any request to publish an Advertisement in a Company Publication without liability to pay the Price provided You notify Us of Your wish to cancel in writing at least 28 Working Days before the Deadline or such later “free cancellation” date set out in the Order Confirmation. Should You withdraw the Advertisement in a Company Publication less than 28 Working Days before the Deadline or after the “free cancellation” date (as applicable), You shall be liable for the Price and We will use reasonable endeavours to withdraw that Advertisement from the Company Publication.</strong></strong></h6><h6 id="102-if-you-are-insolvent-or-bankrupt-or-otherwise-in-breach-of-the-agreement-we-may-treat-your-order-as-cancelled-without-any-further-liability-to-you"><strong><strong>10.2           If You are insolvent or bankrupt or otherwise in breach of the Agreement, We may treat Your order as cancelled without any further liability to You.</strong></strong></h6><h6 id="103-we-may-without-any-liability-to-you-reject-cancel-or-require-any-advertisement-to-be-amended-that-we-consider-to-be-unsuitable-or-contrary-to-or-in-breach-of-this-agreement-and-remove-not-print-suspend-or-change-the-position-of-any-such-advertisement-we-may-refuse-to-publish-any-advertisement-if-you-have-not-paid-any-sums-which-have-become-due-for-any-advertisement-in-any-of-the-company-publications-you-will-remain-responsible-for-all-outstanding-charges"><strong><strong>10.3           We may, without any liability to You, reject, cancel or require any Advertisement to be amended that We consider to be unsuitable or contrary to, or in breach of, this Agreement and remove, not print, suspend or change the position of any such Advertisement. We may refuse to publish any Advertisement if You have not paid any sums which have become due for any Advertisement in any of the Company Publications. You will remain responsible for all outstanding charges.</strong></strong></h6><h6 id="104-should-we-exercise-the-option-under-clause-103-above-that-an-advertisement-be-amended-you-shall-at-our-discretion-be-given-one-1-opportunity-to-re-submit-the-advertisements-in-order-for-it-to-comply-with-this-agreement-provided-that-such-re-submission-occurs-prior-to-the-relevant-deadline"><strong><strong>10.4           Should We exercise the option under Clause 10.3 above that an Advertisement be amended, You shall, at Our discretion, be given one (1) opportunity to re-submit the Advertisement(s) in order for it to comply with this Agreement, provided that such re-submission occurs prior to the relevant Deadline.</strong></strong></h6><h6 id="105-we-may-cancel-the-placement-of-your-advertisement-in-the-company-publication-due-to-our-or-any-group-company-being-no-longer-able-to-accommodate-the-said-advertisements-in-the-relevant-company-publication-or-for-any-other-reason-other-than-those-set-out-in-clauses-102-and-103-if-we-cancel-your-advertisement-in-accordance-with-this-clause-105-we-shall-reimburse-to-you-the-price-for-such-advertisements-or-we-will-inform-you-that-the-price-will-not-be-payable-by-you-as-applicable-this-is-your-sole-remedy-for-any-failure-by-us-to-include-your-advertisement-in-the-company-publication-for-reasons-other-than-those-in-clauses-102-and-103"><strong><strong>10.5           We may cancel the placement of Your Advertisement in the Company Publication due to Our or any Group Company being no longer able to accommodate the said Advertisement(s) in the relevant Company Publication or for any other reason other than those set out in Clauses 10.2 and 10.3. If We cancel your Advertisement in accordance with this Clause 10.5 We shall reimburse to You the Price for such Advertisements or We will inform you that the Price will not be payable by You (as applicable). This is Your sole remedy for any failure by Us to include Your Advertisement in the Company Publication for reasons other than those in Clauses 10.2 and 10.3.</strong></strong></h6><h6 id="11-indemnity"><strong><strong>11.             Indemnity</strong></strong></h6><h6 id="111-you-hereby-agree-to-indemnify-keep-indemnified-and-hold-harmless-no-cs-degree-and-each-group-company-from-and-against-any-and-all-liability-damages-losses-claims-or-costs-including-legal-costs-suffered-by-no-cs-degree-and-any-group-company-whether-directly-or-indirectly-arising-out-of-or-in-connection-with-any-negligent-act-or-omission-by-you-or-any-breach-by-you-of-this-agreement-including-breach-of-any-warranty-or-out-of-any-claim-by-a-third-party-based-on-any-fact-which-if-substantiated-would-constitute-such-a-breach"><strong><strong>11.1           You hereby agree to indemnify, keep indemnified and hold harmless No CS Degree and each Group Company from and against any and all liability, damages, losses, claims or costs, including legal costs suffered by No CS Degree and any Group Company whether directly or indirectly arising out of or in connection with any negligent act or omission by You, or any breach by You of this Agreement (including breach of any warranty) or out of any claim by a third party based on any fact, which if substantiated, would constitute such a breach.</strong></strong></h6><h6 id="12-general"><strong><strong>12.             General</strong></strong></h6><h6 id="121-this-agreement-is-personal-to-you-and-may-not-be-assigned-or-transferred-in-whole-or-in-part-without-no-cs-degree%E2%80%99s-prior-written-consent-no-cs-degree-may-freely-assign-or-transfer-or-sub-contract-this-agreement-in-whole-or-in-part-without-your-consent-provided-that-where-an-order-communication-refers-to-a-specific-company-publication-no-cs-degree-may-not-assign-its-right-to-publish-the-advertisement-so-that-it-is-published-in-a-different-company-publication-to-that-specified-in-the-order-communication"><strong><strong>12.1           This Agreement is personal to You and may not be assigned or transferred in whole or in part without No CS Degree’s prior written consent. No CS Degree may freely assign or transfer or sub-contract this Agreement in whole or in part without Your consent provided that where an Order Communication refers to a specific Company Publication, No CS Degree may not assign its right to publish the Advertisement so that it is published in a different Company Publication to that specified in the Order Communication.</strong></strong></h6><h6 id="122-we-reserve-the-right-to-disclose-your-name-and-address-to-the-police-trading-standards-officials-or-any-other-relevant-authority-which-we-deem-appropriate-and-to-our-sub-contractors-for-the-purpose-of-them-performing-this-agreement"><strong><strong>12.2           We reserve the right to disclose Your name and address to the police, trading standards officials, or any other relevant authority which We deem appropriate and to Our sub-contractors for the purpose of them performing this Agreement.</strong></strong></h6><h6 id="123-if-we-fail-or-delay-in-exercising-our-rights-or-remedies-provided-by-this-agreement-we-shall-not-be-deemed-to-have-waived-that-or-any-other-right-or-remedy-under-this-agreement"><strong><strong>12.3           If We fail or delay in exercising our rights or remedies provided by this Agreement, We shall not be deemed to have waived that or any other right or remedy under this Agreement.</strong></strong></h6><h6 id="124-you-shall-keep-confidential-all-confidential-information-you-may-disclose-confidential-information-to-your-professional-advisers-but-otherwise-will-only-disclose-confidential-information-to-those-of-your-employees-officers-sub-contractors-and-agents-who-i-need-to-know-it-strictly-for-the-purpose-of-exercising-or-performing-your-rights-and-obligations-under-this-agreement-ii-have-been-informed-of-the-confidential-nature-of-the-confidential-information-divulged-and-iii-agree-to-act-in-compliance-with-the-confidentiality-requirements-of-this-agreement-you-will-not-disclose-confidential-information-to-any-third-party-except-as-otherwise-permitted-in-this-agreement-notwithstanding-any-other-provision-of-this-agreement-it-shall-not-be-a-breach-of-this-agreement-for-you-to-disclose-any-confidential-information-pursuant-to-a-court-order-or-a-binding-request-from-a-regulatory-or-other-analogous-authority-with-jurisdiction-or-from-any-other-third-party-with-power-to-require-the-disclosure-of-such-information-provided-that-to-the-extent-you-are-permitted-to-do-so-you-give-all-reasonable-notice-of-such-disclosure-to-us"><strong><strong>12.4           You shall keep confidential all Confidential Information. You may disclose Confidential Information to Your professional advisers but otherwise will only disclose Confidential Information to those of Your employees, officers, sub-contractors and agents who (i) need to know it strictly for the purpose of exercising or performing Your rights and obligations under this Agreement; (ii) have been informed of the confidential nature of the Confidential Information divulged; and (iii) agree to act in compliance with the confidentiality requirements of this Agreement. You will not disclose Confidential Information to any third party except as otherwise permitted in this Agreement. Notwithstanding any other provision of this Agreement, it shall not be a breach of this Agreement for You to disclose any Confidential Information pursuant to a court order or a binding request from a regulatory (or other analogous) authority with jurisdiction or from any other third party with power to require the disclosure of such information, provided that (to the extent You are permitted to do so) You give all reasonable notice of such disclosure to Us.</strong></strong></h6><h6 id="125-all-notices-to-be-given-under-this-agreement-will-be-in-writing-and-may-be-given-to-or-left-at-but-not-in-either-case-by-post-the-relevant-party%E2%80%99s-address-by-recorded-delivery-post-or-by-e-mail-to-the-addresses-in-the-order-communication-or-as-otherwise-notified-by-the-parties-in-writing"><strong><strong>12.5           All notices to be given under this Agreement will be in writing and may be given to or left at (but not, in either case, by post) the relevant party’s address, by recorded delivery, post or by e-mail to the addresses in the Order Communication or as otherwise notified by the parties in writing.</strong></strong></h6><h6 id="126-this-agreement-and-any-documents-referred-to-herein-constitute-the-entire-agreement-between-the-parties-and-supersede-all-prior-agreements-each-of-the-parties-acknowledges-and-agrees-that-in-entering-into-this-agreement-it-does-not-rely-on-any-statement-representation-warranty-or-understanding-whether-negligently-or-innocently-made-of-any-person-whether-party-to-this-agreement-or-not-other-than-as-expressly-set-out-in-this-agreement-the-only-remedies-available-for-any-misrepresentation-or-breach-of-any-representation-or-statement-which-was-made-prior-to-entry-into-the-agreement-and-which-is-expressly-set-out-in-the-agreement-will-be-for-breach-of-contract-nothing-in-this-agreement-shall-however-operate-to-limit-or-exclude-any-liability-for-fraud"><strong><strong>12.6           This Agreement and any documents referred to herein constitute the entire agreement between the parties and supersede all prior agreements. Each of the parties acknowledges and agrees that in entering into this Agreement, it does not rely on any statement, representation, warranty or understanding (whether negligently or innocently made) of any person (whether party to this Agreement or not) other than as expressly set out in this Agreement. The only remedies available for any misrepresentation or breach of any representation or statement which was made prior to entry into the Agreement and which is expressly set out in the Agreement will be for breach of contract. Nothing in this Agreement shall, however, operate to limit or exclude any liability for fraud.</strong></strong></h6><h6 id="127-we-reserve-the-right-to-modify-these-standard-terms-and-conditions-of-advertising-from-time-to-time-and-any-amendments-shall-apply-from-the-time-they-are-published-online-but-shall-not-apply-to-any-advertisements-placed-before-such-communication-you-should-review-the-then-current-standard-terms-and-conditions-before-placing-an-order-because-by-placing-an-order-you-are-agreeing-to-the-then-current-terms"><strong><strong>12.7           We reserve the right to modify these Standard Terms and Conditions of Advertising from time to time and any amendments shall apply from the time they are published online (but shall not apply to any Advertisements placed before such communication).  You should review the then current Standard Terms and Conditions before placing an order because by placing an order You are agreeing to the then current terms.</strong></strong></h6><h6 id="128-other-than-any-group-company-stated-to-benefit-from-any-rights-herein-no-third-party-including-any-advertiser-where-an-agency-has-submitted-an-order-on-behalf-of-an-advertiser-shall-have-any-rights-to-enforce-the-agreement-but-we-reserve-the-right-to-provide-information-on-the-advertisement-to-the-relevant-advertisers-on-request-the-parties-may-vary-or-rescind-the-agreement-without-the-consent-of-any-group-company"><strong><strong>12.8           Other than any Group Company stated to benefit from any rights herein, no third party (including any advertiser where an agency has submitted an order on behalf of an advertiser) shall have any rights to enforce the Agreement, but We reserve the right to provide information on the Advertisement to the relevant advertisers on request. The parties may vary or rescind the Agreement without the consent of any Group Company.</strong></strong></h6><h6 id="129-this-agreement-and-any-non-contractual-obligations-arising-out-of-or-in-connection-with-it-shall-be-governed-by-scots-law-and-the-parties-hereby-submit-to-the-exclusive-jurisdiction-of-the-scottish-courts"><strong><strong>12.9           This Agreement, and any non-contractual obligations arising out of or in connection with it, shall be governed by Scots law and the parties hereby submit to the exclusive jurisdiction of the Scottish courts.</strong></strong></h6><p><br></p><p><br></p>
+    </article>
+    
+  </div>
+  
+
+
+    </main>
+
+          <section class="container wrapper section cta m-b-0" >
+      <div class="cta__inner radius-double is-rel w-100 p-t-lg p-b-lg">
+        <div class="cta__content flex flex-col is-rel z-index-1">
+          <h2 class="cta__title">Get into tech without a CS degree</h2>
+          <p id="cta-input-label" class="cta__description opacity-075">Read 200+ interviews with self-taught and bootcamp-trained developers</p>
+          
+              <form class="subscribe-form" 
+  data-members-form="signup" data-style="inline-joined">
+  <input data-members-email class="" 
+    type="email" autocomplete="email" placeholder="Your email address" 
+    aria-labelledby="cta-input-label" required> 
+  <button class="btn btn--brand btn--gradient uppercase" type="submit">
+    <span>Subscribe</span>
+  </button>
+  <div class="msg-success">Great! Check your inbox and click the link.</div>
+  <div class="msg-error">Sorry, something went wrong. Please try again.</div>
+</form>        </div>
+        
+      </div>
+    </section>
+      
+      <footer class="footer">
+  <div class="container wrapper">
+    <div class="row m-b">
+      <div class="col-xs-12 col-md-4">
+        <div class="footer__brand flex items-center">
+            <picture class="">
+  <source 
+    data-srcset="/content/images/size/w300/format/webp/2021/10/180x41.png 300w,"
+    data-sizes="auto"
+    type="image/webp"
+  >
+  <img class="footer__logo m-r lazyload"
+    data-srcset="/content/images/size/w300/2021/10/180x41.png 300w,"
+    srcset="../content/images/size/w30/2021/10/180x41.png"
+    data-sizes="auto"
+    data-src="/content/images/size/w100/2021/10/180x41.png"
+    src="../content/images/size/w30/2021/10/180x41.png"
+    alt="Get into tech without a CS degree"
+    
+  >
+</picture>        </div>
+
+        <div class="footer__description" id="footer-input-label">
+          Read 200+ interviews with self-taught and bootcamp-trained developers
+        </div>
+
+              <form class="subscribe-form radius-rounded m-b" 
+  data-members-form="subscribe" data-style="inline-joined">
+  <input data-members-email class="w-100 radius-rounded" 
+    type="email" autocomplete="email" placeholder="Your email address" 
+    aria-labelledby="footer-input-label" required> 
+  <button class="btn btn--primary radius-rounded" type="submit">
+    <span>Subscribe</span>
+  </button>
+  <div class="msg-success">Great! Check your inbox and click the link.</div>
+  <div class="msg-error">Sorry, something went wrong. Please try again.</div>
+</form>      </div>
+
+      <div class="col-xs-12 col-md-4 m-b footer-nav">
+        <span class="fw-700 m-b-sm display-block text-acc">Navigation</span>
+        <div class="grid col-2">
+          <ul class="nav">
+    <li class="nav-home" 
+      data-label="Home" data-length="4">
+      <a href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">
+        <span>Home</span>
+      </a>
+    </li>
+    <li class="nav-jobs" 
+      data-label="Jobs" data-length="4">
+      <a href="https://www.nocsdegree.com/jobs-newsletter/">
+        <span>Jobs</span>
+      </a>
+    </li>
+    <li class="nav-sponsor" 
+      data-label="Sponsor" data-length="7">
+      <a href="../sponsor-no-cs-degree/index.html">
+        <span>Sponsor</span>
+      </a>
+    </li>
+    <li class="nav-about" 
+      data-label="About" data-length="5">
+      <a href="../about/index.html">
+        <span>About</span>
+      </a>
+    </li>
+</ul>
+
+            <ul class="nav secondary submenu">
+    <li class="nav-about" 
+      data-label="About" data-length="5">
+      <a href="../about/index.html">
+        <span>About</span>
+      </a>
+    </li>
+    <li class="nav-blog" 
+      data-label="Blog" data-length="4">
+      <a href="../blog/index.html">
+        <span>Blog</span>
+      </a>
+    </li>
+    <li class="nav-contact" 
+      data-label="Contact" data-length="7">
+      <a href="../contact/index.html">
+        <span>Contact</span>
+      </a>
+    </li>
+    <li class="nav-privacy-policy" 
+      data-label="Privacy policy" data-length="14">
+      <a href="../privacypolicy/index.html">
+        <span>Privacy policy</span>
+      </a>
+    </li>
+    <li class="nav-terms-and-conditions" 
+      data-label="Terms and Conditions" data-length="20">
+      <a href="../terms-and-conditions/index.html">
+        <span>Terms and Conditions</span>
+      </a>
+    </li>
+    <li class="nav-advertiser-terms-and-conditions nav-current" 
+      data-label="Advertiser terms and conditions" data-length="31">
+      <a href="index.html">
+        <span>Advertiser terms and conditions</span>
+      </a>
+    </li>
+    <li class="nav-pete-codes-limited-registered-in-scotland-company-number-sc786142-cowan-partners-60-constitution-street-edinburgh-lothian-scotland-eh6-6rr" 
+      data-label="Pete Codes Limited. Registered in Scotland. Company number: SC786142, Cowan &amp; Partners, 60 Constitution Street, Edinburgh, Lothian, Scotland, EH6 6RR" data-length="149">
+      <a href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">
+        <span>Pete Codes Limited. Registered in Scotland. Company number: SC786142, Cowan &amp; Partners, 60 Constitution Street, Edinburgh, Lothian, Scotland, EH6 6RR</span>
+      </a>
+    </li>
+</ul>
+        </div>
+      </div>
+
+      <div class="col-xs-12 col-sm-6 col-md-2 m-b">
+              <span class="fw-700 m-b-sm display-block text-acc">Resources</span>
+              <ul class="nav">
+                  <li><a href="../tag/coding-bootcamp/index.html">Coding bootcamp</a></li>
+                  <li><a href="../tag/self-taught-web-developer/index.html">Self Taught Web Developer</a></li>
+                  <li><a href="../tag/entrepreneurs-who-code/index.html">Entrepreneurs who code</a></li>
+                  <li><a href="../tag/six-figure-salary/index.html">Six figure salary</a></li>
+              </ul>
+      </div>
+
+      <div class="col-xs-12 col-sm-6 col-md-2 m-b">
+        <span class="fw-700 m-b-sm display-block text-acc">Social</span>
+        <div class="social-links flex flex-col">
+            <a href="https://www.facebook.com/nocsdegreedotcom" class="facebook" aria-label="Facebook"><i class="icon icon-facebook icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-facebook" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3" />
+</svg>
+
+
+
+</i><span>Facebook</span></a>
+
+  <a href="https://x.com/nocsdegree" class="twitter" aria-label="Twitter"><i class="icon icon-twitter icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-twitter" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M22 4.01c-1 .49 -1.98 .689 -3 .99c-1.121 -1.265 -2.783 -1.335 -4.38 -.737s-2.643 2.06 -2.62 3.737v1c-3.245 .083 -6.135 -1.395 -8 -4c0 0 -4.182 7.433 4 11c-1.872 1.247 -3.739 2.088 -6 2c3.308 1.803 6.913 2.423 10.034 1.517c3.58 -1.04 6.522 -3.723 7.651 -7.742a13.84 13.84 0 0 0 .497 -3.753c-.002 -.249 1.51 -2.772 1.818 -4.013z" />
+</svg>
+
+
+
+</i><span>Twitter</span></a>
+
+<a href="https://www.nocsdegree.com/rss" class="rss" aria-label="RSS"><i class="icon icon-rss icon--sm">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-rss" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <circle cx="5" cy="19" r="1" />
+  <path d="M4 4a16 16 0 0 1 16 16" />
+  <path d="M4 11a9 9 0 0 1 9 9" />
+</svg>
+
+
+
+</i><span>RSS</span></a>
+
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="footer__copy">
+        <span>&copy;2026&nbsp;<a href="../how-lucie-got-her-first-frontend-developer-job-in-prague-without-a-computer-degree/algoexpert.io/NOCS.html">Get into tech without a CS degree</a>.</span>
+        <span>Published with&nbsp;<a href="https://ghost.org">Ghost</a>&nbsp;&&nbsp;<a href="https://brightthemes.com/themes/rinne/">Rinne</a>.</span>
+      </div>
+
+      <div class="color-scheme flex flex-cc radius-half">
+  <div class="color-scheme-symbol">
+    <span class="accent-bg"></span>
+  </div>
+  <select class="color-scheme-select radius-half js-color-scheme-select" aria-label="Change color scheme">
+    <option value="system" selected>System</option>
+    <option value="light">Light</option>
+    <option value="dark">Dark</option>
+  </select>
+  <i class="icon icon-select">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-select" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M17 8.517L12 3 7 8.517M7 15.48l5 5.517 5-5.517"></path>
+</svg>
+
+
+
+</i></div>    </div>
+
+  </div>
+</footer>
+
+    <dialog class="notification">
+  <i class="icon icon-success notification-icon">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-circle-check" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M9 12l2 2l4 -4" />
+</svg>
+
+
+
+</i>  <i class="icon icon-error notification-icon">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-alert-octagon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M8.7 3h6.6c.3 0 .5 .1 .7 .3l4.7 4.7c.2 .2 .3 .4 .3 .7v6.6c0 .3 -.1 .5 -.3 .7l-4.7 4.7c-.2 .2 -.4 .3 -.7 .3h-6.6c-.3 0 -.5 -.1 -.7 -.3l-4.7 -4.7c-.2 -.2 -.3 -.4 -.3 -.7v-6.6c0 -.3 .1 -.5 .3 -.7l4.7 -4.7c.2 -.2 .4 -.3 .7 -.3z" />
+  <line x1="12" y1="8" x2="12" y2="12" />
+  <line x1="12" y1="16" x2="12.01" y2="16" />
+</svg>
+
+
+
+</i>  <i class="icon icon-warning notification-icon">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-alert-triangle" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M12 9v2m0 4v.01" />
+  <path d="M5 19h14a2 2 0 0 0 1.84 -2.75l-7.1 -12.25a2 2 0 0 0 -3.5 0l-7.1 12.25a2 2 0 0 0 1.75 2.75" />
+</svg>
+
+
+
+</i>  <p class="notification-msg signup-success">Great! You’ve successfully signed up.</p> 
+  <p class="notification-msg signin-success">Welcome back! You&#x27;ve successfully signed in.</p> 
+  <p class="notification-msg subscribe-success">You&#x27;ve successfully subscribed to Get into tech without a CS degree.</p> 
+  <p class="notification-msg link-expired">Your link has expired.</p> 
+  <p class="notification-msg checkout-success">Success! Check your email for magic link to sign-in.</p> 
+  <p class="notification-msg billing-success">Success! Your billing info has been updated.</p> 
+  <p class="notification-msg billing-cancel">Your billing was not updated.</p> 
+  <button class="notification-close js-notification-close" aria-label="Close" onclick="closeNotification(event.currentTarget.parentNode);">
+    <i class="icon icon-x">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-x" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <line x1="18" y1="6" x2="6" y2="18" />
+  <line x1="6" y1="6" x2="18" y2="18" />
+</svg>
+</i>  </button>
+</dialog>
+
+      
+    
+
+    
+
+    <script>
+  const navItems = document.querySelectorAll('.header .nav:not(.submenu) li, .menu .nav:not(.submenu) li')
+  const allNavItems = document.querySelectorAll('.is-subitem')
+
+  // Remove '-' signs
+  allNavItems.forEach(item => {
+    const itemName = item.querySelector('a span')
+    itemName.innerText = itemName.innerText.slice(1)
+  });
+
+  // Add subitems in place
+  let subMenu, hasItems
+  navItems.forEach((item, index) => {
+    if (item.classList.contains('is-subitem') && !navItems[index - 1].classList.contains('is-subitem')) navItems[index - 1].classList.add('is-mainitem'); 
+    subMenu = item.classList.contains('is-subitem') ? subMenu : document.createElement('ul');
+    if (item.classList.contains('is-subitem')) { 
+      subMenu.appendChild(item)
+      subMenu.classList.add('nav','submenu')
+    } else { 
+      item.appendChild(subMenu)
+    }
+  });
+</script>
+
+  <script>
+    const submenus = document.querySelectorAll('.menu .is-mainitem')
+    const toggle = document.querySelector('[data-toggle-template]');
+
+    submenus.forEach(menu => { 
+      const toggleBtn = toggle.content.cloneNode(true);
+      menu.appendChild(toggleBtn);
+    });
+  </script>
+
+  <script>
+    // Give the parameter a variable name
+    const qsParams = new URLSearchParams(window.location.search);
+    const isAction = qsParams.has('action');
+    const isStripe = qsParams.has('stripe');
+    const success = qsParams.get('success');
+    const action = qsParams.get('action');
+    const stripe = qsParams.get('stripe');
+
+    if (qsParams && isAction) {
+      if (success === "true") {
+        switch (action) {
+          case 'subscribe':
+            openNotification('subscribe-success');
+            break;
+          case 'signup': 
+            openNotification('signup-success');
+            break;
+          case 'signin':
+            openNotification('signin-success');
+            break;
+          default:
+            break;
+        }
+      } else {
+        openNotification('link-expired');
+      }
+    }
+
+    if (qsParams && isStripe) {
+      switch (stripe) {
+        case 'success':
+          openNotification('checkout-success');
+          break;
+        case 'billing-update-success':
+          openNotification('billing-success');
+          break;
+        case 'billing-update-cancel':
+          openNotification('billing-cancel');
+          break;
+        default:
+          break;
+      }
+    }
+
+    /**
+    * Handle Notifications
+    */
+    function openNotification(type) {
+      const notification = document.querySelector('dialog.notification');
+      if (notification) { 
+        notification.setAttribute('data-msg-type', type);
+        notification.show();
+        setTimeout(function(){ closeNotification(notification); }, 3000);
+      }
+    }
+    
+    /**
+    * Clean URI
+    */
+    function clearURI() {
+      window.history.replaceState({}, '', `${window.location.pathname}`);
+    }
+
+    function closeNotification(notification) {
+      notification.close();
+      clearURI();
+      setTimeout(function(){ notification.removeAttribute('data-msg-type') }, 500);
+    }
+  </script>
+
+
+    <script async defer src="https://cdn.simpleanalytics.io/hello.js"></script> 
+<noscript><img src="https://api.simpleanalytics.io/hello.gif" alt="simple analytics"></noscript>
+
+
+<script>
+document.querySelector('.resource-btn-name').textContent = 'All interviews';
+</script>
+  </body>
+</html>
